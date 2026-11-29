@@ -1,0 +1,10 @@
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+matplotlib>=3.9
+requests>=2.32
+pyarrow>=16
+xarray>=2024.6
+cfgrib>=0.9.14
+eccodes>=2.38
+pillow>=10

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+data/raw/
+*.pyc
+.DS_Store
+app/node_modules/
+app/.next/
+app/.env.local
+app/data/signups.json
