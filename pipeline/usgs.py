@@ -28,25 +28,42 @@ if os.environ.get("USGS_API_KEY"):
     SESSION.headers["X-Api-Key"] = os.environ["USGS_API_KEY"]
 
 
+# Live prediction turns this off: "latest data" must never come from an old cache.
+USE_CACHE = True
+
+
 def get_json(url, params=None, polite_delay=0.25):
     """GET a URL and return parsed JSON, using the disk cache when possible."""
     req = requests.Request("GET", url, params=params).prepare()
     key = hashlib.sha1(req.url.encode()).hexdigest()
     path = CACHE / f"{key}.json"
-    if path.exists():
+    if USE_CACHE and path.exists():
         return json.loads(path.read_text())
 
-    for attempt in range(6):
-        r = SESSION.get(req.url, timeout=120)
-        if r.status_code == 429 or r.status_code >= 500:
-            # Rate limited or server hiccup: back off and try again
-            wait = 2 ** attempt * 5
-            print(f"  HTTP {r.status_code}, waiting {wait}s ...")
+    for attempt in range(40):
+        try:
+            r = SESSION.get(req.url, timeout=120)
+        except requests.RequestException as e:
+            print(f"  network error {e!r}, retrying in 30s", flush=True)
+            time.sleep(30)
+            continue
+        if r.status_code == 429:
+            # Without an API key, USGS allows 1,000 requests per hour (shared by
+            # the OGC API and NLDI). The server tells us how long to wait.
+            wait = int(r.headers.get("Retry-After", 300)) + 5
+            print(f"  rate limited; waiting {wait}s (cached so far: "
+                  f"{len(list(CACHE.glob('*.json')))} pages)", flush=True)
+            time.sleep(wait)
+            continue
+        if r.status_code >= 500:
+            wait = min(2 ** attempt * 5, 300)
+            print(f"  HTTP {r.status_code}, waiting {wait}s ...", flush=True)
             time.sleep(wait)
             continue
         r.raise_for_status()
         data = r.json()
-        path.write_text(json.dumps(data))
+        if USE_CACHE:
+            path.write_text(json.dumps(data))
         time.sleep(polite_delay)  # be polite to a free public API
         return data
     raise RuntimeError(f"Failed after retries: {req.url}")

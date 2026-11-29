@@ -1,0 +1,938 @@
+crossing_id,road,stream,county,type,owner,location,data_source,lon,lat,gauge_id,match_type,gauge_dist_km,same_stream_name,match_quality,rain_row,rain_col,event_rain_in
+LWC-126,Wylie Ln,Long Branch,Rockwall,Unvented Ford,CITY,.57 MI S OF SH 205,VGI,-96.422628,32.864689,USGS-08061551,nearby_other_stream,9.93,False,weak,33,117,7.44
+LWC-4956,Sh 66,Long Branch,Dallas,Vented Ford,TXDOT,,FIS,-96.573853,32.907573,USGS-08061750,gauge_downstream,16.21,False,fair,29,102,8.48
+LWC-221,Kealy Ave,Prairie Creek,Denton,Bridge Class,TXDOT,456 FT N OF PARKWAY ST,FIS,-96.992785,33.053665,USGS-08053000,gauge_downstream,3.08,False,fair,14,60,3.13
+LWC-222,Mill St,Prairie Creek,Denton,Bridge Class,TXDOT,382 FT S OF COWAN,FIS,-96.999956,33.056467,USGS-08053000,gauge_downstream,3.81,False,fair,14,60,3.13
+LWC-223,Cowan Ave,Prairie Creek,Denton,Bridge Class,CITY,408 FT SW OF N MILL ST,FIS,-97.001331,33.056426,USGS-08053000,gauge_downstream,3.93,False,fair,14,59,3.46
+LWC-224,I-35 Nb,Prairie Creek,Denton,Bridge Class,TXDOT,442 FT S OF VALLEY RIDGE CIR,FIS,-97.010407,33.052875,USGS-08053000,gauge_downstream,4.66,False,fair,14,58,3.6
+LWC-225,I-35 Sb,Prairie Creek,Denton,Bridge Class,TXDOT,.23 FT N OF COLLEGE PKWY,FIS,-97.010627,33.052873,USGS-08053000,gauge_downstream,4.68,False,fair,14,58,3.6
+LWC-226,Kirkpatrick Ln,Prairie Creek,Denton,Bridge Class,TXDOT,203 FT S OF CENTURY OAKS DR,FIS,-97.044491,33.05715,USGS-08053000,gauge_downstream,7.87,False,fair,14,55,3.07
+LWC-227,Fourth Army Memorial,Stewart Creek,Denton,Vented Ford,CITY,.20 MI N OF LEBANON,FIS,-96.860439,33.120087,USGS-08053000,gauge_downstream,12.51,False,fair,7,73,1.57
+LWC-228,Creekview,Stream 6Df,Dallas,Pedestrian Crossing,CITY,.17 FT W OF KELLEY AVE,FIS,-96.87468,32.980548,USGS-08053090,nearby_other_stream,3.99,False,weak,21,72,3.18
+LWC-229,Ravine Trl,Stream 6E1,Denton,Pedestrian Crossing,CITY,650 NE OF FRANKFORD,FIS,-96.877793,33.000419,USGS-08053009,nearby_other_stream,4.71,False,weak,19,72,2.66
+LWC-230,Ravine Trl,Stream 6E1,Denton,Pedestrian Crossing,CITY,.24 MI NE OF FRANKFORD,FIS,-96.876079,33.000541,USGS-08053009,nearby_other_stream,4.83,False,weak,19,72,2.66
+LWC-231,Rr Tracks,Stream 6E1,Denton,Pedestrian Crossing,CITY,442 FT S OF ABBEY RD,FIS,-96.87264,33.000804,USGS-08053009,nearby_other_stream,5.07,False,weak,19,72,2.66
+LWC-232,Greenvalley Dr,Stream 6E2,Denton,Pedestrian Crossing,CITY,263 FT N OF GREENVALLEY DR,FIS,-96.879375,32.993551,USGS-08053090,nearby_other_stream,4.8,False,weak,20,72,2.83
+LWC-239,E Harpole Rd,Stream Fb-1,Denton,Vented Ford,CITY,.45 MI N OF FM 407,FIS,-97.172087,33.107764,USGS-08053000,gauge_downstream,20.83,False,fair,9,42,2.4
+LWC-240,Massey Rd,Stream Hc-1,Denton,Unvented Ford,CITY,157 FT NW OF US 377,FIS,-97.151174,33.169878,USGS-08052780,gauge_downstream,2.19,False,fair,3,44,2.78
+LWC-241,Roselawn Rd,Stream Hc-1,Denton,Bridge Class,CITY,.67 FT E OF S BONNIE BRAE ST,FIS,-97.151719,33.183244,USGS-08052780,gauge_downstream,3.61,False,fair,1,44,2.78
+LWC-242,Shady Shores Rd,Stream Lc-1,Denton,Vented Ford,CITY,.38 MI NW OF GARZA,FIS,-97.046567,33.161913,USGS-08053000,gauge_downstream,15.18,False,fair,3,55,2.5
+LWC-243,Valley Parkway,Stream Pc-2,Denton,Vented Ford,CITY,335 FT S OF PRINCETON ST,FIS,-97.02045,33.04688,USGS-08053025,nearby_other_stream,3.87,False,weak,15,57,3.33
+LWC-244,State School Rd,Stream Pec-1,Denton,Vented Ford,CITY,575 FT S OF UNICORN LAKE BLVD,FIS,-97.090787,33.167984,USGS-08053000,gauge_downstream,18.19,False,fair,3,50,2.19
+LWC-245,Spencer Rd,Stream Pec-3,Denton,Bridge Class,CITY,600 FT SE OF S WOODROW LN,FIS,-97.110677,33.199431,USGS-08052780,nearby_other_stream,6.04,False,weak,0,48,2.34
+LWC-249,Garden Rd,Stream Tc-2,Denton,Bridge Class,TXDOT,218 FT S OF SPRINGWOOD RD,FIS,-97.055738,33.025962,USGS-08053025,gauge_downstream,4.92,False,fair,17,54,3.07
+LWC-250,Long Prairie Rd,Stream Tc-2,Denton,Bridge Class,CITY,288 FT S OF MISTY GLEN DR,FIS,-97.070785,33.022768,USGS-08053025,gauge_downstream,6.23,False,fair,17,52,2.86
+LWC-251,W Jeter Rd,Stream Wb-1,Denton,Vented Ford,CITY,1.05 MI W OF GIBBONS RD,FIS,-97.176875,33.081076,USGS-08052780,nearby_other_stream,8.51,False,weak,11,42,2.09
+LWC-252,Glenview Rd,Whites Branch,Denton,Unvented Ford,CITY,722 FT E OF SPRINGFIELD BEND,FIS,-97.180548,33.081728,USGS-08055000,gauge_downstream,18.85,False,fair,11,41,2.1
+LWC-255,Saw Mill Rd,Bear Creek,Ellis,Vented Ford,COUNTY,.84 MI W OF JAMES,FIS,-96.561207,32.506166,,none,16.37,False,weak,69,103,8.78
+LWC-521,Hilltop Rd,Fincher Branch,Denton,Bridge Class,COUNTY,.40 MI N OF OLD ALTON,FIS,-97.126749,33.130926,USGS-08053000,gauge_downstream,18.11,False,fair,6,47,2.67
+LWC-511,Gerault Rd,Bakers Branch,Denton,Vented Ford,CITY,.28 MI S OF FM 3040,FIS,-97.045187,33.006492,USGS-08055000,gauge_downstream,3.71,False,fair,19,55,3.4
+LWC-515,S Bonnie Brae St,Dry Fork Hickory Creek,Denton,Vented Ford,COUNTY,2.05 MI OF VINTAGE BLVD,FIS,-97.163564,33.179955,USGS-08052780,gauge_downstream,3.72,False,fair,2,43,2.91
+LWC-516,Corbin Rd,Dry Fork Hickory Creek,Denton,Vented Ford,CITY,.11 MI E OF I-35,FIS,-97.173885,33.186895,USGS-08052780,gauge_downstream,4.91,False,fair,1,42,2.9
+LWC-522,Hickory Hill,Fincher Branch,Denton,Vented Ford,CITY,304 FT W OF PECAN ACRES LN,FIS,-97.153708,33.117916,USGS-08053000,gauge_downstream,19.66,False,fair,8,44,2.56
+LWC-523,E Frankford Rd,Furneaux Creek,Denton,Pedestrian Crossing,CITY,200 FT N OF FRANKFORD RD,FIS,-96.892166,32.999384,USGS-08055500,gauge_downstream,6.13,False,fair,20,70,2.96
+LWC-524,Old Justin Rd,Graveyard Branch,Denton,Vented Ford,CITY,382 FT W OF US 377,FIS,-97.186984,33.120843,USGS-08052780,gauge_downstream,5.42,False,fair,7,41,2.5
+LWC-525,S Bonnie Brae St,Hickory Creek,Denton,Vented Ford,CITY,1.97 MI N OF VINTAGE BLVD,FIS,-97.163488,33.178618,USGS-08052780,gauge_downstream,3.59,True,good,2,43,2.91
+LWC-526,Fm 1515,Hickory Creek,Denton,Vented Ford,TXDOT,.89 MI E OF C. WOLFE RD,FIS,-97.213856,33.199713,USGS-08052780,gauge_downstream,8.55,True,good,0,38,2.63
+LWC-527,Island Court,Indian Creek,Denton,Bridge Class,CITY,.11 MI W OF EISENHOWER ST,FIS,-96.925805,33.013866,USGS-08053009,gauge_upstream,1.66,True,good,18,67,2.41
+LWC-528,Hiltop Road,Loving Branch,Denton,Bridge Class,TXDOT,.89 MI S OF FM 1830,FIS,-97.131175,33.089102,USGS-08052780,nearby_other_stream,7.04,False,weak,11,46,2.87
+LWC-529,Post Oak Lane,Loving Branch,Denton,Vented Ford,COUNTY,.20 MI SW OF MCMAKIN,FIS,-97.134246,33.071969,USGS-08052780,nearby_other_stream,8.9,False,weak,12,46,2.55
+LWC-530,North Shady Shores Drive,Lynchburg Creek,Denton,Bridge Class,CITY,.22 MI N OF DOBBS,FIS,-97.029313,33.153197,USGS-08053000,gauge_downstream,13.54,False,fair,4,57,2.74
+LWC-531,Corinth St,Lynchburg Creek,Denton,Vented Ford,CITY,.24 MI S OF CORINTH PKWY,FIS,-97.061592,33.146891,USGS-08053000,gauge_downstream,14.64,False,fair,5,53,2.72
+LWC-532,Trophy Club Dr,Marshall Branch,Denton,Bridge Class,TXDOT,.13 MI S OF TROPHY LAKE DR,FIS,-97.203477,32.999636,,none,15.56,False,weak,20,39,3.13
+LWC-533,Jt Ottinger,Marshall Branch,Denton,Bridge Class,TXDOT,.41 MI S OF SH 170,FIS,-97.215612,32.99023,,none,15.93,False,weak,20,38,2.98
+LWC-615,Kelly Blvd,"Hutton Branch, Trib",Dallas,Bridge Class,TXDOT,0.03 MI S OF VIA BONITA,TXDOT BRIDGE DATA,-96.877926,32.967374,USGS-08053090,gauge_upstream,2.95,True,good,23,72,3.77
+LWC-616,Pleasant Valley Rd,Rowlett Creek,Dallas,Bridge Class,TXDOT,1.0 MI NE OF NW PARKWAY,TXDOT BRIDGE DATA,-96.591154,32.946115,USGS-08061540,gauge_upstream,2.66,True,good,25,100,5.38
+LWC-617,Spring Valley Rd,Cottonwood Creek,Dallas,Bridge Class,TXDOT,0.6 MI W OF US 75,TXDOT BRIDGE DATA,-96.756505,32.940068,USGS-08057200,gauge_downstream,5.65,False,fair,25,84,4.14
+LWC-618,Josey Ln,Hutton Branch,Dallas,Bridge Class,TXDOT,0.1 MI SO OF KELLER SPRIN,TXDOT BRIDGE DATA,-96.890074,32.968498,USGS-08053090,gauge_upstream,2.03,True,good,23,70,3.89
+LWC-619,S Second Ave Sb,"White Rock Creek, Trib",Dallas,Bridge Class,TXDOT,1.10 MI SE OF HATCHER ST,TXDOT BRIDGE DATA,-96.732655,32.750799,USGS-08057410,nearby_other_stream,4.81,False,weak,44,86,11.31
+LWC-620,Second Avenue Sb,"White Rock Creek, Trib",Dallas,Bridge Class,TXDOT,0.95 MI SE OF SH 352,TXDOT BRIDGE DATA,-96.739645,32.756779,USGS-08057410,nearby_other_stream,5.48,False,weak,44,86,11.31
+LWC-621,Seay Rd,Cole Creek,Dallas,Bridge Class,TXDOT,0.10 MI S OF LINFIELD RD,TXDOT BRIDGE DATA,-96.766658,32.708517,USGS-08057410,nearby_other_stream,2.89,False,weak,49,83,6.02
+LWC-622,Mtn Creek Pkwy,"Mountain Creek, Trib",Dallas,Bridge Class,TXDOT,1.20 MI W  OF SP 408,TXDOT BRIDGE DATA,-96.938763,32.720536,USGS-08050100,nearby_other_stream,3.47,True,weak,47,66,6.42
+LWC-623,S Second Ave Sb,"White Rock Creek, Trib",Dallas,Bridge Class,TXDOT,1.30 MI SE OF HATCHER ST,TXDOT BRIDGE DATA,-96.729715,32.748492,USGS-08057410,nearby_other_stream,4.58,False,weak,45,87,10.79
+LWC-624,Miller Rd,Rowlett Creek,Dallas,Bridge Class,TXDOT,1.40 MI W OF ROWLETT RD,TXDOT BRIDGE DATA,-96.589247,32.894014,USGS-08061540,nearby_other_stream,7.69,True,weak,30,101,8.78
+LWC-635,Bluff Springs Rd,Bear Creek,Ellis,Bridge Class,TXDOT,1.2 MI W OF FM 983,TXDOT BRIDGE DATA,-96.712561,32.521074,,none,20.86,False,weak,67,88,5.48
+LWC-689,Sachse Rd,Long Branch,Dallas,Bridge Class,TXDOT,0.5 MI S OF MILES RD,TXDOT BRIDGE DATA,-96.575018,32.97404,USGS-08061548,nearby_other_stream,2.18,False,weak,22,102,2.58
+LWC-690,Marsh Ln Sb,Farmers Branch,Dallas,Bridge Class,TXDOT,0.4 MI N VALLEY VIEW LN,TXDOT BRIDGE DATA,-96.855939,32.929838,USGS-08055560,gauge_downstream,9.38,False,fair,27,74,4.2
+LWC-691,Faithon Lucas Blvd,South Mesquite Creek,Dallas,Bridge Class,TXDOT,0.90 MI SW OF CARTRIGHT,TXDOT BRIDGE DATA,-96.570213,32.725773,USGS-08062000,gauge_downstream,12.52,False,fair,47,102,11.7
+LWC-692,Faithon Lucas Blvd,"South Mesquite Creek, Trib",Dallas,Bridge Class,TXDOT,0.80 MI SW OF CARTRIGHT,TXDOT BRIDGE DATA,-96.569662,32.726432,USGS-08062000,gauge_downstream,12.55,False,fair,47,103,11.31
+LWC-693,Mountan Creek Pkwy,O'Guinn Creek,Dallas,Bridge Class,TXDOT,0.65 MI N OF SP 303,TXDOT BRIDGE DATA,-96.949908,32.716017,USGS-08050100,gauge_downstream,4.37,False,fair,48,65,5.79
+LWC-694,Merrifield Rd,"Mountain Creek, Trib",Dallas,Bridge Class,TXDOT,0.30 MI N MT CREEK PKWY,TXDOT BRIDGE DATA,-96.930897,32.726201,USGS-08050100,nearby_other_stream,2.67,True,weak,47,66,6.42
+LWC-695,Meadowcreek Dr,Kiowa Branch,Dallas,Bridge Class,TXDOT,0.45 MI S OF CAMPBELL RD,TXDOT BRIDGE DATA,-96.788432,32.972539,USGS-08057200,nearby_other_stream,9.72,False,weak,22,81,3.81
+LWC-696,Lawnview Ave,"White Rock Creek, Trib",Dallas,Bridge Class,TXDOT,0.10 MI SE OF SAMUELL BLV,TXDOT BRIDGE DATA,-96.725683,32.791377,USGS-08057300,nearby_other_stream,1.93,True,weak,40,87,11.03
+LWC-697,Sylvan Ave,Trinity River,Dallas,Bridge Class,TXDOT,0.9 MI SOUTH OF IH 35E,TXDOT BRIDGE DATA,-96.83522,32.789713,USGS-08057000,gauge_upstream,2.07,True,good,41,76,8.71
+LWC-705,Fish Hatchery Rd,Mc Whorter Creek,Denton,Bridge Class,TXDOT,0.25 MI N OF SH 121,TXDOT BRIDGE DATA,-96.936731,33.05234,USGS-08053000,gauge_downstream,2.39,False,fair,14,66,2.12
+LWC-707,Crawford Rd,Graveyard Branch,Denton,Bridge Class,TXDOT,0.10 MI W  OF US 377,TXDOT BRIDGE DATA,-97.184981,33.127072,USGS-08052780,gauge_downstream,4.86,False,fair,7,41,2.5
+LWC-732,Hampton Rd,Little Creek,Ellis,Bridge Class,TXDOT,0.4 MI S OF FM 664,TXDOT BRIDGE DATA,-96.858778,32.526266,,none,23.22,False,weak,67,74,6.75
+LWC-1144,Cravens Rd,Wildcat Branch,Tarrant,Bridge Class,TXDOT,0.2 MI E IH 820 S SPR 303,TXDOT BRIDGE DATA,-97.225706,32.709728,USGS-08048543,nearby_other_stream,7.58,False,weak,49,37,6.7
+LWC-1145,Pleasant Ridge Rd,Rush Creek,Tarrant,Bridge Class,TXDOT,0.5 MI E OF PARK SPRINGS,TXDOT BRIDGE DATA,-97.158247,32.679567,USGS-08049300,gauge_downstream,12.23,False,fair,52,44,6.06
+LWC-1146,Hidden Oaks Ln,Kee Branch,Tarrant,Bridge Class,TXDOT,0.5 MI S OF GREEN OAKS,TXDOT BRIDGE DATA,-97.189767,32.659924,USGS-08049300,gauge_downstream,15.03,False,fair,54,41,5.34
+LWC-1147,Walnut Ck Dr Sb,Walnut Creek,Tarrant,Bridge Class,TXDOT,1.0 MI S OF US 281,TXDOT BRIDGE DATA,-97.13436,32.568968,USGS-08049700,gauge_downstream,3.32,True,good,63,46,4.7
+LWC-1148,Walnut Creek Dr Nb,Walnut Creek,Tarrant,Bridge Class,TXDOT,1.0 MI S OF US 287,TXDOT BRIDGE DATA,-97.134172,32.569006,USGS-08049700,gauge_downstream,3.3,True,good,63,46,4.7
+LWC-1247,Fm 157,Reece Branch,Johnson,Bridge Class,TXDOT,2.1 MI S OF SPUR 496,TXDOT BRIDGE DATA,-97.114827,32.513934,USGS-08049700,nearby_other_stream,7.55,False,weak,68,48,4.94
+LWC-1248,Sh 10,"Trinity River West Fork, Trib",Tarrant,Bridge Class,TXDOT,1.0 MI SW OF FM-157,TXDOT BRIDGE DATA,-97.117186,32.822474,USGS-08049300,nearby_other_stream,4.34,False,weak,37,48,5.25
+LWC-1249,Fm 730,Trinity Relief,Wise,Bridge Class,TXDOT,0.74 MI N OF SH-114,TXDOT BRIDGE DATA,-97.558728,33.089222,USGS-08044500,nearby_other_stream,0.43,False,weak,11,4,3.58
+LWC-1250,Fm 730,Trinity Relief,Wise,Bridge Class,TXDOT,0.68 MI N OF SH-114,TXDOT BRIDGE DATA,-97.558708,33.088193,USGS-08044500,nearby_other_stream,0.31,False,weak,11,4,3.58
+LWC-1251,Fm 718,Moss Branch,Tarrant,Bridge Class,TXDOT,2.7 MI W OF LOOP 496,TXDOT BRIDGE DATA,-97.463281,32.991073,USGS-08044800,nearby_other_stream,12.26,False,weak,20,13,4.01
+LWC-1252,Fm 3479 (Harmon Rd),"Big Fossil Creek, Trib",Tarrant,Bridge Class,TXDOT,.6 MI W OF US-287/US-81,TXDOT BRIDGE DATA,-97.335722,32.89431,USGS-08048800,nearby_other_stream,12.64,True,weak,30,26,6.13
+LWC-1713,Fm 2755,Bear Creek,Collin,Bridge Class,TXDOT,0.35 MI E OF SH 78 BUS G,TXDOT BRIDGE DATA,-96.431602,33.021513,USGS-08061000,nearby_other_stream,4.1,False,weak,17,116,1.67
+LWC-1714,Sh 342,Cedar Creek,Dallas,Bridge Class,TXDOT,SH 342 AT CEDAR CREEK,TXDOT BRIDGE DATA,-96.799355,32.747073,USGS-08057410,gauge_downstream,7.39,False,fair,45,80,10.37
+LWC-1715,Lp 12 Wb,White Rock Creek Relief,Dallas,Bridge Class,TXDOT,2.55MI E OF US75,TXDOT BRIDGE DATA,-96.730499,32.856113,USGS-08057200,nearby_other_stream,4.43,True,weak,34,86,10.01
+LWC-1716,Lp 12 Wb,White Rock Creek Relief,Dallas,Bridge Class,TXDOT,2.65MI E OF US75,TXDOT BRIDGE DATA,-96.728399,32.857007,USGS-08057200,gauge_upstream,4.46,True,good,34,87,9.39
+LWC-1717,Lp 12 Wb,White Rock Creek,Dallas,Bridge Class,TXDOT,2.8MI E OF US75,TXDOT BRIDGE DATA,-96.72464,32.858695,USGS-08057200,nearby_other_stream,4.53,True,weak,34,87,9.39
+LWC-1718,Eb Loop 12,White Rock Creek Relief,Dallas,Bridge Class,TXDOT,2.55MI E OF US75,TXDOT BRIDGE DATA,-96.730312,32.855811,USGS-08057200,gauge_upstream,4.46,True,good,34,86,10.01
+LWC-1719,Lp 12 Eb,White Rock Creek Relief,Dallas,Bridge Class,TXDOT,2.65MI E OF US75,TXDOT BRIDGE DATA,-96.72826,32.856686,USGS-08057200,gauge_upstream,4.49,True,good,34,87,9.39
+LWC-1720,Lp 12 Eb,White Rock Creek,Dallas,Bridge Class,TXDOT,2.8MI E OF US78,TXDOT BRIDGE DATA,-96.724444,32.858422,USGS-08057200,nearby_other_stream,4.56,True,weak,34,87,9.39
+LWC-1721,Ih 635 W Frontage Rd,White Rock Creek,Dallas,Bridge Class,TXDOT,1.28 MI E OF SH 289,TXDOT BRIDGE DATA,-96.781575,32.924651,USGS-08057200,gauge_downstream,4.57,True,good,27,81,4.61
+LWC-1722,Ih 635 E Frontage Rd,White Rock Creek,Dallas,Bridge Class,TXDOT,1.28 MI E OF SH 289,TXDOT BRIDGE DATA,-96.781295,32.923808,USGS-08057200,gauge_downstream,4.47,True,good,27,81,4.61
+LWC-1724,Ih 45 W Frontage Rd,Bear Creek,Ellis,Bridge Class,TXDOT,5.2 MI N OF FM 813,TXDOT BRIDGE DATA,-96.664214,32.506458,,none,22.31,False,weak,69,93,5.94
+LWC-1725,Ih 45 E Frontage Rd,Bear Creek,Ellis,Bridge Class,TXDOT,5.2 MI N OF FM 813,TXDOT BRIDGE DATA,-96.663352,32.506124,,none,22.27,False,weak,69,93,5.94
+LWC-1737,Ih 35 E Frontage Rd,Red Oak Creek,Ellis,Bridge Class,TXDOT,1.50 MI S  OF FM 664,TXDOT BRIDGE DATA,-96.821734,32.510822,,none,23.32,False,weak,68,77,5.23
+LWC-1742,Fm 661,Mountain Creek,Ellis,Bridge Class,TXDOT,1.00 MI N  OF US 287,TXDOT BRIDGE DATA,-97.06456,32.525723,USGS-08049700,nearby_other_stream,7.07,False,weak,67,53,5.09
+LWC-2211,Oliver Creek Rd,Oliver Creek,Denton,Vented Ford,COUNTY,"32.04 FT W OF OLIVER CREEK, 1.63 MI W OF FM 1384",TXDOT COUNTY MAP,-97.36687,33.11928,USGS-08053500,nearby_other_stream,7.11,False,weak,8,23,6.75
+LWC-2219,Swafford Rd,"Denton Creek, Trib",Denton,Vented Ford,COUNTY,1.48 MI W OF CR 156,TXDOT COUNTY MAP,-97.311252,33.147267,USGS-08053500,gauge_downstream,3.69,True,good,5,28,4.65
+LWC-2226,Tim Donald Rd,"Denton Creek, Trib",Denton,Vented Ford,COUNTY,0.23 MI W OF FM 1384,TXDOT COUNTY MAP,-97.295068,33.116171,USGS-08053500,nearby_other_stream,0.52,True,weak,8,30,4.17
+LWC-2504,Thomas St,Little Booger Creek,Johnson,Bridge Class,TXDOT,88.89 FT N OF MARKET ST,IFFL,-97.337806,32.54038,USGS-08048890,nearby_other_stream,2.15,False,weak,65,26,5.76
+LWC-2505,Cr 920,Shannon Creek,Johnson,Unvented Ford,COUNTY,,IFFL,-97.370556,32.525695,USGS-08048890,gauge_downstream,5.39,False,fair,67,22,6.81
+LWC-2506,Cr 601A,Quil Miller Creek,Johnson,Vented Ford,COUNTY,,IFFL,-97.293442,32.53559,USGS-08048890,nearby_other_stream,2.05,False,weak,66,30,5.8
+LWC-2507,Irene St,"Village Creek, Trib",Johnson,Vented Ford,CITY,,IFFL,-97.32813,32.530628,USGS-08048890,nearby_other_stream,1.5,True,weak,66,27,6.39
+LWC-2508,Warren St,Little Booger Creek,Johnson,Bridge Class,TXDOT,115.73 FT S OF W MILLER ST,IFFL,-97.322723,32.53904,USGS-08048890,nearby_other_stream,0.72,False,weak,66,27,6.39
+LWC-2509,Tarrant Ave,"Village Creek, Trib",Johnson,Vented Ford,CITY,,IFFL,-97.324466,32.539053,USGS-08048890,nearby_other_stream,0.89,True,weak,66,27,6.39
+LWC-2510,Lovie Thomas Ln,"Quil Miller Creek, Trib",Johnson,Vented Ford,CITY,,IFFL,-97.267455,32.531983,USGS-08048890,nearby_other_stream,4.52,False,weak,66,33,4.68
+LWC-3025,Nine Mile Azle Rd,Cottonwood Branch,Tarrant,Vented Ford,COUNTY,,TXDOT COUNTY MAP,-97.507659,32.849818,USGS-08044800,nearby_other_stream,12.78,False,weak,35,9,6.27
+LWC-4051,King Rd,Buffalo Creek,Rockwall,Vented Ford,COUNTY,,FIS,-96.452888,32.817286,USGS-08061551,nearby_other_stream,4.38,False,weak,38,114,8.22
+LWC-4052,Mims Rd,Buffalo Creek,Rockwall,Bridge Class,CITY,,FIS,-96.450009,32.895309,USGS-08061480,nearby_other_stream,6.7,False,weak,30,114,6.8
+LWC-4053,Ih 30,"Buffalo Creek, Trib 1",Rockwall,Bridge Class,TXDOT,,FIS,-96.442011,32.913919,USGS-08061480,nearby_other_stream,5.18,False,weak,28,115,4.15
+LWC-4054,Industrial Blvd,"Buffalo Creek, Trib 1",Rockwall,Vented Ford,CITY,,FIS,-96.442988,32.914689,USGS-08061480,nearby_other_stream,5.06,False,weak,28,115,4.15
+LWC-4055,Old Millwood Rd,Camp Creek,Rockwall,Vented Ford,COUNTY,,FIS,-96.420058,32.976069,USGS-08061480,nearby_other_stream,5.66,False,weak,22,117,1.62
+LWC-4056,Fm 552,Camp Creek,Rockwall,Bridge Class,TXDOT,,VGI,-96.415974,32.967276,USGS-08061480,nearby_other_stream,5.63,False,weak,23,118,1.78
+LWC-4062,Terry Ln,Yankee Creek,Rockwall,Vented Ford,CITY,,FIS,-96.491183,32.839308,USGS-08061551,nearby_other_stream,4.53,False,weak,36,110,10.3
+LWC-4784,Persimmion Rd,Alta Mesa,Dallas,Bridge Class,TXDOT,,FIS,-96.771425,32.675472,USGS-08057410,nearby_other_stream,4.89,False,weak,52,82,5.35
+LWC-4785,Tracy Rd,Alta Mesa,Dallas,Vented Ford,CITY,,FIS,-96.774783,32.671609,USGS-08057410,nearby_other_stream,5.42,False,weak,52,82,5.35
+LWC-4786,Stuart Simpson Rd,"Alta Mesa, Five Mile Creek Tr*",Dallas,Bridge Class,TXDOT,,FIS,-96.776609,32.666075,USGS-08057410,nearby_other_stream,5.99,False,weak,53,82,5.17
+LWC-4787,Arapaho Rd,Arapaho Branch,Dallas,Bridge Class,CITY,,FIS,-96.795914,32.962611,USGS-08057200,nearby_other_stream,8.94,False,weak,23,80,3.89
+LWC-4788,Round Rock Rd,Arapaho Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.779551,32.956012,USGS-08057200,nearby_other_stream,7.72,False,weak,24,82,3.91
+LWC-4789,Tophill Rd,Arapaho Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.781242,32.952983,USGS-08057200,nearby_other_stream,7.44,False,weak,24,81,4.31
+LWC-4790,Mercer Dr,Ash Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.700144,32.817444,USGS-08057300,nearby_other_stream,2.59,False,weak,38,89,10.22
+LWC-4791,Peavy Rd,Ash Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.68717,32.83036,USGS-08057300,nearby_other_stream,4.34,False,weak,36,91,9.52
+LWC-4792,Ferguson Rd,Ash Creek South Fork,Dallas,Bridge Class,TXDOT,,FIS,-96.696774,32.813737,USGS-08057300,nearby_other_stream,2.77,False,weak,38,90,10.23
+LWC-4793,Lakeland Dr,Ash Creek South Fork,Dallas,Bridge Class,TXDOT,,FIS,-96.702445,32.812898,USGS-08057300,nearby_other_stream,2.23,False,weak,38,89,10.22
+LWC-4794,Park Ln,Bachman Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.827531,32.87394,USGS-08057200,nearby_other_stream,6.83,False,weak,32,77,6.86
+LWC-4795,Walnut St,Audelia Branch (Jackson Branc*,Dallas,Bridge Class,TXDOT,,FIS,-96.717725,32.922828,USGS-08057200,nearby_other_stream,5.21,False,weak,27,88,5.42
+LWC-4796,Macarthur Blvd,Bear Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.960118,32.779305,USGS-08049500,nearby_other_stream,3.71,False,weak,42,63,7.03
+LWC-4797,Uhl Rd,Bear Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.839669,32.562816,,none,18.81,False,weak,63,76,7.49
+LWC-4798,Paza Dr,Bennet Branch,Dallas,Vented Ford,CITY,,FIS,-96.594171,32.754814,USGS-08061750,nearby_other_stream,8.74,False,weak,44,100,12.29
+LWC-4799,Agnew St,Bennet Branch,Dallas,Vented Ford,CITY,,FIS,-96.592443,32.75757,USGS-08061750,nearby_other_stream,8.51,False,weak,44,100,12.29
+LWC-4800,Shady Brook Ln,Bentle Branch,Dallas,Vented Ford,CITY,,FIS,-96.935539,32.611807,,none,15.38,False,weak,58,66,5.62
+LWC-4801,Sh 66,Bradfield Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.597474,32.909982,USGS-08061540,nearby_other_stream,5.77,False,weak,29,100,7.94
+LWC-4802,Castle Dr,Bradfield Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.61776,32.922126,USGS-08061540,nearby_other_stream,4.21,False,weak,27,98,7.41
+LWC-4803,Mars Dr,Bradfield Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.621585,32.924879,USGS-08061540,nearby_other_stream,3.94,False,weak,27,97,7.05
+LWC-4804,Lake Hill Ct,Browning Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.822003,32.87681,USGS-08057200,nearby_other_stream,6.26,False,weak,32,77,6.86
+LWC-4805,Inwood Rd,Browning Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.821121,32.8781,USGS-08057200,nearby_other_stream,6.15,False,weak,32,77,6.86
+LWC-4806,Larmanda St,Caruth Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.746071,32.86437,USGS-08057200,nearby_other_stream,2.94,False,weak,33,85,9.37
+LWC-4807,Moore St,Cedar Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.803934,32.747463,USGS-08057410,gauge_downstream,7.76,False,fair,45,79,10.11
+LWC-4881,S Franklin St,Elmwood Branch,Dallas,Vented Ford,CITY,,FIS,-96.859034,32.722986,USGS-08057000,nearby_other_stream,6.73,False,weak,47,74,7.88
+LWC-4808,Clarendon Dr,Cedar Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.812422,32.742046,USGS-08057410,gauge_downstream,8.12,False,fair,45,78,9.78
+LWC-4809,Ewing Ave,Cedar Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.812749,32.742076,USGS-08057410,gauge_downstream,8.15,False,fair,45,78,9.78
+LWC-4810,Clarendon Dr,Cedar Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.819643,32.735545,USGS-08057410,gauge_downstream,8.43,False,fair,46,78,8.88
+LWC-4811,Beckley Ave,Cedar Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.822717,32.732088,USGS-08057410,gauge_downstream,8.57,False,fair,46,77,8.8
+LWC-4812,Zangs Blvd,Cedar Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.825472,32.73281,USGS-08057410,gauge_downstream,8.84,False,fair,46,77,8.8
+LWC-4813,Clarendon Dr,Cedar Creek,Dallas,Vented Ford,CITY,,FIS,-96.831514,32.734484,USGS-08057410,gauge_downstream,9.44,False,fair,46,76,8.81
+LWC-4814,Polk St,Cedar Creek,Dallas,Vented Ford,CITY,,FIS,-96.840038,32.736019,USGS-08057410,gauge_downstream,10.25,False,fair,46,75,8.66
+LWC-4815,Clarendon Dr,Cedar Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.841784,32.735473,USGS-08057410,gauge_downstream,10.38,False,fair,46,75,8.66
+LWC-4816,Louisiana Ave,Cedar Creek South Branch,Dallas,Vented Ford,CITY,,FIS,-96.828984,32.723295,USGS-08057000,nearby_other_stream,5.77,False,weak,47,77,8.93
+LWC-4817,Lucas St,Cedar Springs Branch,Dallas,Vented Ford,CITY,,FIS,-96.827549,32.80702,USGS-08056500,nearby_other_stream,2.34,False,weak,39,77,9.77
+LWC-4818,Kings Rd,Cedar Springs Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.820161,32.819212,USGS-08056500,nearby_other_stream,2.11,False,weak,38,77,9.65
+LWC-4819,Hale St,Chalk Hill Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.907221,32.752649,USGS-08050100,nearby_other_stream,1.79,False,weak,44,69,7.93
+LWC-4820,Counts Blvd,Chalk Hill Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.902913,32.744582,USGS-08050100,nearby_other_stream,2.25,False,weak,45,69,7.46
+LWC-4821,South Counts Blvd,Chalk Hill Branch,Dallas,Vented Ford,CITY,,FIS,-96.901113,32.743384,USGS-08050100,nearby_other_stream,2.45,False,weak,45,69,7.46
+LWC-4822,Jefferson Blvd,Chalk Hill Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.897859,32.737641,USGS-08050100,nearby_other_stream,2.97,False,weak,46,70,6.71
+LWC-4823,Valewood Pkwy,Cooks Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.891853,32.938503,USGS-08055560,gauge_downstream,8.1,False,fair,26,70,4.91
+LWC-4824,Bee St,Cooks Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.897126,32.934174,USGS-08055560,gauge_downstream,7.45,False,fair,26,70,4.91
+LWC-4825,Spring Valley Ln,Cooks Branch,Dallas,Vented Ford,CITY,,FIS,-96.891577,32.939087,USGS-08055560,gauge_downstream,8.17,False,fair,26,70,4.91
+LWC-4826,Josey Ln,Cooks Branch,Dallas,Vented Ford,CITY,,FIS,-96.890511,32.939454,USGS-08055560,gauge_downstream,8.25,False,fair,26,70,4.91
+LWC-4827,Hollandale Ln,Cooks Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.884857,32.943188,USGS-08055560,gauge_downstream,8.86,False,fair,25,71,4.3
+LWC-4828,Sylvan Ave,Coomb'S Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.835635,32.767042,USGS-08057410,gauge_downstream,11.44,False,fair,43,76,9.43
+LWC-4829,Colorado Blvd,Coomb'S Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.848579,32.759164,USGS-08057410,gauge_downstream,12.0,False,fair,44,75,8.86
+LWC-4830,Plymouth Rd,Coomb'S Creek,Dallas,Vented Ford,CITY,,FIS,-96.86252,32.750537,USGS-08057410,gauge_downstream,12.77,False,fair,44,73,7.74
+LWC-4831,Ravinia Dr,Coomb'S Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.86998,32.744619,USGS-08057410,gauge_downstream,13.21,False,fair,45,73,7.26
+LWC-4832,Barnett Ave,Coomb'S Creek,Dallas,Vented Ford,CITY,,FIS,-96.871458,32.74503,USGS-08057410,gauge_downstream,13.35,False,fair,45,72,6.74
+LWC-4833,Jefferson Blvd,Coomb'S Creek,Dallas,Vented Ford,CITY,,FIS,-96.875033,32.742435,USGS-08057410,gauge_downstream,13.58,False,fair,45,72,6.74
+LWC-4834,Gibsondell Ave,Coomb'S Creek,Dallas,Vented Ford,CITY,,FIS,-96.877421,32.737719,USGS-08057410,gauge_downstream,13.66,False,fair,46,72,6.82
+LWC-4835,Ivandell Ave,Coomb'S Creek,Dallas,Vented Ford,CITY,,FIS,-96.877506,32.735883,USGS-08057410,gauge_downstream,13.62,False,fair,46,72,6.82
+LWC-4836,Story Rd,Cottonwood Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.977232,32.864837,USGS-08055560,nearby_other_stream,4.46,False,weak,33,62,7.89
+LWC-4837,Belt Line Rd,Cottonwood Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.991694,32.86705,USGS-08055560,gauge_downstream,5.75,False,fair,33,60,6.96
+LWC-4838,4Th St,Cottonwood Creek Of Grand Pra*,Dallas,Vented Ford,CITY,,FIS,-97.000181,32.730964,USGS-08050100,gauge_downstream,7.24,False,fair,46,59,6.75
+LWC-4839,Carrier Pkwy,Cottonwood Creek At Grand Pra*,Dallas,Bridge Class,TXDOT,,FIS,-97.015045,32.726946,USGS-08050100,gauge_downstream,8.7,False,fair,47,58,6.88
+LWC-4840,Robinson Rd,Cottonwood Creek Of Grand Pra*,Dallas,Bridge Class,TXDOT,,FIS,-97.019549,32.72812,USGS-08049500,nearby_other_stream,4.49,False,weak,47,58,6.88
+LWC-4841,Great Southwest Pkwy,Cottonwood Creek Of Grand Pra*,Tarrant,Bridge Class,TXDOT,,FIS,-97.043678,32.726551,USGS-08050100,gauge_downstream,11.3,False,fair,47,55,6.92
+LWC-4842,Stonewall Rd,Cottonwood Creek Of Lake Ray *,Dallas,Bridge Class,TXDOT,,FIS,-96.521409,32.962262,USGS-08061750,gauge_downstream,20.97,False,fair,23,107,2.09
+LWC-4843,Whitley Rd,Cottonwood Creek Of Lake Ray *,Dallas,Bridge Class,TXDOT,,FIS,-96.528232,32.97681,USGS-08061750,gauge_downstream,22.64,False,fair,22,107,2.31
+LWC-4844,Arapaho Rd,Cottonwood Creek Of Richardson,Dallas,Bridge Class,TXDOT,,FIS,-96.747363,32.963092,USGS-08057200,gauge_downstream,8.25,False,fair,23,85,4.05
+LWC-4845,Wisteria Way,Cottonwood Creek Of Richardson,Dallas,Bridge Class,TXDOT,,FIS,-96.748105,32.965206,USGS-08057200,gauge_downstream,8.48,False,fair,23,85,4.05
+LWC-4846,Melrose Dr,Cottonwood Creek Of Richardson,Dallas,Bridge Class,TXDOT,,FIS,-96.747466,32.970751,USGS-08057200,gauge_downstream,9.1,False,fair,22,85,3.93
+LWC-4847,Brentwood Ln,Cottonwood Creek Of Richardson,Dallas,Bridge Class,TXDOT,,FIS,-96.745852,32.974172,USGS-08057200,gauge_downstream,9.49,False,fair,22,85,3.93
+LWC-4848,Ih 45 W Frontage Rd,Cottonwood Creek Of Tenmile C*,Dallas,Bridge Class,TXDOT,,FIS,-96.682505,32.596684,USGS-08057410,nearby_other_stream,13.31,False,weak,60,91,8.31
+LWC-4849,Kissell Ln,Cottonwood Creek Of Tenmile C*,Dallas,Bridge Class,TXDOT,,FIS,-96.6868,32.595923,USGS-08057410,nearby_other_stream,13.24,False,weak,60,91,8.31
+LWC-4850,Carrier Pkwy,Cottonwood Creek South Fork,Dallas,Bridge Class,TXDOT,,FIS,-97.01536,32.723878,USGS-08050100,gauge_downstream,8.83,False,fair,47,58,6.88
+LWC-4851,Robinson Rd,Cottonwood Creek South Fork,Dallas,Bridge Class,TXDOT,,FIS,-97.01965,32.720149,USGS-08050100,gauge_downstream,9.35,False,fair,47,58,6.88
+LWC-4852,Marshall Dr,Cottonwood Creek South Fork,Dallas,Bridge Class,TXDOT,,FIS,-97.018624,32.720771,USGS-08050100,gauge_downstream,9.24,False,fair,47,58,6.88
+LWC-4853,West Fwy,Cottonwood Creek South Fork,Dallas,Vented Ford,CITY,,FIS,-97.023984,32.715115,USGS-08050100,gauge_downstream,9.94,False,fair,48,57,7.44
+LWC-4854,Singleton Blvd,Delaware Creek,Dallas,Vented Ford,CITY,,FIS,-96.917717,32.793825,USGS-08057000,gauge_downstream,9.2,False,fair,40,68,7.07
+LWC-4855,Balleywood Rd,Delaware Creek,Dallas,Vented Ford,CITY,,FIS,-96.93007,32.792258,USGS-08057000,gauge_downstream,10.29,False,fair,40,66,6.81
+LWC-4856,Oakdale Rd,Delaware Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.936217,32.793919,USGS-08057000,gauge_downstream,10.89,False,fair,40,66,6.81
+LWC-4857,Shady Grove Rd,Delaware Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.944928,32.801094,USGS-08057000,gauge_downstream,11.86,False,fair,39,65,6.72
+LWC-4858,Senter Rd,Delaware Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.946899,32.803247,USGS-08057000,gauge_downstream,12.1,False,fair,39,65,6.72
+LWC-4859,Rock Island Rd,Delaware Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.952096,32.814691,USGS-08057000,gauge_downstream,12.95,False,fair,38,64,6.92
+LWC-4860,Story Rd,Delaware Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.976524,32.84113,USGS-0804956950,nearby_other_stream,5.13,False,weak,35,62,7.37
+LWC-4861,Lawther Dr,Dixon Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.707144,32.837806,USGS-08057300,gauge_downstream,3.67,False,fair,36,89,9.16
+LWC-4862,Buckner Blvd,Dixon Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.706135,32.838498,USGS-08057300,gauge_downstream,3.79,False,fair,36,89,9.16
+LWC-4863,Peavy Rd,Dixon Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.704843,32.844701,USGS-08057300,gauge_downstream,4.45,False,fair,35,89,9.26
+LWC-4864,Easton Rd,Dixon Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.701369,32.852621,USGS-08057300,gauge_downstream,5.39,False,fair,34,89,8.58
+LWC-4865,Kingsley Rd,Dixon Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.698409,32.878874,USGS-08057300,gauge_downstream,8.21,False,fair,32,90,8.48
+LWC-4866,Jackson St,Dry Branch,Dallas,Vented Ford,CITY,,FIS,-96.996038,32.817167,USGS-0804956950,nearby_other_stream,1.91,False,weak,38,60,7.54
+LWC-4867,Pic Dr,Dry Branch,Dallas,Vented Ford,CITY,,FIS,-96.996928,32.819134,USGS-0804956950,nearby_other_stream,2.03,False,weak,38,60,7.54
+LWC-4868,Cross Country Trl,Dry Branch,Dallas,Vented Ford,CITY,,FIS,-96.996697,32.824098,USGS-0804956950,nearby_other_stream,2.5,False,weak,37,60,7.17
+LWC-4869,Pocatello Dr,Dry Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.999246,32.841482,USGS-0804956950,nearby_other_stream,4.23,False,weak,35,60,7.2
+LWC-4870,Briarwood Dr,Duck Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.641209,32.887991,USGS-08061750,gauge_downstream,18.03,False,fair,31,95,8.52
+LWC-4871,Belt Line Rd,Duck Creek,Dallas,Bridge Class,CITY,,FIS,-96.682069,32.945234,USGS-08061750,gauge_downstream,25.28,False,fair,25,91,4.89
+LWC-4872,Plano Rd,Duck Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.699869,32.959404,USGS-08061540,nearby_other_stream,7.97,False,weak,24,90,4.68
+LWC-4873,Arapaho Rd,Duck Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.700294,32.960664,USGS-08061540,nearby_other_stream,8.01,False,weak,23,89,3.77
+LWC-4874,East Hebron Pkwy,Dudley Branch,Denton,Vented Ford,CITY,,FIS,-96.88777,33.024569,USGS-08053009,nearby_other_stream,2.76,False,weak,17,71,2.06
+LWC-4875,Seco Blvd,Elam Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.693425,32.737763,USGS-08057410,nearby_other_stream,5.19,False,weak,46,90,10.76
+LWC-4876,Hillburn Dr,Elam Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.691636,32.741903,USGS-08057410,nearby_other_stream,5.62,False,weak,45,90,11.19
+LWC-4877,Umphress Rd,Elam Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.691423,32.74243,USGS-08057410,nearby_other_stream,5.68,False,weak,45,90,11.19
+LWC-4878,Tillman St,Elam Creek,Dallas,Vented Ford,CITY,,FIS,-96.691432,32.744494,USGS-08057410,nearby_other_stream,5.84,False,weak,45,90,11.19
+LWC-4879,Lake June Rd,Elam Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.695132,32.734347,USGS-08057410,nearby_other_stream,4.83,False,weak,46,90,10.76
+LWC-4880,Clarendon Dr,Elmwood Branch,Dallas,Vented Ford,CITY,,FIS,-96.833005,32.734728,USGS-08057410,gauge_downstream,9.58,False,fair,46,76,8.81
+LWC-4882,Bruton Rd,Estes Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.660334,32.748707,USGS-08057410,nearby_other_stream,8.41,False,weak,45,93,10.53
+LWC-4883,St Augustine Dr,Estes Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.656881,32.751156,USGS-08057410,nearby_other_stream,8.83,False,weak,44,94,11.73
+LWC-4884,Webb Chapel Rd,Farmers Branch Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.87317,32.91826,USGS-08055560,gauge_downstream,7.33,False,fair,28,72,5.03
+LWC-4885,Veronica Rd,Farmers Branch Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.877962,32.917456,USGS-08055560,gauge_downstream,6.94,False,fair,28,72,5.03
+LWC-4886,Valley View Ln,Farmers Branch Creek,Dallas,Bridge Class,CITY,,FIS,-96.866759,32.923972,USGS-08055560,gauge_downstream,8.2,False,fair,27,73,4.33
+LWC-4887,Valley View Ln,Farmers Branch Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.864559,32.924353,USGS-08055560,gauge_downstream,8.38,False,fair,27,73,4.33
+LWC-4888,Mathews Rd,Fish Creek,Dallas,Bridge Class,TXDOT,,FIS,-97.030385,32.665509,USGS-08050100,gauge_downstream,13.53,False,fair,53,56,5.6
+LWC-4889,Great Southwest Pkwy,Fish Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.042073,32.659222,USGS-08050100,gauge_downstream,14.81,False,fair,54,55,5.01
+LWC-4890,Sh 360,Fish Creek North Fork,Tarrant,Bridge Class,TXDOT,,FIS,-97.062696,32.663437,USGS-08049700,nearby_other_stream,9.88,False,weak,53,53,7.18
+LWC-4891,Westmoreland Rd,Fivemile Creek South Prong,Dallas,Bridge Class,TXDOT,,FIS,-96.874615,32.706529,USGS-08050100,nearby_other_stream,6.81,False,weak,49,72,7.28
+LWC-4892,Centennial Blvd,Floyd Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.735648,32.939329,USGS-08057200,gauge_downstream,5.9,False,fair,26,86,4.91
+LWC-4893,Spring Valley Rd,Floyd Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.735359,32.940092,USGS-08057200,gauge_downstream,5.99,False,fair,25,86,4.17
+LWC-4894,Kaufman St,Floyd Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.733887,32.948076,USGS-08057200,gauge_downstream,6.87,False,fair,25,86,4.17
+LWC-4895,Forest Ln,"White Rock Creek, Floyd Branch",Dallas,Bridge Class,TXDOT,,FIS,-96.775047,32.909722,USGS-08057200,gauge_downstream,2.85,True,good,29,82,6.99
+LWC-4896,Lawnview Ave,Forney Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.717615,32.779278,USGS-08057300,nearby_other_stream,3.36,False,weak,42,88,11.9
+LWC-4897,Ih 35 West Frontage Rd,Furneaux Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.930364,32.980614,USGS-08055500,gauge_downstream,2.09,False,fair,21,66,2.83
+LWC-4898,Ih 35 East Frontage Rd,Furneaux Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.92915,32.981637,USGS-08055500,gauge_downstream,2.25,False,fair,21,67,2.96
+LWC-4899,Rosemeade Pkwy,Furneaux Creek,Denton,Bridge Class,TXDOT,,FIS,-96.879233,33.011616,USGS-08055500,gauge_downstream,7.92,False,fair,18,72,2.44
+LWC-4900,Cabell Dr,Hackberry Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.992363,32.902125,USGS-08055560,gauge_downstream,6.6,False,fair,29,60,7.11
+LWC-4901,W Redbud St,Halls Branch,Dallas,Vented Ford,CITY,,FIS,-96.758724,32.590894,USGS-08057410,nearby_other_stream,13.16,False,weak,60,84,7.9
+LWC-4902,W Cedar St,Halls Branch,Dallas,Vented Ford,CITY,,FIS,-96.758835,32.591551,USGS-08057410,nearby_other_stream,13.09,False,weak,60,84,7.9
+LWC-4903,W Main St,Halls Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.75846,32.592204,USGS-08057410,nearby_other_stream,13.01,False,weak,60,84,7.9
+LWC-4904,W First St,Halls Branch,Dallas,Vented Ford,CITY,,FIS,-96.758715,32.592809,USGS-08057410,nearby_other_stream,12.95,False,weak,60,84,7.9
+LWC-4905,W Fourth St,Halls Branch,Dallas,Vented Ford,CITY,,FIS,-96.75917,32.59531,USGS-08057410,nearby_other_stream,12.68,False,weak,60,84,7.9
+LWC-4906,W Sixth St,Halls Branch,Dallas,Vented Ford,CITY,,FIS,-96.760842,32.597838,USGS-08057410,nearby_other_stream,12.43,False,weak,60,83,7.92
+LWC-4907,Fireside Dr,Hatfield Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.662562,32.697941,USGS-08057410,nearby_other_stream,6.94,False,weak,50,93,9.36
+LWC-4908,Saint Augustine Dr,Hatfield Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.657099,32.716617,USGS-08057410,nearby_other_stream,7.43,False,weak,48,94,10.29
+LWC-4909,Young Blvd,Heath Creek,Dallas,Vented Ford,CITY,,FIS,-96.865391,32.597544,,none,17.23,False,weak,60,73,7.0
+LWC-4910,Ravenview Rd,Hickory Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.616802,32.690381,USGS-08057410,nearby_other_stream,11.3,False,weak,50,98,11.91
+LWC-4911,Arrowdell Rd,Hickory Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.622116,32.695846,USGS-08057410,nearby_other_stream,10.72,False,weak,50,97,11.36
+LWC-4912,Rylie Crest Rd,Hickory Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.622998,32.699433,USGS-08057410,nearby_other_stream,10.6,False,weak,50,97,11.36
+LWC-4913,Old Seagoville Rd,Hickory Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.622964,32.704822,USGS-08057410,nearby_other_stream,10.57,False,weak,49,97,11.56
+LWC-4914,Hickory Tree Rd,Hickory Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.623726,32.706994,USGS-08057410,nearby_other_stream,10.49,False,weak,49,97,11.56
+LWC-4915,Eleanor Dr,Hickory Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.623966,32.711244,USGS-08057410,nearby_other_stream,10.47,False,weak,48,97,11.51
+LWC-4916,Elam Rd,Hickory Creek,Dallas,Vented Ford,CITY,,FIS,-96.624798,32.719205,USGS-08057410,nearby_other_stream,10.47,False,weak,48,97,11.51
+LWC-4917,Stein Ave,Hickory Creek,Dallas,Vented Ford,CITY,,FIS,-96.627761,32.730845,USGS-08057410,nearby_other_stream,10.43,False,weak,46,97,12.91
+LWC-4918,Lake June Rd,Hickory Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.629242,32.734084,USGS-08057410,nearby_other_stream,10.4,False,weak,46,97,12.91
+LWC-4919,Central Expy,Honey Springs Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.751859,32.710565,USGS-08057410,gauge_downstream,1.53,False,fair,48,84,6.44
+LWC-4920,Central Expy,Honey Springs Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.752071,32.710524,USGS-08057410,gauge_downstream,1.55,False,fair,48,84,6.44
+LWC-4921,Wilhurt Ave,Honey Springs Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.770447,32.710438,USGS-08057410,gauge_downstream,3.25,False,fair,48,82,6.9
+LWC-4922,Bonnie View Dr,Honey Springs Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.77421,32.711131,USGS-08057410,gauge_downstream,3.61,False,fair,48,82,6.9
+LWC-4923,Prosperity Rd,Honey Springs Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.777206,32.711974,USGS-08057410,gauge_downstream,3.9,False,fair,48,82,6.9
+LWC-4924,Sunnyvale St,Honey Springs Branch,Dallas,Vented Ford,CITY,,FIS,-96.785585,32.713825,USGS-08057410,gauge_downstream,4.71,False,fair,48,81,7.59
+LWC-4925,Stovall Dr,Honey Springs Branch,Dallas,Vented Ford,CITY,,FIS,-96.787955,32.713343,USGS-08057410,gauge_downstream,4.92,False,fair,48,81,7.59
+LWC-4926,Dumont Dr,Hunt Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.764945,32.946815,USGS-08057200,nearby_other_stream,6.44,False,weak,25,83,4.23
+LWC-4927,N Main St,Hutchins Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.714942,32.652271,USGS-08057410,nearby_other_stream,6.46,False,weak,54,88,7.14
+LWC-4928,N Denton St,Hutchins Creek,Dallas,Vented Ford,CITY,,FIS,-96.718757,32.650525,USGS-08057410,nearby_other_stream,6.55,False,weak,54,88,7.14
+LWC-4929,Vilbig Rd,West Irving Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.954958,32.79754,USGS-0804956950,nearby_other_stream,5.19,False,weak,40,64,7.14
+LWC-4930,Rogers Rd,West Irving Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.963065,32.8037,USGS-0804956950,nearby_other_stream,4.38,False,weak,39,63,7.13
+LWC-4931,Bowman St,West Irving Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.966195,32.805476,USGS-0804956950,nearby_other_stream,4.08,False,weak,39,63,7.13
+LWC-4932,7Th St,West Irving Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.970048,32.807868,USGS-0804956950,nearby_other_stream,3.74,False,weak,39,62,7.59
+LWC-4933,5Th St,West Irving Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.969811,32.809688,USGS-0804956950,nearby_other_stream,3.79,False,weak,39,63,7.13
+LWC-4934,Wanda Dr,West Irving Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.970223,32.809864,USGS-0804956950,nearby_other_stream,3.75,False,weak,39,62,7.59
+LWC-4935,Rock Island Rd,West Irving Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.971096,32.815319,USGS-0804956950,nearby_other_stream,3.82,False,weak,38,62,7.78
+LWC-4936,Story Rd,West Irving Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.976466,32.815625,USGS-0804956950,nearby_other_stream,3.36,False,weak,38,62,7.78
+LWC-4937,Church Rd,Jackson Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.732423,32.886036,USGS-08057300,gauge_downstream,8.62,False,fair,31,86,7.76
+LWC-4938,Harry Hines Blvd,Joe'S Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.881171,32.863692,USGS-08057000,gauge_downstream,11.32,False,fair,33,71,6.04
+LWC-4939,Denton Dr,Joe'S Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.879242,32.865079,USGS-08057000,gauge_downstream,11.37,False,fair,33,72,6.19
+LWC-4940,Shady Oak Ln,Joe'S Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.859943,32.885462,USGS-08057000,gauge_downstream,12.8,False,fair,31,74,5.46
+LWC-4941,Northaven Rd,Joe'S Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.849007,32.902301,USGS-08057000,gauge_downstream,14.4,False,fair,29,75,4.89
+LWC-4942,Forest Ln,Joe'S Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.846457,32.90957,USGS-08057000,gauge_downstream,15.15,False,fair,29,75,4.89
+LWC-4943,Northwest Hwy,Joe'S Creek West Fork,Dallas,Bridge Class,TXDOT,,FIS,-96.892188,32.861901,USGS-08055560,nearby_other_stream,3.8,False,weak,33,70,6.06
+LWC-4944,Lombardy Ln,Joe'S Creek West Fork (Daniel*,Dallas,Bridge Class,TXDOT,,FIS,-96.892147,32.866545,USGS-08055560,nearby_other_stream,3.67,False,weak,33,70,6.06
+LWC-4945,Manana Dr,Joe'S Creek West Fork (Daniel*,Dallas,Bridge Class,TXDOT,,FIS,-96.892113,32.873864,USGS-08055560,nearby_other_stream,3.59,False,weak,32,70,5.94
+LWC-4946,Duncan Perry Rd,Johnson Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.038579,32.767346,USGS-08049500,gauge_downstream,4.16,False,fair,43,56,7.35
+LWC-4947,Pleasant Run Rd,Keller Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.753542,32.603992,USGS-08057410,nearby_other_stream,11.64,False,weak,59,84,7.88
+LWC-4948,Robinson Rd,Kirby Creek,Dallas,Bridge Class,TXDOT,,FIS,-97.018309,32.6946,USGS-08050100,gauge_downstream,10.59,False,fair,50,58,7.44
+LWC-4949,Denton Dr,Knights Branch,Dallas,Vented Ford,CITY,,FIS,-96.83548,32.825166,USGS-08056500,nearby_other_stream,3.66,False,weak,37,76,8.79
+LWC-4950,Hillcrest Rd,Kiowa Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.783952,32.972639,USGS-08057200,nearby_other_stream,9.61,False,weak,22,81,3.81
+LWC-4951,11Th St,Little Cedar Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.795937,32.746374,USGS-08057410,gauge_downstream,7.08,False,fair,45,80,10.37
+LWC-4952,Danube Dr,Little Cedar Creek,Dallas,Vented Ford,CITY,,FIS,-96.799996,32.72663,USGS-08057000,nearby_other_stream,5.74,False,weak,47,80,8.53
+LWC-4953,Rowlett Rd,Long Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.569533,32.896224,USGS-08061750,gauge_downstream,14.89,False,fair,30,103,8.58
+LWC-4954,Kyle Rd,Long Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.57031,32.896828,USGS-08061750,gauge_downstream,14.98,False,fair,30,102,8.9
+LWC-4955,Lp 372,Long Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.573095,32.902522,USGS-08061750,gauge_downstream,15.67,False,fair,29,102,8.48
+LWC-4957,Northwest Dr,Long Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.622268,32.839251,USGS-08061750,gauge_downstream,13.24,False,fair,36,97,12.41
+LWC-4958,La Prada Dr,Long Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.635278,32.84329,USGS-08061750,gauge_downstream,14.5,False,fair,35,96,11.1
+LWC-4959,Sh 78,Long Branch,Dallas,Vented Ford,TXDOT,,FIS,-96.586372,32.982059,USGS-08061548,nearby_other_stream,2.83,False,weak,21,101,2.5
+LWC-4960,Dewitt Rd,Long Branch,Dallas,Vented Ford,CITY,,FIS,-96.596462,32.979911,USGS-08061540,nearby_other_stream,2.79,False,weak,22,100,3.02
+LWC-4961,Collins Rd,Long Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.561673,32.789156,USGS-08062000,gauge_downstream,18.19,False,fair,41,103,11.41
+LWC-4962,Tripp Rd,Long Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.566141,32.793596,USGS-08062000,gauge_downstream,18.81,False,fair,40,103,10.68
+LWC-4963,Danieldale Dr,Mauk Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.891492,32.633033,USGS-08050100,nearby_other_stream,13.39,False,weak,56,70,6.64
+LWC-4964,Alexander St,Mauk Branch,Dallas,Vented Ford,CITY,,FIS,-96.89861,32.649812,USGS-08050100,nearby_other_stream,11.42,False,weak,55,70,6.23
+LWC-4965,Meadow Lake Dr,Mc Commas Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.732851,32.827027,USGS-08057300,nearby_other_stream,2.14,False,weak,37,86,10.35
+LWC-4966,Sperry St,Mc Commas Branch,Dallas,Vented Ford,CITY,,FIS,-96.74018,32.826721,USGS-08057300,nearby_other_stream,2.41,False,weak,37,85,10.99
+LWC-4967,Wendover Rd,Mc Commas Branch,Dallas,Vented Ford,CITY,,FIS,-96.744019,32.827286,USGS-08057300,nearby_other_stream,2.67,False,weak,37,85,10.99
+LWC-4968,White Rock Trl,Mccree Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.728724,32.871877,USGS-08057200,nearby_other_stream,3.25,False,weak,32,87,8.95
+LWC-4969,Chiswell Rd,Mccree Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.725773,32.874177,USGS-08057200,nearby_other_stream,3.34,False,weak,32,87,8.95
+LWC-4970,Fieldcrest Dr,Mccree Branch,Dallas,Vented Ford,CITY,,FIS,-96.72239,32.87673,USGS-08057200,nearby_other_stream,3.49,False,weak,32,87,8.95
+LWC-4971,Davenport Rd,Mc Kamy Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.799487,32.976182,USGS-08053090,nearby_other_stream,10.26,False,weak,22,80,3.81
+LWC-4972,Wintergreen Rd,Mill Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.810622,32.618786,USGS-08057410,nearby_other_stream,12.11,False,weak,58,78,6.22
+LWC-4973,Davidson St,Mills Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.61825,32.908484,USGS-08061750,gauge_downstream,18.37,False,fair,29,98,7.0
+LWC-4974,Lavon Rd,Mills Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.628442,32.915061,USGS-08061750,gauge_downstream,19.52,False,fair,28,97,6.4
+LWC-4975,1St St,Mills Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.630771,32.915191,USGS-08061750,gauge_downstream,19.66,False,fair,28,96,6.35
+LWC-4976,Newsom Rd,North Mesquite Creek,Dallas,Vented Ford,CITY,,FIS,-96.569053,32.759203,USGS-08062000,gauge_downstream,15.52,False,fair,44,103,11.46
+LWC-4977,Tripp Rd,North Mesquite Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.596545,32.797654,USGS-08062000,gauge_downstream,20.51,False,fair,40,100,11.42
+LWC-4978,W Kiest Blvd,O'Guinn Creek,Dallas,Vented Ford,CITY,,FIS,-96.942246,32.705641,USGS-08050100,gauge_downstream,5.14,False,fair,49,65,5.53
+LWC-4979,Cedar Ridge Rd,O'Guinn Creek,Dallas,Vented Ford,CITY,,FIS,-96.925781,32.679965,USGS-08050100,gauge_downstream,7.77,False,fair,52,67,6.57
+LWC-4980,Davenport Rd,Osage Branch,Dallas,Vented Ford,CITY,,FIS,-96.793875,32.98255,USGS-08053090,nearby_other_stream,10.93,False,weak,21,80,3.65
+LWC-4981,Lagow St,Peaks Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.744409,32.770113,USGS-08057300,nearby_other_stream,4.63,False,weak,42,85,11.35
+LWC-4982,Fireside Dr,Prairie Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.674608,32.697949,USGS-08057410,nearby_other_stream,5.83,False,weak,50,92,9.04
+LWC-4983,Sh 75 Nb,Prairie Creek Of Richardson,Collin,Bridge Class,TXDOT,,FIS,-96.709142,32.993635,USGS-08061540,gauge_downstream,9.6,False,fair,20,89,3.28
+LWC-4984,Sh 75 Sb,Prairie Creek Of Richardson,Collin,Bridge Class,TXDOT,,FIS,-96.710225,32.993744,USGS-08061540,gauge_downstream,9.7,False,fair,20,88,3.17
+LWC-4985,Longmeade Dr,Rawhide Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.877791,32.931359,USGS-08055560,gauge_downstream,8.12,False,fair,26,72,4.37
+LWC-4986,Tom Field Rd,Rawhide Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.887488,32.925994,USGS-08055560,gauge_downstream,7.1,False,fair,27,71,4.73
+LWC-4987,Brookhaven Club Dr,Rawhide Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.870011,32.937788,USGS-08055560,gauge_downstream,9.13,False,fair,26,72,4.37
+LWC-4988,Wheatland Rd,Ricketts Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.831166,32.647553,USGS-08057410,nearby_other_stream,11.15,False,weak,55,76,5.62
+LWC-4989,Miller Rd,Rowlett Creek,Dallas,Bridge Class,CITY,,FIS,-96.592276,32.894016,USGS-08061540,gauge_upstream,7.61,True,good,30,100,8.29
+LWC-4990,Ben Davis Rd,Rowlett Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.611275,32.959466,USGS-08061540,gauge_upstream,0.3,True,good,24,98,4.82
+LWC-4991,Brand Rd,Rowlett Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.620402,32.965137,USGS-08061540,gauge_downstream,0.81,True,good,23,97,4.22
+LWC-4992,Blackburn Rd,Rowlett Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.630184,32.979289,USGS-08061540,gauge_downstream,2.61,True,good,22,96,3.4
+LWC-4993,Barrywood Dr,Royal Branch,Dallas,Vented Ford,CITY,,FIS,-96.781879,32.891221,USGS-08057200,nearby_other_stream,2.36,False,weak,30,81,6.76
+LWC-4994,Crouch Rd,Runyon Springs Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.791775,32.668772,USGS-08057410,nearby_other_stream,6.79,False,weak,53,80,5.05
+LWC-4995,Houston School Rd,Runyon Springs Branch,Dallas,Vented Ford,CITY,,FIS,-96.805761,32.646362,USGS-08057410,nearby_other_stream,9.45,False,weak,55,79,5.27
+LWC-4996,Lawther Dr,Rush Creek,Dallas,Vented Ford,CITY,,FIS,-96.731244,32.834642,USGS-08057300,nearby_other_stream,2.92,False,weak,36,86,10.49
+LWC-4997,Fisher Rd,Rush Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.731579,32.837906,USGS-08057300,nearby_other_stream,3.29,False,weak,36,86,10.49
+LWC-4998,Dalgreen Rd,Rush Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.732108,32.839976,USGS-08057300,nearby_other_stream,3.52,False,weak,36,86,10.49
+LWC-4999,Santa Barbara Dr,Rush Creek,Dallas,Vented Ford,CITY,,FIS,-96.739855,32.844197,USGS-08057300,nearby_other_stream,4.15,False,weak,35,86,10.42
+LWC-5000,Rockaway Dr,Rush Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.741293,32.844852,USGS-08057300,nearby_other_stream,4.27,False,weak,35,85,10.72
+LWC-5001,Patrick Rd,Rush Creek,Dallas,Vented Ford,CITY,,FIS,-96.744693,32.844998,USGS-08057300,nearby_other_stream,4.4,False,weak,35,85,10.72
+LWC-5002,Trammel Dr,Rush Creek,Dallas,Vented Ford,CITY,,FIS,-96.746604,32.845842,USGS-08057300,nearby_other_stream,4.56,False,weak,35,85,10.72
+LWC-5003,Gross Rd,South Mesquite Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.627726,32.784201,USGS-08062000,gauge_downstream,20.96,False,fair,41,97,13.26
+LWC-5004,Tom O Shanter Dr,South Mesquite Creek,Dallas,Vented Ford,CITY,,FIS,-96.657043,32.834212,USGS-08057300,nearby_other_stream,7.02,False,weak,36,94,10.38
+LWC-5005,Sybil Dr,South Mesquite Creek West Fork,Dallas,Bridge Class,TXDOT,,FIS,-96.634802,32.78682,USGS-08057300,nearby_other_stream,8.85,False,weak,41,96,13.38
+LWC-5006,Forney Ave,South Mesquite Creek West Fork,Dallas,Vented Ford,CITY,,FIS,-96.648685,32.791702,USGS-08057300,nearby_other_stream,7.46,False,weak,40,95,12.44
+LWC-5007,Sh 80 Eb Frontage Rd,South Mesquite Creek West Fork,Dallas,Vented Ford,TXDOT,,FIS,-96.64905,32.792005,USGS-08057300,nearby_other_stream,7.41,False,weak,40,95,12.44
+LWC-5008,Sh 80 Eb,South Mesquite Creek West Fork,Dallas,Bridge Class,TXDOT,,FIS,-96.649151,32.792281,USGS-08057300,nearby_other_stream,7.4,False,weak,40,95,12.44
+LWC-5009,Sh 80 Wb,South Mesquite Creek West Fork,Dallas,Bridge Class,TXDOT,,FIS,-96.64921,32.792468,USGS-08057300,nearby_other_stream,7.39,False,weak,40,95,12.44
+LWC-5010,Sh 80 Wb Frontage Rd,South Mesquite Creek West Fork,Dallas,Vented Ford,TXDOT,,FIS,-96.649319,32.792679,USGS-08057300,nearby_other_stream,7.37,False,weak,40,95,12.44
+LWC-5011,Antohny Dr,South Mesquite Creek West Fork,Dallas,Bridge Class,TXDOT,,FIS,-96.652033,32.794961,USGS-08057300,nearby_other_stream,7.07,False,weak,40,94,12.41
+LWC-5012,Town East Blvd,South Mesquite Creek West Fork,Dallas,Bridge Class,TXDOT,,FIS,-96.653592,32.795607,USGS-08057300,nearby_other_stream,6.91,False,weak,40,94,12.41
+LWC-5013,Holford Rd,Spring Creek,Dallas,Vented Ford,CITY,,FIS,-96.657073,32.954397,USGS-08061540,nearby_other_stream,4.02,False,weak,24,94,4.54
+LWC-5014,Fm 1382,Spring Creek At De Soto,Dallas,Vented Ford,TXDOT,,FIS,-96.849177,32.589698,,none,16.87,False,weak,61,75,7.25
+LWC-5015,Water St,Stream 2A1,Dallas,Vented Ford,CITY,,FIS,-96.530329,32.643387,USGS-08062000,nearby_other_stream,4.25,False,weak,55,106,11.45
+LWC-5016,Willis Dr,Stream 2A1,Dallas,Vented Ford,CITY,,FIS,-96.52424,32.648815,USGS-08062000,nearby_other_stream,3.82,False,weak,55,107,11.16
+LWC-5017,Smith Ln,Stream 2A2,Dallas,Vented Ford,CITY,,FIS,-96.531931,32.652564,USGS-08062000,nearby_other_stream,4.63,False,weak,54,106,12.26
+LWC-5018,Hall St,Stream 2A2,Dallas,Vented Ford,CITY,,FIS,-96.537214,32.655125,USGS-08062000,nearby_other_stream,5.19,False,weak,54,106,12.26
+LWC-5019,Jack St,Stream 2A2,Dallas,Vented Ford,CITY,,FIS,-96.537966,32.655789,USGS-08062000,nearby_other_stream,5.29,False,weak,54,106,12.26
+LWC-5020,Judy Ln,Stream 2A2,Dallas,Vented Ford,CITY,,FIS,-96.538973,32.656278,USGS-08062000,nearby_other_stream,5.39,False,weak,54,106,12.26
+LWC-5021,Reeves St,Stream 2A2,Dallas,Vented Ford,CITY,,FIS,-96.5411,32.656224,USGS-08062000,nearby_other_stream,5.58,False,weak,54,105,13.06
+LWC-5022,Dalrock Rd,Stream 2A3,Dallas,Bridge Class,TXDOT,,FIS,-96.522226,32.94231,USGS-08061480,nearby_other_stream,4.67,False,weak,25,107,2.99
+LWC-5023,Dalrock Rd,Stream 2A4,Dallas,Vented Ford,CITY,,FIS,-96.521259,32.940181,USGS-08061480,nearby_other_stream,4.64,False,weak,25,107,2.99
+LWC-5024,Pecan Ln,Stream 2A5,Dallas,Vented Ford,CITY,,FIS,-96.521148,32.93856,USGS-08061480,nearby_other_stream,4.69,False,weak,26,107,4.3
+LWC-5025,Dalrock Rd,Stream 2A5,Dallas,Bridge Class,TXDOT,,FIS,-96.522345,32.932608,USGS-08061480,nearby_other_stream,5.04,False,weak,26,107,4.3
+LWC-5026,Bruton Rd,Stream 2B2,Dallas,Vented Ford,CITY,,FIS,-96.616634,32.748527,USGS-08061750,nearby_other_stream,10.95,False,weak,45,98,12.63
+LWC-5027,Military Pkwy,Stream 2B4,Dallas,Vented Ford,CITY,,FIS,-96.60653,32.766866,USGS-08061750,nearby_other_stream,9.66,False,weak,43,99,12.17
+LWC-5028,Kearney St,Stream 2B4,Dallas,Bridge Class,TXDOT,,FIS,-96.602388,32.770825,USGS-08061750,nearby_other_stream,9.24,False,weak,42,99,12.35
+LWC-5029,Sh 80 Eb Frontage Rd,Stream 2B6,Dallas,Bridge Class,TXDOT,,FIS,-96.642577,32.792081,USGS-08057300,nearby_other_stream,8.0,False,weak,40,95,12.44
+LWC-5030,Sh 80 Eb,Stream 2B6,Dallas,Vented Ford,TXDOT,,FIS,-96.642632,32.792273,USGS-08057300,nearby_other_stream,7.99,False,weak,40,95,12.44
+LWC-5031,Sh 80 Wb,Stream 2B6,Dallas,Vented Ford,TXDOT,,FIS,-96.642685,32.792454,USGS-08057300,nearby_other_stream,7.98,False,weak,40,95,12.44
+LWC-5032,Sh 80 Wb Frontage Rd,Stream 2B6,Dallas,Vented Ford,TXDOT,,FIS,-96.642781,32.792703,USGS-08057300,nearby_other_stream,7.96,False,weak,40,95,12.44
+LWC-5033,East Brook Dr,Stream 2B6,Dallas,Bridge Class,TXDOT,,FIS,-96.644591,32.795744,USGS-08057300,nearby_other_stream,7.73,False,weak,40,95,12.44
+LWC-5034,Baker Dr,Stream 2B6,Dallas,Bridge Class,TXDOT,,FIS,-96.644494,32.798563,USGS-08057300,nearby_other_stream,7.69,False,weak,40,95,12.44
+LWC-5035,Emerald Dr,Stream 2B7,Dallas,Bridge Class,TXDOT,,FIS,-96.641536,32.810082,USGS-08057300,nearby_other_stream,7.88,False,weak,38,95,10.72
+LWC-5036,Rowlett Rd,Stream 2C1,Dallas,Bridge Class,TXDOT,,FIS,-96.59244,32.848529,USGS-08061551,nearby_other_stream,10.73,False,weak,35,100,10.91
+LWC-5037,S Glenbrook Dr,Stream 2C2,Dallas,Bridge Class,TXDOT,,FIS,-96.635258,32.872894,USGS-08061750,gauge_downstream,16.48,False,fair,32,96,9.67
+LWC-5038,Douglas Dr,Stream 2C2,Dallas,Vented Ford,CITY,,FIS,-96.643397,32.87192,USGS-08061540,nearby_other_stream,10.14,False,weak,32,95,9.68
+LWC-5039,Carroll Dr,Stream 2C2,Dallas,Vented Ford,CITY,,FIS,-96.644755,32.872058,USGS-08061540,nearby_other_stream,10.16,False,weak,32,95,9.68
+LWC-5040,Saturn Rd,Stream 2C2,Dallas,Vented Ford,CITY,,FIS,-96.648264,32.872946,USGS-08061540,nearby_other_stream,10.17,False,weak,32,95,9.68
+LWC-5041,S Glenbrook Dr,Stream 2C3,Dallas,Bridge Class,TXDOT,,FIS,-96.641548,32.886911,USGS-08061750,gauge_downstream,17.97,False,fair,31,95,8.52
+LWC-5042,New Castle Dr,Stream 2C3,Dallas,Bridge Class,TXDOT,,FIS,-96.66194,32.886475,USGS-08057200,nearby_other_stream,8.85,False,weak,31,93,8.56
+LWC-5043,S Garland Ave,Stream 2C4,Dallas,Bridge Class,TXDOT,,FIS,-96.653222,32.888615,USGS-08061540,nearby_other_stream,8.71,False,weak,31,94,8.57
+LWC-5044,Patricia Ln,Stream 2C3,Dallas,Bridge Class,TXDOT,,FIS,-96.660056,32.884644,USGS-08057200,nearby_other_stream,9.04,False,weak,31,93,8.56
+LWC-5045,Sunny Brook Ln,Stream 2C4,Dallas,Vented Ford,CITY,,FIS,-96.654461,32.889772,USGS-08061540,nearby_other_stream,8.64,False,weak,31,94,8.57
+LWC-5046,Patricia Ln,Stream 2C4,Dallas,Vented Ford,CITY,,FIS,-96.6598,32.891571,USGS-08061540,nearby_other_stream,8.69,False,weak,30,94,7.23
+LWC-5047,Newcastle Dr,Stream 2C4,Dallas,Vented Ford,CITY,,FIS,-96.662646,32.89263,USGS-08061540,nearby_other_stream,8.72,False,weak,30,93,7.18
+LWC-5048,W Miller Rd,Stream 2C4,Dallas,Bridge Class,TXDOT,,FIS,-96.663196,32.894434,USGS-08061540,nearby_other_stream,8.58,False,weak,30,93,7.18
+LWC-5049,Shiloh Rd,Stream 2C4,Dallas,Vented Ford,CITY,,FIS,-96.66566,32.896424,USGS-08061540,nearby_other_stream,8.52,False,weak,30,93,7.18
+LWC-5050,Shiloh Rd,Stream 2C5,Dallas,Bridge Class,TXDOT,,FIS,-96.665308,32.913611,USGS-08061540,nearby_other_stream,7.0,False,weak,28,93,5.84
+LWC-5051,International Rd,Stream 2C5,Dallas,Bridge Class,TXDOT,,FIS,-96.672284,32.914905,USGS-08061540,nearby_other_stream,7.36,False,weak,28,92,5.4
+LWC-5052,Kirby St,Stream 2C5,Dallas,Bridge Class,TXDOT,,FIS,-96.676854,32.915494,USGS-08061540,nearby_other_stream,7.63,False,weak,28,92,5.4
+LWC-5053,Jupiter Rd,Stream 2C5,Dallas,Bridge Class,TXDOT,,FIS,-96.68301,32.916622,USGS-08057200,nearby_other_stream,7.52,False,weak,28,91,5.37
+LWC-5054,Jupiter Rd,Stream 2C6,Dallas,Bridge Class,TXDOT,,FIS,-96.683092,32.929455,USGS-08061540,nearby_other_stream,7.24,False,weak,27,91,5.1
+LWC-5055,Yale Blvd,Stream 2C7,Dallas,Bridge Class,TXDOT,,FIS,-96.691332,32.948957,USGS-08061540,nearby_other_stream,7.28,False,weak,25,90,4.85
+LWC-5056,N Plano Rd,Stream 2C7,Dallas,Bridge Class,TXDOT,,FIS,-96.699816,32.948787,USGS-08061540,nearby_other_stream,8.06,False,weak,25,90,4.85
+LWC-5057,Beverly Dr,Stream 2D3,Dallas,Vented Ford,CITY,,FIS,-96.619087,32.897938,USGS-08061540,nearby_other_stream,6.9,False,weak,30,98,7.59
+LWC-5058,Miller Rd,Stream 2D3,Dallas,Bridge Class,TXDOT,,FIS,-96.620419,32.894253,USGS-08061540,nearby_other_stream,7.31,False,weak,30,97,7.39
+LWC-5059,Merritt Rd,Stream 2E3,Dallas,Bridge Class,TXDOT,,FIS,-96.570487,32.963076,USGS-08061548,nearby_other_stream,2.85,False,weak,23,102,2.91
+LWC-5060,Miles Rd,Stream 2E3,Dallas,Vented Ford,CITY,,FIS,-96.58339,32.966737,USGS-08061540,nearby_other_stream,3.0,False,weak,23,101,3.11
+LWC-5061,Williford Rd,Stream 2E7,Dallas,Vented Ford,CITY,,FIS,-96.578471,32.981557,USGS-08061548,nearby_other_stream,2.11,False,weak,21,102,2.47
+LWC-5062,Americana Ln,Stream 2J2,Dallas,Bridge Class,TXDOT,,FIS,-96.610672,32.805022,USGS-08061750,nearby_other_stream,10.58,False,weak,39,98,12.02
+LWC-5063,N Galloway Ave,Stream 2J2,Dallas,Bridge Class,TXDOT,,FIS,-96.611201,32.805955,USGS-08061750,nearby_other_stream,10.66,False,weak,39,98,12.02
+LWC-5064,Cottonwood Dr,Stream 3A13,Dallas,Bridge Class,TXDOT,,FIS,-96.840276,32.610912,USGS-08057410,nearby_other_stream,14.53,False,weak,58,75,6.69
+LWC-5065,Wintergreen Rd,Stream 3A13,Dallas,Bridge Class,TXDOT,,FIS,-96.844643,32.61869,USGS-08057410,nearby_other_stream,14.2,False,weak,58,75,6.69
+LWC-5066,Wintergreen Rd,Stream 3A22,Dallas,Bridge Class,TXDOT,,FIS,-96.875626,32.618627,,none,15.34,False,weak,58,72,7.04
+LWC-5067,Danieldale Dr,Stream 3A22,Dallas,Vented Ford,CITY,,FIS,-96.878087,32.632866,USGS-08050100,nearby_other_stream,13.76,False,weak,56,72,6.8
+LWC-5068,S Main St,Rawlins Creek,Dallas,Vented Ford,CITY,,FIS,-96.708712,32.640552,USGS-08057410,nearby_other_stream,7.88,False,weak,55,89,7.42
+LWC-5069,W Tarrant Rd,Dalworth Creek,Dallas,Vented Ford,CITY,,FIS,-97.012254,32.758895,USGS-08049500,nearby_other_stream,1.71,False,weak,44,58,7.3
+LWC-5070,Blackburn Rd,Dalworth Creek,Dallas,Bridge Class,TXDOT,,FIS,-97.01463,32.756278,USGS-08049500,nearby_other_stream,2.01,False,weak,44,58,7.3
+LWC-5071,Turner Blvd,Dalworth Creek,Dallas,Bridge Class,TXDOT,,FIS,-97.014507,32.755092,USGS-08049500,nearby_other_stream,2.05,False,weak,44,58,7.3
+LWC-5072,Nw 9Th St,Dalworth Creek,Dallas,Bridge Class,TXDOT,,FIS,-97.015656,32.75428,USGS-08049500,nearby_other_stream,2.18,False,weak,44,58,7.3
+LWC-5073,Carrier Pkwy,Arbor Creek,Dallas,Bridge Class,TXDOT,,FIS,-97.027296,32.770585,USGS-08049500,nearby_other_stream,3.2,False,weak,42,57,7.72
+LWC-5074,Egyptian Way,Arbor Creek,Dallas,Bridge Class,TXDOT,,FIS,-97.030849,32.765404,USGS-08049500,nearby_other_stream,3.42,False,weak,43,56,7.35
+LWC-5075,Nw 7Th St,Dalworth Creek,Dallas,Vented Ford,CITY,,FIS,-97.012326,32.758268,USGS-08049500,nearby_other_stream,1.74,False,weak,44,58,7.3
+LWC-5076,W Tarrant Rd,Arbor Creek,Dallas,Vented Ford,CITY,,FIS,-97.034547,32.757079,USGS-08049500,nearby_other_stream,3.8,False,weak,44,56,7.5
+LWC-5077,Nokomis Rd,Tenmile Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.746104,32.577189,USGS-08057410,nearby_other_stream,14.54,False,weak,62,85,6.73
+LWC-5078,Red Oak Rd,Tenmile Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.757382,32.578347,USGS-08057410,nearby_other_stream,14.52,False,weak,62,84,6.9
+LWC-5079,Blue Grove Rd,Tenmile Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.785198,32.579858,USGS-08057410,nearby_other_stream,14.94,False,weak,62,81,7.39
+LWC-5080,Houston School Rd,Tenmile Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.802632,32.580822,,none,15.43,False,weak,61,79,7.47
+LWC-5081,Ih 35 Nb Frontage Rd,Tenmile Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.821998,32.58939,,none,15.43,False,weak,61,77,7.62
+LWC-5082,Ih 35 Sb Frontage Rd,Tenmile Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.822872,32.590121,,none,15.4,False,weak,60,77,7.39
+LWC-5083,Westmoreland Rd,Tenmile Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.874212,32.6164,,none,15.61,False,weak,58,72,7.04
+LWC-5084,Cockrell Hill Rd,Tenmile Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.891142,32.622212,USGS-08050100,nearby_other_stream,14.57,False,weak,57,70,6.65
+LWC-5085,Danieldale Dr,Tenmile Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.914695,32.633024,USGS-08050100,nearby_other_stream,13.04,False,weak,56,68,6.17
+LWC-5086,Danieldale Dr,Tenmile Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.926799,32.632704,USGS-08050100,nearby_other_stream,13.03,False,weak,56,67,5.89
+LWC-5087,Hall St,Turtle Creek,Dallas,Vented Ford,CITY,,FIS,-96.803347,32.807135,USGS-08056500,gauge_upstream,0.08,True,good,39,79,10.65
+LWC-5088,Turtle Creek Dr,Turtle Creek,Dallas,Vented Ford,CITY,,FIS,-96.798445,32.814581,USGS-08056500,gauge_upstream,0.89,True,good,38,80,11.04
+LWC-5089,Stone Bridge Dr,Turtle Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.797665,32.815246,USGS-08056500,gauge_upstream,0.99,True,good,38,80,11.04
+LWC-5090,Armstrong Ave,Turtle Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.80074,32.823217,USGS-08056500,gauge_upstream,1.77,True,good,37,79,10.52
+LWC-5091,Mcfarlin Blvd,Turtle Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.797722,32.844021,USGS-08056500,gauge_upstream,4.1,True,good,35,80,8.97
+LWC-5092,University Blvd,Turtle Creek,Dallas,Vented Ford,CITY,,FIS,-96.797344,32.845316,USGS-08056500,gauge_upstream,4.25,True,good,35,80,8.97
+LWC-5093,Samuel Blvd,White Rock Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.729126,32.792954,USGS-08057300,gauge_upstream,1.78,True,good,40,87,11.03
+LWC-5094,Lanshire Dr,White Rock Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.729861,32.859822,USGS-08057200,gauge_upstream,4.12,True,good,34,87,9.39
+LWC-5095,Abrams Rd,White Rock Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.741323,32.872455,USGS-08057200,gauge_upstream,2.36,True,good,32,85,8.81
+LWC-5096,Keller Springs Rd,White Rock Creek,Dallas,Bridge Class,TXDOT,,FIS,-96.805789,32.970443,USGS-08057200,gauge_downstream,10.12,True,good,22,79,3.63
+LWC-5097,Frankford Rd,White Rock Creek,Collin,Bridge Class,TXDOT,,FIS,-96.813611,32.998212,USGS-08057200,gauge_downstream,13.23,True,good,20,78,3.3
+LWC-5098,Lawther Dr,Williamson Branch,Dallas,Vented Ford,CITY,,FIS,-96.733013,32.831129,USGS-08057300,nearby_other_stream,2.58,False,weak,36,86,10.49
+LWC-5099,Sperry St,Williamson Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.742867,32.83647,USGS-08057300,nearby_other_stream,3.47,False,weak,36,85,11.11
+LWC-5100,Abrams Rd,Williamson Branch,Dallas,Vented Ford,CITY,,FIS,-96.75295,32.842379,USGS-08057300,nearby_other_stream,4.52,False,weak,35,84,10.65
+LWC-5101,Saratoga Cir,Williamson Branch,Dallas,Vented Ford,CITY,,FIS,-96.753691,32.842093,USGS-08057300,nearby_other_stream,4.53,False,weak,35,84,10.65
+LWC-5102,Alderson St,Williamson Branch,Dallas,Vented Ford,CITY,,FIS,-96.755549,32.840656,USGS-08057300,nearby_other_stream,4.51,False,weak,35,84,10.65
+LWC-5103,Norris St,Williamson Branch,Dallas,Vented Ford,CITY,,FIS,-96.758199,32.840575,USGS-08057300,nearby_other_stream,4.66,False,weak,35,84,10.65
+LWC-5104,J.J.Lemmon Rd,Wilson Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.747196,32.67353,USGS-08057410,nearby_other_stream,3.94,False,weak,52,85,6.18
+LWC-5105,Tioga St,Wilson Branch,Dallas,Bridge Class,TXDOT,,FIS,-96.749727,32.667684,USGS-08057410,nearby_other_stream,4.63,False,weak,53,85,5.87
+LWC-5106,Bonnie View Rd,Wilson Branch,Dallas,Vented Ford,CITY,,FIS,-96.755652,32.66306,USGS-08057410,nearby_other_stream,5.29,False,weak,53,84,5.62
+LWC-5107,Indian Ridge Trl,Woody Branch,Dallas,Vented Ford,CITY,,FIS,-96.849225,32.659406,USGS-08057410,nearby_other_stream,11.89,False,weak,54,75,5.65
+LWC-5108,Greenway Dr,Stream 3A29,Dallas,Bridge Class,TXDOT,,FIS,-96.929661,32.635066,USGS-08050100,nearby_other_stream,12.77,False,weak,56,67,5.89
+LWC-5109,Greenstone Ln,Stream 3A29,Dallas,Bridge Class,TXDOT,,FIS,-96.934851,32.637301,USGS-08050100,nearby_other_stream,12.54,False,weak,56,66,5.57
+LWC-5110,Grren Hills Rd,Stream 3A29,Dallas,Bridge Class,TXDOT,,FIS,-96.938888,32.639335,USGS-08050100,nearby_other_stream,12.35,False,weak,56,66,5.57
+LWC-5111,Geller Rd,Stream 4A1,Dallas,Vented Ford,COUNTY,,FIS,-96.657547,32.596983,USGS-08057410,nearby_other_stream,14.32,False,weak,60,94,10.68
+LWC-5112,Goode Rd,Stream 4A1,Dallas,Vented Ford,CITY,,FIS,-96.67099,32.587776,USGS-08057410,nearby_other_stream,14.64,False,weak,61,92,9.05
+LWC-5113,Goode Rd,Stream 4A4,Dallas,Vented Ford,CITY,,FIS,-96.693077,32.625673,USGS-08057410,nearby_other_stream,9.95,False,weak,57,90,7.69
+LWC-5114,Fulghum Rd,Stream 4A4,Dallas,Vented Ford,COUNTY,,FIS,-96.690824,32.623752,USGS-08057410,nearby_other_stream,10.23,False,weak,57,90,7.69
+LWC-5115,Ih 45 Nb Frontage Rd,Stream 4A4,Dallas,Vented Ford,TXDOT,,FIS,-96.695562,32.625564,USGS-08057410,nearby_other_stream,9.87,False,weak,57,90,7.69
+LWC-5116,Ih 45 Nb,Stream 4A4,Dallas,Vented Ford,TXDOT,,FIS,-96.695848,32.625568,USGS-08057410,nearby_other_stream,9.86,False,weak,57,90,7.69
+LWC-5117,Ih 45 Sb,Stream 4A4,Dallas,Vented Ford,TXDOT,,FIS,-96.696077,32.625583,USGS-08057410,nearby_other_stream,9.85,False,weak,57,90,7.69
+LWC-5118,Ih 45 Sb Frontage Rd,Stream 4A4,Dallas,Vented Ford,TXDOT,,FIS,-96.696469,32.625661,USGS-08057410,nearby_other_stream,9.83,False,weak,57,90,7.69
+LWC-5119,Willow Grove Rd,Stream 4B4,Dallas,Vented Ford,CITY,,FIS,-96.701618,32.650965,USGS-08057410,nearby_other_stream,7.07,False,weak,54,89,7.83
+LWC-5120,Crest Ridge Dr,Stream 4B4,Dallas,Vented Ford,CITY,,FIS,-96.704145,32.65011,USGS-08057410,nearby_other_stream,7.05,False,weak,54,89,7.83
+LWC-5121,Austin St,Stream 4B4,Dallas,Vented Ford,CITY,,FIS,-96.708168,32.646857,USGS-08057410,nearby_other_stream,7.24,False,weak,55,89,7.42
+LWC-5122,N Denton St,Stream 4B4,Dallas,Vented Ford,CITY,,FIS,-96.714808,32.644692,USGS-08057410,nearby_other_stream,7.27,False,weak,55,88,7.04
+LWC-5123,Woody Rd,Goff Branch (Stream 4C3),Dallas,Bridge Class,TXDOT,,FIS,-96.58845,32.678879,USGS-08062000,nearby_other_stream,10.64,False,weak,52,101,14.32
+LWC-5124,Woodsboro Dr,Stream 4C6,Dallas,Vented Ford,CITY,,FIS,-96.618164,32.698997,USGS-08057410,nearby_other_stream,11.05,False,weak,50,98,11.91
+LWC-5125,Rylie Crest Dr,Stream 4C6,Dallas,Bridge Class,TXDOT,,FIS,-96.614643,32.69974,USGS-08057410,nearby_other_stream,11.37,False,weak,50,98,11.91
+LWC-5126,Seagoville Rd,Stream 4C6,Dallas,Bridge Class,TXDOT,,FIS,-96.609731,32.704819,USGS-08057410,nearby_other_stream,11.8,False,weak,49,99,12.26
+LWC-5127,Pioneer Rd,Stream 4C6,Dallas,Vented Ford,CITY,,FIS,-96.605504,32.711228,USGS-08061750,nearby_other_stream,11.83,False,weak,48,99,12.15
+LWC-5128,Jim Miller Rd,Stream 5B1,Dallas,Bridge Class,TXDOT,,FIS,-96.701801,32.759363,USGS-08057300,nearby_other_stream,5.93,False,weak,44,89,12.65
+LWC-5129,Piedmont Ave,Stream 5B1,Dallas,Vented Ford,CITY,,FIS,-96.699503,32.760478,USGS-08057300,nearby_other_stream,5.9,False,weak,43,90,12.74
+LWC-5130,Scyene Rd,Stream 5B1,Dallas,Bridge Class,TXDOT,,FIS,-96.695525,32.763379,USGS-08057300,nearby_other_stream,5.79,False,weak,43,90,12.74
+LWC-5131,Urban Ave,Stream 5B1,Dallas,Vented Ford,CITY,,FIS,-96.695695,32.764132,USGS-08057300,nearby_other_stream,5.7,False,weak,43,90,12.74
+LWC-5132,Urban Ave,Stream 5B1,Dallas,Vented Ford,CITY,,FIS,-96.695448,32.765638,USGS-08057300,nearby_other_stream,5.57,False,weak,43,90,12.74
+LWC-5133,Abrams Rd,Stream 5B11,Dallas,Vented Ford,CITY,,FIS,-96.730548,32.938417,USGS-08057200,nearby_other_stream,5.98,False,weak,26,86,4.91
+LWC-5134,Centennial Blvd,Stream 5B11,Dallas,Bridge Class,TXDOT,,FIS,-96.730057,32.938596,USGS-08057200,nearby_other_stream,6.02,False,weak,26,86,4.91
+LWC-5135,Spring Valley Rd,Stream 5B11,Dallas,Bridge Class,TXDOT,,FIS,-96.72719,32.940051,USGS-08057200,nearby_other_stream,6.28,False,weak,25,87,4.37
+LWC-5136,Pittman St,Stream 5B11,Dallas,Vented Ford,CITY,,FIS,-96.724421,32.942563,USGS-08057200,nearby_other_stream,6.64,False,weak,25,87,4.37
+LWC-5137,Highland Blvd,Stream 5B11,Dallas,Vented Ford,CITY,,FIS,-96.723852,32.943616,USGS-08057200,nearby_other_stream,6.77,False,weak,25,87,4.37
+LWC-5138,Northlake Dr,Stream 5B12,Dallas,Bridge Class,TXDOT,,FIS,-96.756763,32.959165,USGS-08057200,nearby_other_stream,7.77,False,weak,24,84,3.62
+LWC-5139,Arapaho Rd,Stream 5B12,Dallas,Bridge Class,TXDOT,,FIS,-96.757376,32.962364,USGS-08057200,nearby_other_stream,8.13,False,weak,23,84,3.87
+LWC-5140,Melrose Dr,Stream 5B12,Dallas,Bridge Class,TXDOT,,FIS,-96.75538,32.970845,USGS-08057200,nearby_other_stream,9.07,False,weak,22,84,4.0
+LWC-5141,Campbell Rd,Stream 5B12,Dallas,Bridge Class,TXDOT,,FIS,-96.756511,32.978227,USGS-08057200,nearby_other_stream,9.89,False,weak,22,84,4.0
+LWC-5142,Waterview Dr,Stream 5B12,Dallas,Bridge Class,TXDOT,,FIS,-96.756243,32.979819,USGS-08057200,nearby_other_stream,10.07,False,weak,22,84,4.0
+LWC-5143,Hatcher St,Stream 5B38,Dallas,Vented Ford,CITY,,FIS,-96.750902,32.757741,USGS-08057410,nearby_other_stream,5.75,False,weak,44,84,11.63
+LWC-5144,Southland St,Stream 5B38,Dallas,Vented Ford,CITY,,FIS,-96.751599,32.758286,USGS-08057410,nearby_other_stream,5.82,False,weak,44,84,11.63
+LWC-5145,Marburg St,Stream 5B38,Dallas,Vented Ford,CITY,,FIS,-96.752319,32.758914,USGS-08057410,nearby_other_stream,5.91,False,weak,44,84,11.63
+LWC-5146,Carpenter Ave,Stream 5B38,Dallas,Vented Ford,CITY,,FIS,-96.753592,32.760062,USGS-08057300,nearby_other_stream,6.0,False,weak,43,84,11.42
+LWC-5147,Reed Ln,Stream 5B38,Dallas,Vented Ford,CITY,,FIS,-96.754437,32.760821,USGS-08057300,nearby_other_stream,5.96,False,weak,43,84,11.42
+LWC-5148,Pine St,Stream 5B38,Dallas,Vented Ford,CITY,,FIS,-96.755028,32.761347,USGS-08057300,nearby_other_stream,5.93,False,weak,43,84,11.42
+LWC-5149,Laughlin St,Rogers Creek (Stream 5B5),Dallas,Bridge Class,TXDOT,,FIS,-96.715174,32.796405,USGS-08057300,nearby_other_stream,1.7,False,weak,40,88,11.16
+LWC-5150,Claremont Dr,Stream 5B5,Dallas,Vented Ford,CITY,,FIS,-96.709529,32.798999,USGS-08057300,nearby_other_stream,1.87,False,weak,40,89,11.39
+LWC-5151,Hunnicut Rd,Stream 5B5,Dallas,Vented Ford,CITY,,FIS,-96.701657,32.799831,USGS-08057300,nearby_other_stream,2.47,False,weak,40,89,11.39
+LWC-5152,Jim Miller Rd,Stream 5B5,Dallas,Vented Ford,CITY,,FIS,-96.698644,32.799327,USGS-08057300,nearby_other_stream,2.75,False,weak,40,90,11.63
+LWC-5153,Peavy Rd,Stream 5B7,Dallas,Bridge Class,TXDOT,,FIS,-96.683994,32.823448,USGS-08057300,nearby_other_stream,4.24,False,weak,37,91,8.72
+LWC-5154,Province Ln,Stream 5B7,Dallas,Bridge Class,TXDOT,,FIS,-96.682399,32.824654,USGS-08057300,nearby_other_stream,4.43,False,weak,37,91,8.72
+LWC-5155,Lawther Dr,Stream 5B8,Dallas,Bridge Class,TXDOT,,FIS,-96.70965,32.833773,USGS-08057300,nearby_other_stream,3.17,False,weak,36,89,9.16
+LWC-5156,Garland Rd,Stream 5B8,Dallas,Vented Ford,CITY,,FIS,-96.700602,32.835048,USGS-08057300,nearby_other_stream,3.76,False,weak,36,89,9.16
+LWC-5157,Tranquila Dr,Stream 5B8,Dallas,Bridge Class,TXDOT,,FIS,-96.69774,32.834147,USGS-08057300,nearby_other_stream,3.86,False,weak,36,90,9.63
+LWC-5158,El Patio Dr,Stream 5B8,Dallas,Bridge Class,TXDOT,,FIS,-96.69357,32.834948,USGS-08057300,nearby_other_stream,4.19,False,weak,36,90,9.63
+LWC-5159,Peavy Rd,Stream 5B8,Dallas,Bridge Class,TXDOT,,FIS,-96.692873,32.83526,USGS-08057300,nearby_other_stream,4.26,False,weak,36,90,9.63
+LWC-5160,Miramar Ave,Stream 6A1,Dallas,Vented Ford,CITY,,FIS,-96.794661,32.83076,USGS-08056500,nearby_other_stream,2.7,False,weak,36,80,9.76
+LWC-5161,Beverly Dr,Stream 6A1,Dallas,Vented Ford,CITY,,FIS,-96.79311,32.832315,USGS-08056500,nearby_other_stream,2.91,False,weak,36,80,9.76
+LWC-5162,University Blvd,Stream 6A2,Dallas,Bridge Class,TXDOT,,FIS,-96.797974,32.845363,USGS-08056500,gauge_upstream,4.25,False,fair,35,80,8.97
+LWC-5163,Keller Springs Rd,Stream 6D3,Dallas,Bridge Class,TXDOT,,FIS,-96.886287,32.971439,USGS-08053090,nearby_other_stream,2.51,False,weak,22,71,3.59
+LWC-5164,Old Mill Rd,Stream 6D3,Denton,Vented Ford,CITY,,FIS,-96.861001,32.989704,USGS-08053090,nearby_other_stream,5.62,False,weak,21,73,3.15
+LWC-5165,Marsh Ln,Stream 6D3,Denton,Bridge Class,TXDOT,,FIS,-96.854763,32.988673,USGS-08053090,nearby_other_stream,6.01,False,weak,21,74,3.21
+LWC-5166,Scott Mill Rd,Stream 6D4,Dallas,Vented Ford,CITY,,FIS,-96.885112,32.976972,USGS-08053090,nearby_other_stream,3.01,False,weak,22,71,3.59
+LWC-5167,Scott Mill Rd,Stream 6D4,Dallas,Vented Ford,CITY,,FIS,-96.884183,32.979701,USGS-08053090,nearby_other_stream,3.3,False,weak,22,71,3.59
+LWC-5168,Cedarbrush Dr,Stream 6D5,Dallas,Bridge Class,TXDOT,,FIS,-96.870575,32.973543,USGS-08053090,nearby_other_stream,3.87,False,weak,22,72,3.57
+LWC-5169,Carmel Dr,Stream 6D5,Dallas,Vented Ford,CITY,,FIS,-96.868167,32.973797,USGS-08053090,nearby_other_stream,4.08,False,weak,22,73,3.5
+LWC-5170,Josey Ln,Stream 6E1,Denton,Bridge Class,TXDOT,,FIS,-96.888318,32.995427,USGS-08053009,nearby_other_stream,4.42,False,weak,20,71,2.82
+LWC-5171,Marsh Ln,Stream 6E1,Denton,Bridge Class,TXDOT,,FIS,-96.857291,33.00974,USGS-08053009,nearby_other_stream,5.91,False,weak,19,74,2.82
+LWC-5172,Wildwood Dr,Stream 7C2,Dallas,Bridge Class,TXDOT,,FIS,-96.916868,32.814958,USGS-08055560,nearby_other_stream,6.62,False,weak,38,68,7.24
+LWC-5173,Lp 12 Nb Frontage Rd,Stream 7C2,Dallas,Vented Ford,TXDOT,,FIS,-96.920773,32.820157,USGS-08055560,nearby_other_stream,5.98,False,weak,37,67,7.54
+LWC-5174,Lp 12 Nb,Stream 7C2,Dallas,Vented Ford,TXDOT,,FIS,-96.921036,32.82049,USGS-08055560,nearby_other_stream,5.94,False,weak,37,67,7.54
+LWC-5175,Lp 12 Sb,Stream 7C2,Dallas,Vented Ford,TXDOT,,FIS,-96.921171,32.820662,USGS-08055560,nearby_other_stream,5.92,False,weak,37,67,7.54
+LWC-5176,Lp 12 Sb Frontage Rd,Stream 7C2,Dallas,Bridge Class,TXDOT,,FIS,-96.921392,32.82099,USGS-08055560,nearby_other_stream,5.88,False,weak,37,67,7.54
+LWC-5177,Union Bower Rd,Stream 7C2,Dallas,Bridge Class,TXDOT,,FIS,-96.923111,32.823777,USGS-08055560,nearby_other_stream,5.55,False,weak,37,67,7.54
+LWC-5178,Brookhollow Dr,Stream 7C2,Dallas,Bridge Class,TXDOT,,FIS,-96.923548,32.825958,USGS-08055560,nearby_other_stream,5.31,False,weak,37,67,7.54
+LWC-5179,Blackburn Rd,Stream 2D5,Dallas,Vented Ford,CITY,,FIS,-96.638817,32.980191,USGS-08061540,nearby_other_stream,3.21,False,weak,21,96,2.58
+LWC-5180,N Garland Ave,Stream 2D5,Dallas,Vented Ford,CITY,,FIS,-96.640963,32.982792,USGS-08061540,nearby_other_stream,3.55,False,weak,21,95,2.59
+LWC-5181,N Garland Ave,Stream 2D6,Dallas,Vented Ford,CITY,,FIS,-96.641134,32.975404,USGS-08061540,nearby_other_stream,3.03,False,weak,22,95,3.27
+LWC-5182,Elm Grove Rd,Stream 2E6,Dallas,Vented Ford,CITY,,FIS,-96.548387,32.970148,USGS-08061548,nearby_other_stream,1.9,False,weak,22,105,2.37
+LWC-5183,Spring Pkwy,Stream 2I5.5,Dallas,Vented Ford,CITY,,FIS,-96.6741,32.980871,USGS-08061540,nearby_other_stream,6.04,False,weak,21,92,3.28
+LWC-5184,Big Spring Rd,Stream 2I6,Dallas,Vented Ford,CITY,,FIS,-96.678694,32.973173,USGS-08061540,nearby_other_stream,6.18,False,weak,22,92,3.55
+LWC-5185,N Cliffe Dr,Stream 2I7,Dallas,Vented Ford,CITY,,FIS,-96.68287,32.976773,USGS-08061540,nearby_other_stream,6.66,False,weak,22,91,3.51
+LWC-5186,Tenmile Rd,Stream 3A1,Dallas,Vented Ford,CITY,,FIS,-96.772178,32.573693,,none,15.28,False,weak,62,82,7.17
+LWC-5187,Sh 78,Stream 5B9,Dallas,Vented Ford,TXDOT,,FIS,-96.734346,32.80508,USGS-08057300,nearby_other_stream,0.89,False,weak,39,86,11.41
+LWC-5188,Ballantrae Rd,Stream 6D8,Dallas,Bridge Class,TXDOT,,FIS,-96.852764,32.968997,USGS-08053090,nearby_other_stream,5.24,False,weak,23,74,3.54
+LWC-5189,Camp Wisdom Rd,Stream 8C6,Dallas,Vented Ford,CITY,,FIS,-96.996913,32.650027,USGS-08049700,nearby_other_stream,12.48,False,weak,54,60,3.93
+LWC-5190,Coral Way,Stream 8D1,Dallas,Vented Ford,CITY,,FIS,-96.992435,32.718086,USGS-08049500,nearby_other_stream,4.94,False,weak,48,60,6.95
+LWC-5191,Town East Blvd,Stream 2B5,Dallas,Vented Ford,CITY,,FIS,-96.64666,32.775579,USGS-08057300,nearby_other_stream,8.27,False,weak,42,95,13.28
+LWC-5192,Carroll Dr,Stream 2C2,Dallas,Vented Ford,CITY,,FIS,-96.652163,32.871979,USGS-08057300,nearby_other_stream,9.84,False,weak,32,94,9.51
+LWC-5193,Lamesa Dr,Stream 2C2,Dallas,Vented Ford,CITY,,FIS,-96.653159,32.871519,USGS-08057300,nearby_other_stream,9.74,False,weak,32,94,9.51
+LWC-5194,Glenville Dr,Stream 2C7,Dallas,Bridge Class,TXDOT,,FIS,-96.705019,32.947107,USGS-08057200,nearby_other_stream,8.04,False,weak,25,89,4.72
+LWC-5195,Centerville Rd,Stream 2D1,Dallas,Vented Ford,CITY,,FIS,-96.610023,32.888028,USGS-08061540,nearby_other_stream,8.0,False,weak,31,98,8.71
+LWC-5196,Belt Line Rd,Stream 3A6,Dallas,Bridge Class,TXDOT,,FIS,-96.817162,32.590506,,none,15.09,False,weak,60,78,7.45
+LWC-5197,Belt Line Rd,Stream 3A8,Dallas,Bridge Class,TXDOT,,FIS,-96.823542,32.589755,,none,15.47,False,weak,61,77,7.62
+LWC-5198,Goode Rd,Stream 4A5,Dallas,Vented Ford,CITY,,FIS,-96.690079,32.618421,USGS-08057410,nearby_other_stream,10.8,False,weak,58,90,7.72
+LWC-5199,Ih 45 Nb Frontage Rd,Stream 4A5,Dallas,Vented Ford,TXDOT,,FIS,-96.69173,32.617451,USGS-08057410,nearby_other_stream,10.84,False,weak,58,90,7.72
+LWC-5200,Ih 45 Nb,Stream 4A5,Dallas,Vented Ford,TXDOT,,FIS,-96.691923,32.617384,USGS-08057410,nearby_other_stream,10.84,False,weak,58,90,7.72
+LWC-5201,Ih 45 Sb,Stream 4A5,Dallas,Vented Ford,TXDOT,,FIS,-96.692189,32.617293,USGS-08057410,nearby_other_stream,10.84,False,weak,58,90,7.72
+LWC-5202,Ih 45 Sb Frontage Rd,Stream 4A5,Dallas,Vented Ford,TXDOT,,FIS,-96.692515,32.617253,USGS-08057410,nearby_other_stream,10.84,False,weak,58,90,7.72
+LWC-5203,Corn Valley Rd,"Cedar Creek, Trib Stream 8C5",Dallas,Vented Ford,CITY,,FIS,-97.007395,32.654563,USGS-08049700,nearby_other_stream,12.06,False,weak,54,59,4.07
+LWC-5204,4Th St,Stream 8D3,Dallas,Vented Ford,CITY,,FIS,-97.000126,32.735818,USGS-08049500,nearby_other_stream,3.01,False,weak,46,59,6.75
+LWC-5205,Arkansas Ln,Stream 8D6,Dallas,Bridge Class,TXDOT,,FIS,-97.023789,32.709767,USGS-08049500,nearby_other_stream,6.47,False,weak,49,57,7.59
+LWC-5206,Stewart St,Ash Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.544086,32.889067,USGS-08044800,nearby_other_stream,7.27,False,weak,31,5,5.21
+LWC-5207,Mid Cities Blvd,Big Bear Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.060636,32.867227,USGS-0804956950,gauge_downstream,8.43,False,fair,33,53,5.57
+LWC-5208,Glade Rd,Big Bear Creek,Tarrant,Vented Ford,CITY,,FIS,-97.067955,32.88106,USGS-0804956950,gauge_downstream,10.1,False,fair,31,53,6.08
+LWC-5209,Cr 4044,Big Bear Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.219774,32.928729,USGS-08048800,nearby_other_stream,13.76,True,weak,27,38,3.92
+LWC-5210,Bear Creek Pkwy,Big Bear Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.240294,32.926973,USGS-08048800,nearby_other_stream,13.32,True,weak,27,35,4.07
+LWC-5211,Bear Creek Pkwy,Big Bear Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.243109,32.92701,USGS-08048800,nearby_other_stream,13.32,True,weak,27,35,4.07
+LWC-5212,Bear Creek Pkwy,Big Bear Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.249729,32.927091,USGS-08048800,nearby_other_stream,13.31,True,weak,27,35,4.07
+LWC-5213,Whitley Rd (Elm St),Big Bear Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.251853,32.927997,USGS-08048800,nearby_other_stream,13.42,True,weak,27,34,4.31
+LWC-5214,Sport Pkwy,Big Bear Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.256878,32.928814,USGS-08048800,nearby_other_stream,13.53,True,weak,27,34,4.31
+LWC-5215,Alta Vista Rd,Big Bear Creek,Tarrant,Vented Ford,CITY,,FIS,-97.281529,32.933194,USGS-08048800,nearby_other_stream,14.33,True,weak,26,31,4.84
+LWC-5216,Gold Rush Dr,Big Bear Creek,Tarrant,Vented Ford,COUNTY,,FIS,-97.292814,32.932528,USGS-08048800,nearby_other_stream,14.52,True,weak,26,30,4.71
+LWC-5217,Glade Rd,"Big Bear Creek, Trib Bb-1",Tarrant,Bridge Class,TXDOT,,FIS,-97.066506,32.881065,USGS-0804956950,gauge_downstream,10.02,False,fair,31,53,6.08
+LWC-5218,Continental Blvd,"Big Bear Creek, Trib Bb-8",Tarrant,Bridge Class,TXDOT,,FIS,-97.164649,32.926395,USGS-0804956950,gauge_downstream,19.82,False,fair,27,43,5.04
+LWC-5219,Union Church Rd,"Big Bear Creek, Trib Bb-9",Tarrant,Vented Ford,CITY,,FIS,-97.187428,32.926852,USGS-08048800,nearby_other_stream,14.46,True,weak,27,41,4.52
+LWC-5220,Fm 1709,"Big Bear Creek, Trib Bb-9",Tarrant,Bridge Class,TXDOT,,FIS,-97.187974,32.936184,,none,15.4,True,weak,26,41,3.77
+LWC-5221,Fm 1709,"Big Bear Creek, Trib Bb-10",Tarrant,Bridge Class,TXDOT,,FIS,-97.206861,32.93432,USGS-08048800,nearby_other_stream,14.65,True,weak,26,39,3.45
+LWC-5222,Johnson Rd,"Big Bear Creek, Trib Bb-10",Tarrant,Vented Ford,CITY,,FIS,-97.214639,32.941732,,none,15.28,True,weak,25,38,3.21
+LWC-5223,Dana Dr,"Big Bear Creek, Trib Bb-10",Tarrant,Vented Ford,CITY,,FIS,-97.216501,32.943306,,none,15.41,True,weak,25,38,3.21
+LWC-5224,Pate Orr Dr,"Big Bear Creek, Trib Bb-12",Tarrant,Bridge Class,TXDOT,,FIS,-97.233602,32.9319,USGS-08048800,nearby_other_stream,13.92,True,weak,26,36,3.26
+LWC-5225,Onyx Dr S,Big Fossil Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.253327,32.814494,USGS-08048800,gauge_upstream,0.91,True,good,38,34,7.62
+LWC-5226,Glenview Dr,Big Fossil Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.253778,32.829744,USGS-08048800,gauge_upstream,2.54,True,good,37,34,7.94
+LWC-5227,N Beach St,Big Fossil Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.290037,32.853609,USGS-08048800,gauge_downstream,6.44,True,good,34,30,8.75
+LWC-5228,W Hicks Rd,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.360232,32.9243,USGS-08048800,gauge_downstream,16.67,True,good,27,23,5.28
+LWC-5229,Fm 156 (Blue Mound Rd),"Stream Bfc-4, Trib Stream Bfc*",Tarrant,Bridge Class,TXDOT,,FIS,-97.348864,32.905676,USGS-08048800,nearby_other_stream,14.39,False,weak,29,25,5.72
+LWC-5230,Fm 156 (Blue Mound Rd),"Stream Bfc-4, Trib Stream Bfc*",Tarrant,Bridge Class,TXDOT,,FIS,-97.348863,32.908141,USGS-08048800,nearby_other_stream,14.6,False,weak,29,25,5.72
+LWC-5231,Fm 156 (Blue Mound Rd),"Stream Bfc-4, Trib Stream Bfc*",Tarrant,Vented Ford,TXDOT,,FIS,-97.348872,32.911418,USGS-08048800,nearby_other_stream,14.89,False,weak,28,25,5.07
+LWC-5232,Park Place Dr,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.232092,32.805053,USGS-08048800,nearby_other_stream,1.57,True,weak,39,36,7.1
+LWC-5233,Scruggs Park Dr,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.231756,32.805265,USGS-08048800,nearby_other_stream,1.59,True,weak,39,36,7.1
+LWC-5234,Latham Dr,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.229858,32.807367,USGS-08048800,nearby_other_stream,1.75,True,weak,39,37,6.73
+LWC-5235,Sh 183,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,TXDOT,,FIS,-97.231064,32.809145,USGS-08048800,nearby_other_stream,1.65,True,weak,39,36,7.1
+LWC-5236,Hovenkamp Ave,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.230211,32.813181,USGS-08048800,nearby_other_stream,1.84,True,weak,38,36,6.8
+LWC-5237,Brooks Ave,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.22939,32.81439,USGS-08048800,nearby_other_stream,1.96,True,weak,38,37,6.48
+LWC-5238,Dover Ln,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.228996,32.815849,USGS-08048800,nearby_other_stream,2.06,True,weak,38,37,6.48
+LWC-5239,Vance Rd,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.228761,32.816844,USGS-08048800,nearby_other_stream,2.14,True,weak,38,37,6.48
+LWC-5240,Richlynn Ter,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.228258,32.817829,USGS-08048800,nearby_other_stream,2.23,True,weak,38,37,6.48
+LWC-5241,Glen Hills Rd,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.228585,32.81925,USGS-08048800,nearby_other_stream,2.29,True,weak,38,37,6.48
+LWC-5242,Hardisty St,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.228857,32.820963,USGS-08048800,nearby_other_stream,2.39,True,weak,37,37,6.69
+LWC-5243,Park Place Dr,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.236055,32.805946,USGS-08048800,nearby_other_stream,1.19,True,weak,39,36,7.1
+LWC-5244,Kings Ct,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.235476,32.806671,USGS-08048800,nearby_other_stream,1.23,True,weak,39,36,7.1
+LWC-5245,Wendell Dr,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.256211,32.819217,USGS-08048800,nearby_other_stream,1.5,True,weak,38,34,7.62
+LWC-5246,N Hills Dr,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.260281,32.819781,USGS-08048800,nearby_other_stream,1.76,True,weak,38,33,7.81
+LWC-5247,Diamond Oaks Dr,"Big Fossil Creek, Trib Stream*",Tarrant,Vented Ford,CITY,,FIS,-97.261365,32.820761,USGS-08048800,nearby_other_stream,1.91,True,weak,37,33,8.5
+LWC-5248,Webb Ferrell Rd,Bowman Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.087363,32.621482,USGS-08050100,gauge_downstream,20.77,False,fair,57,51,5.41
+LWC-5249,Mansfield-Webb Rd,Bowman Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.098905,32.618485,USGS-08050100,gauge_downstream,21.79,False,fair,58,50,5.37
+LWC-5250,Euless Blvd,Boyd Branch,Tarrant,Vented Ford,CITY,,FIS,-97.098379,32.832032,USGS-08049300,nearby_other_stream,6.21,False,weak,36,50,5.54
+LWC-5251,Villa Rd,Boyd Branch,Tarrant,Vented Ford,CITY,,FIS,-97.099592,32.833749,USGS-08049300,nearby_other_stream,6.29,False,weak,36,50,5.54
+LWC-5252,Liberty School Rd,Briar Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.521851,32.988934,USGS-08044800,nearby_other_stream,7.47,False,weak,21,7,3.44
+LWC-5253,Harmon Rd,Buffalo Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.320959,32.968222,,none,17.0,False,weak,23,27,3.76
+LWC-5254,Bunker Blvd,Bunker Hill Creek,Tarrant,Vented Ford,CITY,,FIS,-97.257218,32.871729,USGS-08048800,nearby_other_stream,7.2,False,weak,32,34,5.88
+LWC-5255,Sh 10,Calloway Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.194727,32.809188,USGS-08048800,nearby_other_stream,5.04,False,weak,39,40,7.28
+LWC-5256,Booth Calloway Rd,Calloway Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.212241,32.825099,USGS-08048800,nearby_other_stream,3.93,False,weak,37,38,6.68
+LWC-5257,Mid Cities Blvd,Calloway Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.22613,32.860319,USGS-08048800,nearby_other_stream,6.25,False,weak,33,37,6.54
+LWC-5258,Nw 35Th St,Cement Creek,Tarrant,Vented Ford,CITY,,FIS,-97.366863,32.808126,USGS-08048543,gauge_downstream,9.57,False,fair,39,23,8.93
+LWC-5259,Longhorn Rd,Cement Creek West Fork,Tarrant,Vented Ford,CITY,,FIS,-97.377164,32.847949,USGS-08045550,nearby_other_stream,10.12,False,weak,35,22,8.46
+LWC-5260,Anglin Dr,Chambers Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.252682,32.638271,USGS-08048970,nearby_other_stream,4.04,False,weak,56,34,4.93
+LWC-5261,Enon Ave,Chambers Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.26805,32.630989,USGS-08048970,nearby_other_stream,3.07,False,weak,56,33,5.08
+LWC-5262,N Forest Dr (Rendon Dr),Chambers Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.270062,32.629551,USGS-08048970,nearby_other_stream,2.94,False,weak,57,32,5.34
+LWC-5263,Enon Ave,Chambers Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.272699,32.631006,USGS-08048970,nearby_other_stream,3.15,False,weak,56,32,5.03
+LWC-5264,Hansbarger St,Chambers Creek North Fork,Tarrant,Bridge Class,TXDOT,,FIS,-97.285909,32.633927,USGS-08048970,nearby_other_stream,3.91,False,weak,56,31,5.19
+LWC-5265,Race St,Chambers Creek North Fork,Tarrant,Vented Ford,CITY,,FIS,-97.287137,32.634522,USGS-08048970,nearby_other_stream,4.03,False,weak,56,31,5.19
+LWC-5266,Wichita St,Chambers Creek North Fork,Tarrant,Bridge Class,TXDOT,,FIS,-97.288445,32.634766,USGS-08048970,nearby_other_stream,4.11,False,weak,56,31,5.19
+LWC-5267,Race St,Chambers Creek South Fork,Tarrant,Vented Ford,CITY,,FIS,-97.287142,32.625079,USGS-08048970,nearby_other_stream,3.17,False,weak,57,31,5.54
+LWC-5268,Everman Pkwy,Chambers Creek South Fork,Tarrant,Bridge Class,TXDOT,,FIS,-97.292812,32.623498,USGS-08048970,nearby_other_stream,3.43,False,weak,57,30,5.79
+LWC-5269,Christopher St,Chambers Creek South Fork,Tarrant,Bridge Class,TXDOT,,FIS,-97.295095,32.623637,USGS-08048970,nearby_other_stream,3.6,False,weak,57,30,5.79
+LWC-5270,Michael St,Chambers Creek South Fork,Tarrant,Bridge Class,TXDOT,,FIS,-97.297623,32.62451,USGS-08048970,nearby_other_stream,3.85,False,weak,57,30,5.79
+LWC-5271,Marlene St,Chambers Creek South Fork,Tarrant,Bridge Class,TXDOT,,FIS,-97.300678,32.626486,USGS-08048970,nearby_other_stream,4.21,False,weak,57,29,6.09
+LWC-5272,Everman Pkwy,Chambers Creek South Fork,Tarrant,Bridge Class,TXDOT,,FIS,-97.302039,32.627278,USGS-08048970,nearby_other_stream,4.36,False,weak,57,29,6.09
+LWC-5273,Vickery Blvd,"Clear Fork Trinity River, Tri*",Tarrant,Bridge Class,TXDOT,,FIS,-97.39002,32.718302,USGS-08047500,nearby_other_stream,3.3,True,weak,48,20,6.65
+LWC-5274,Ranch View Rd,"Clear Fork Trinity River, Tri*",Tarrant,Bridge Class,TXDOT,,FIS,-97.382867,32.695479,USGS-08047500,nearby_other_stream,4.67,True,weak,50,21,6.54
+LWC-5275,Overton Park Dr,"Clear Fork Trinity River, Tri*",Tarrant,Bridge Class,TXDOT,,FIS,-97.380134,32.690118,USGS-08047500,nearby_other_stream,5.1,True,weak,50,21,6.54
+LWC-5276,South Dr,"Clear Fork Trinity River, Tri*",Tarrant,Bridge Class,TXDOT,,FIS,-97.373979,32.684433,USGS-08047500,nearby_other_stream,5.51,True,weak,51,22,5.83
+LWC-5277,Trail Lake Dr,"Clear Fork Trinity River, Tri*",Tarrant,Bridge Class,TXDOT,,FIS,-97.373075,32.681625,USGS-08047500,nearby_other_stream,5.79,True,weak,51,22,5.83
+LWC-5278,Inwood Rd,"Stream Cf-3, Trib Cf-3B",Tarrant,Bridge Class,TXDOT,,FIS,-97.380996,32.689857,USGS-08047500,nearby_other_stream,5.16,False,weak,51,21,6.31
+LWC-5279,Altura Rd,"Stream Cf-3, Trib Cf-3B",Tarrant,Bridge Class,TXDOT,,FIS,-97.381042,32.687783,USGS-08047500,nearby_other_stream,5.37,False,weak,51,21,6.31
+LWC-5280,Inwood Dr,"Stream Cf-3, Trib Cf-3B",Tarrant,Bridge Class,TXDOT,,FIS,-97.38038,32.684853,USGS-08047500,nearby_other_stream,5.65,False,weak,51,21,6.31
+LWC-5281,Grapevine Spring Rd,Cottonwood Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.035646,32.955058,USGS-08055500,gauge_downstream,8.59,False,fair,24,56,3.89
+LWC-5282,Copell Rd,Cottonwood Branch,Tarrant,Vented Ford,CITY,,FIS,-97.042549,32.941619,USGS-08055500,gauge_downstream,9.54,False,fair,25,55,4.19
+LWC-5283,Cooks Ln,Cottonwood Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.183167,32.751786,USGS-08049300,gauge_downstream,5.74,False,fair,44,41,5.87
+LWC-5284,Sandy Ln,Cottonwood Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.198747,32.74713,USGS-08049300,gauge_downstream,7.16,False,fair,45,40,6.17
+LWC-5285,Timberlake Dr,Cottonwood Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.050745,32.725061,USGS-08050100,gauge_downstream,11.98,False,fair,47,54,7.08
+LWC-5286,Susan Dr,Cottonwood Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.057193,32.724646,USGS-08049500,nearby_other_stream,7.22,False,weak,47,54,7.08
+LWC-5287,Forum Dr,Cottonwood Creek South Fork,Tarrant,Bridge Class,TXDOT,,FIS,-97.053479,32.709278,USGS-08050100,gauge_downstream,12.74,False,fair,49,54,7.07
+LWC-5288,Oak Grove Rd,Deer Creek,Tarrant,Vented Ford,COUNTY,,FIS,-97.292707,32.584907,USGS-08048922,gauge_upstream,2.5,True,good,61,30,5.22
+LWC-5289,Old Cleburne Crowley Jct,"Deer Creek North Branch, Trib",Tarrant,Vented Ford,CITY,,FIS,-97.388401,32.592802,USGS-08048922,nearby_other_stream,6.52,True,weak,60,21,3.47
+LWC-5290,E Dove Rd,Dove Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.12719,32.968426,USGS-08055000,gauge_downstream,10.87,False,fair,23,47,4.22
+LWC-5291,N Carroll Ave,Dove Creek,Tarrant,Vented Ford,CITY,,FIS,-97.134097,32.961162,USGS-08055000,gauge_downstream,11.68,False,fair,23,46,3.94
+LWC-5292,Sh 114,Dove Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.141572,32.957046,USGS-08055000,gauge_downstream,12.47,False,fair,24,45,3.96
+LWC-5293,Highland St,Dove Creek,Tarrant,Vented Ford,CITY,,FIS,-97.142339,32.955954,USGS-08055000,gauge_downstream,12.57,False,fair,24,45,3.96
+LWC-5294,Haltom Rd,Dry Branch,Tarrant,Vented Ford,CITY,,FIS,-97.279632,32.774914,USGS-08048543,nearby_other_stream,2.73,False,weak,42,32,8.12
+LWC-5295,Carnation Ave,Dry Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.297415,32.784772,USGS-08048543,nearby_other_stream,3.74,False,weak,41,30,8.75
+LWC-5296,Aster Ct,Dry Branch,Tarrant,Vented Ford,CITY,,FIS,-97.29787,32.785721,USGS-08048543,nearby_other_stream,3.85,False,weak,41,30,8.75
+LWC-5297,Bonnie Brae Ave,Dry Branch,Tarrant,Vented Ford,CITY,,FIS,-97.299036,32.786683,USGS-08048543,nearby_other_stream,3.98,False,weak,41,30,8.75
+LWC-5298,Springdale Rd,Dry Branch,Tarrant,Vented Ford,CITY,,FIS,-97.300511,32.788047,USGS-08048543,nearby_other_stream,4.16,False,weak,41,29,8.59
+LWC-5299,Riverside Dr,Dry Branch,Tarrant,Vented Ford,CITY,,FIS,-97.301729,32.789127,USGS-08048000,nearby_other_stream,4.25,False,weak,41,29,8.59
+LWC-5300,Selma Dr,Dry Branch,Tarrant,Vented Ford,CITY,,FIS,-97.30207,32.789434,USGS-08048000,nearby_other_stream,4.26,False,weak,41,29,8.59
+LWC-5301,Hollis St,Dry Branch,Tarrant,Vented Ford,CITY,,FIS,-97.303391,32.791564,USGS-08048000,nearby_other_stream,4.36,False,weak,40,29,8.28
+LWC-5302,Mccart Ave,Edgecliff Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.369647,32.64545,USGS-08047000,nearby_other_stream,7.12,False,weak,55,23,5.37
+LWC-5303,Shelby Rd,Elm Branch,Tarrant,Vented Ford,COUNTY,,FIS,-97.234827,32.610361,USGS-08048970,nearby_other_stream,2.93,False,weak,58,36,5.3
+LWC-5304,Rendon-New Hope Rd,Elm Branch,Tarrant,Vented Ford,COUNTY,,FIS,-97.232491,32.607262,USGS-08048970,nearby_other_stream,3.08,False,weak,59,36,4.67
+LWC-5305,Sr 341,Farmers Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.445622,32.760562,USGS-08045550,gauge_downstream,3.9,False,fair,43,15,10.32
+LWC-5306,Grants Ln,Farmers Branch,Tarrant,Vented Ford,CITY,,FIS,-97.446003,32.760503,USGS-08045550,gauge_downstream,3.94,False,fair,43,15,10.32
+LWC-5307,N Cherry Ln,Farmers Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.451025,32.760058,USGS-08045550,gauge_downstream,4.41,False,fair,43,14,9.26
+LWC-5308,W Settlement Rd,Farmers Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.45253,32.75971,USGS-08045550,gauge_downstream,4.55,False,fair,44,14,8.99
+LWC-5309,Meadow Park Dr,Farmers Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.45908,32.758296,USGS-08045550,gauge_downstream,5.16,False,fair,44,14,8.99
+LWC-5310,Mirike Dr,Farmers Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.462305,32.758254,USGS-08045550,gauge_downstream,5.46,False,fair,44,13,8.16
+LWC-5311,Pemberton St,Farmers Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.465675,32.758057,USGS-08045550,gauge_downstream,5.78,False,fair,44,13,8.16
+LWC-5312,Las Vegas Trl,Farmers Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.46894,32.756817,USGS-08045550,gauge_downstream,6.09,False,fair,44,13,8.16
+LWC-5313,Judd St,Farmers Branch,Tarrant,Vented Ford,CITY,,FIS,-97.470869,32.756146,USGS-08045550,gauge_downstream,6.28,False,fair,44,12,7.57
+LWC-5314,Redford Ln,Farmers Branch,Tarrant,Vented Ford,CITY,,FIS,-97.472538,32.75591,USGS-08045550,gauge_downstream,6.43,False,fair,44,12,7.57
+LWC-5315,Dale Lane Ct,Farmers Branch,Tarrant,Vented Ford,CITY,,FIS,-97.475466,32.753186,USGS-08045550,gauge_downstream,6.73,False,fair,44,12,7.57
+LWC-5316,Academy Blvd,Farmers Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.491185,32.752418,USGS-08045550,gauge_downstream,8.2,False,fair,44,10,7.23
+LWC-5317,New York Ave,Fish Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.077058,32.652521,USGS-08050100,gauge_downstream,17.79,False,fair,54,52,6.77
+LWC-5318,S Collins St,Fish Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.088136,32.649644,USGS-08050100,gauge_downstream,18.82,False,fair,55,51,5.92
+LWC-5319,Matlock Rd,Fish Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.11512,32.65197,USGS-08050100,gauge_downstream,20.77,False,fair,54,48,5.76
+LWC-5320,George St,Farmers Branch Trib Stream F,Tarrant,Vented Ford,CITY,,FIS,-97.470222,32.752244,USGS-08045550,nearby_other_stream,6.26,False,weak,44,12,7.57
+LWC-5321,New York Ave,Fish Creek Trib Stream Fc-1,Tarrant,Bridge Class,TXDOT,,FIS,-97.077056,32.661306,USGS-08049700,nearby_other_stream,9.23,False,weak,53,52,7.25
+LWC-5322,Harmon Rd,Henrietta Creek,Tarrant,Vented Ford,CITY,,FIS,-97.32097,32.974923,,none,16.27,False,weak,22,27,3.88
+LWC-5323,Fm 156,Henrietta Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.343588,32.978714,,none,16.36,False,weak,22,25,3.62
+LWC-5324,Keller-Haslet Rd,Henrietta Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.349639,32.983638,,none,16.03,False,weak,21,25,3.79
+LWC-5325,Dove Rd,Higgins Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.171099,32.970924,USGS-08055000,gauge_downstream,14.88,False,fair,22,42,3.13
+LWC-5326,Plantation Dr,Higgins Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.170801,32.964071,USGS-08055000,gauge_downstream,14.96,False,fair,23,42,3.2
+LWC-5327,Fm 157,Hogpen Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.144746,32.601911,USGS-08049700,gauge_downstream,4.64,False,fair,59,45,4.94
+LWC-5328,Mockingbird Ln,Howards Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.375581,32.714927,USGS-08047500,nearby_other_stream,2.49,False,weak,48,22,6.65
+LWC-5329,Lynncrest Dr,Howards Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.374926,32.712517,USGS-08047500,nearby_other_stream,2.67,False,weak,48,22,6.65
+LWC-5330,Mosier Valley Rd,Hurricane Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.111227,32.807747,USGS-08049300,nearby_other_stream,3.44,False,weak,39,48,5.89
+LWC-5331,Sh 10 (Euless Blvd),Hurricane Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.117216,32.822519,USGS-08049300,nearby_other_stream,4.34,False,weak,37,48,5.25
+LWC-5332,Marlene Dr,Hurricane Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.119637,32.82789,USGS-08049300,nearby_other_stream,4.78,False,weak,37,48,5.25
+LWC-5333,Kynette Dr,Hurricane Branch Trib Stream,Tarrant,Bridge Class,TXDOT,,FIS,-97.112957,32.832894,USGS-08049300,nearby_other_stream,5.55,False,weak,36,48,5.53
+LWC-5334,Westpark Way,Hurricane Creek West Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.12148,32.828149,USGS-08049300,nearby_other_stream,4.74,False,weak,37,47,5.67
+LWC-5335,Copeland Rd,Johnson Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.066989,32.758924,USGS-08049500,gauge_downstream,6.8,False,fair,44,53,7.26
+LWC-5336,E Abram St,Johnson Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.090183,32.735431,USGS-08049500,gauge_downstream,9.45,False,fair,46,50,6.43
+LWC-5337,Sh 180 (Division St),Johnson Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.087439,32.741123,USGS-08049500,gauge_downstream,9.02,False,fair,45,51,6.41
+LWC-5338,Dugan St,Johnson Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.092473,32.734057,USGS-08049500,gauge_downstream,9.7,False,fair,46,50,6.43
+LWC-5339,Collins St,Johnson Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.097449,32.730741,USGS-08049500,gauge_downstream,10.26,False,fair,46,50,6.43
+LWC-5340,E Mitchell St,Johnson Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.097757,32.728158,USGS-08049500,gauge_downstream,10.39,False,fair,47,50,6.43
+LWC-5341,Center St,Johnson Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.105022,32.724501,USGS-08049500,gauge_downstream,11.17,False,fair,47,49,6.35
+LWC-5342,Waverly Dr,Johnson Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.118473,32.688175,USGS-08049500,gauge_downstream,14.24,False,fair,51,48,6.11
+LWC-5343,High Point Rd,Johnson Creek,Tarrant,Vented Ford,CITY,,FIS,-97.119676,32.684194,USGS-08049500,gauge_downstream,14.6,False,fair,51,48,6.11
+LWC-5344,S Center St,Johnson Creek Trib Stream Jc,Tarrant,Bridge Class,TXDOT,,FIS,-97.103672,32.717464,USGS-08049300,nearby_other_stream,8.6,False,weak,48,49,6.66
+LWC-5345,Inwood Dr,Johnson Creek Trib Stream Jc,Tarrant,Bridge Class,TXDOT,,FIS,-97.102135,32.71475,USGS-08049300,nearby_other_stream,8.93,False,weak,48,49,6.66
+LWC-5346,E Tucker Blvd,Johnson Creek Trib Stream,Tarrant,Bridge Class,TXDOT,,FIS,-97.101528,32.712892,USGS-08049300,nearby_other_stream,9.14,False,weak,48,49,6.66
+LWC-5347,Matlock Rd,Johnson Creek Trib Stream,Tarrant,Bridge Class,TXDOT,,FIS,-97.114546,32.706209,USGS-08049500,gauge_downstream,12.86,False,fair,49,48,6.3
+LWC-5348,Secretary Dr,Johnson Creek Trib Stream,Tarrant,Bridge Class,TXDOT,,FIS,-97.115609,32.7033,USGS-08049300,nearby_other_stream,9.74,False,weak,49,48,6.3
+LWC-5349,Mayfield Rd,Kee Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.173187,32.689847,USGS-08049300,gauge_downstream,11.4,False,fair,51,42,7.15
+LWC-5350,Woodside Dr,Kee Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.17746,32.682875,USGS-08049300,gauge_downstream,12.25,False,fair,51,42,7.15
+LWC-5351,Pleasant Ridge Rd,Kee Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.177967,32.682406,USGS-08049300,gauge_downstream,12.32,False,fair,51,42,7.15
+LWC-5352,Ih 20,Kee Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.183079,32.676367,USGS-08049300,gauge_downstream,13.1,False,fair,52,41,6.26
+LWC-5353,Hidden Oaks Ln,Kee Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.190051,32.660007,USGS-08049300,gauge_downstream,15.03,False,fair,53,40,5.58
+LWC-5354,Cr 2149 (Swiney Hiett Rd),Kee Branch,Tarrant,Vented Ford,COUNTY,,FIS,-97.193936,32.637593,USGS-08049300,gauge_downstream,17.52,False,fair,56,40,6.12
+LWC-5355,Oak Springs Dr,Kee Branch Trib Stream Kb-1,Tarrant,Bridge Class,TXDOT,,FIS,-97.18856,32.678882,USGS-08048970,nearby_other_stream,11.03,False,weak,52,41,6.26
+LWC-5356,Ridgemar Meadow Rd,Kings Branch,Tarrant,Vented Ford,TXDOT,,FIS,-97.435091,32.745447,USGS-08045550,nearby_other_stream,3.32,False,weak,45,16,8.27
+LWC-5357,N White Chapel Blvd,Kirkwood Branch,Tarrant,Vented Ford,CITY,,FIS,-97.156898,32.984484,USGS-08055000,gauge_downstream,13.44,False,fair,21,44,2.83
+LWC-5358,Dove Rd,Kirkwood Branch,Tarrant,Vented Ford,CITY,,FIS,-97.179833,32.972348,USGS-08055000,gauge_downstream,15.67,False,fair,22,42,3.13
+LWC-5359,Dove Rd,Kirkwood Branch South Fork,Tarrant,Bridge Class,TXDOT,,FIS,-97.160488,32.970389,USGS-08055000,nearby_other_stream,13.9,False,weak,22,43,3.13
+LWC-5360,Heritage Ave,Little Bear Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.109238,32.870577,USGS-0804956950,gauge_downstream,11.84,False,fair,32,49,6.11
+LWC-5361,Martin Pkwy,Little Bear Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.114585,32.875988,USGS-0804956950,gauge_downstream,12.6,False,fair,32,48,5.94
+LWC-5362,Northfield Dr,Little Bear Creek Trib Strea,Tarrant,Vented Ford,CITY,,FIS,-97.199396,32.888137,USGS-08048800,nearby_other_stream,10.09,False,weak,31,40,7.3
+LWC-5363,Glade Rd,Little Bear Trib 1,Tarrant,Bridge Class,TXDOT,,FIS,-97.116755,32.881755,USGS-08049300,nearby_other_stream,10.6,False,weak,31,48,6.0
+LWC-5364,Glade Rd,Little Bear Trib  2,Tarrant,Vented Ford,CITY,,FIS,-97.172386,32.880558,USGS-08049300,nearby_other_stream,10.68,False,weak,31,42,6.54
+LWC-5365,Us 377 (Belknap St),Little Fossil Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.268898,32.796596,USGS-08049300,gauge_downstream,12.08,False,fair,40,33,8.06
+LWC-5366,Walthall Dr,Little Fossil Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.270465,32.79939,USGS-08049300,gauge_downstream,12.25,False,fair,40,32,8.22
+LWC-5367,Fincher Rd,Little Fossil Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.277664,32.805181,USGS-08049300,gauge_downstream,13.0,False,fair,39,32,7.81
+LWC-5368,Eastridge Dr,Little Fossil Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.28489,32.806409,USGS-08049300,gauge_downstream,13.69,False,fair,39,31,7.85
+LWC-5369,Great Southwest Pkwy,Little Fossil Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.319799,32.830596,USGS-08048800,nearby_other_stream,7.14,False,weak,36,28,8.64
+LWC-5370,Mark Iv Pkwy,Little Fossil Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.321188,32.833564,USGS-08048800,nearby_other_stream,7.38,False,weak,36,27,8.6
+LWC-5371,Mcleroy Blvd,Little Fossil Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.352092,32.861003,USGS-08048000,nearby_other_stream,11.27,False,weak,33,24,7.37
+LWC-5372,Zephyr Rd,Little Fossil Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.363066,32.871156,USGS-08048000,nearby_other_stream,12.58,False,weak,32,23,7.29
+LWC-5373,Trinity Blvd,Lorean Branch,Tarrant,Vented Ford,CITY,,FIS,-97.176748,32.801978,USGS-08049300,nearby_other_stream,3.75,False,weak,39,42,6.31
+LWC-5374,Sh 360 Nb,Low Branch,Tarrant,Vented Ford,TXDOT,,FIS,-97.08317,32.55886,USGS-08049700,nearby_other_stream,3.02,False,weak,64,51,4.07
+LWC-5375,Mitchell Rd,Low Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.104619,32.552906,USGS-08049700,nearby_other_stream,3.13,False,weak,64,49,4.23
+LWC-5376,Us 287,Low Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.109903,32.551193,USGS-08049700,nearby_other_stream,3.39,False,weak,64,49,4.23
+LWC-5377,Webb Lynn Rd,Lynn Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.066859,32.636592,USGS-08050100,gauge_downstream,18.22,False,fair,56,53,4.82
+LWC-5378,Arlington Webb Britton,Lynn Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.075242,32.635982,USGS-08050100,gauge_downstream,18.84,False,fair,56,52,5.13
+LWC-5379,Silo Rd,Lynn Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.102242,32.638911,USGS-08049700,nearby_other_stream,6.44,False,weak,56,49,5.57
+LWC-5380,Onyx Dr S,Mackey Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.243679,32.814278,USGS-08048800,nearby_other_stream,0.9,False,weak,38,35,7.22
+LWC-5381,Jerrell St,Mackey Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.243296,32.816114,USGS-08048800,nearby_other_stream,1.09,False,weak,38,35,7.22
+LWC-5382,Onyx Dr N,Mackey Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.241448,32.818524,USGS-08048800,nearby_other_stream,1.41,False,weak,38,35,7.22
+LWC-5383,Manor Dr,Mackey Creek,Tarrant,Vented Ford,CITY,,FIS,-97.234185,32.825904,USGS-08048800,nearby_other_stream,2.47,False,weak,37,36,6.81
+LWC-5384,Nw 26Th St And Ellis St,Marine Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.350407,32.791665,USGS-08048543,gauge_downstream,7.22,False,fair,40,24,8.57
+LWC-5385,Macie Ave (Nw 35Th St),Marine Creek,Tarrant,Vented Ford,CITY,,FIS,-97.370412,32.807996,USGS-08048543,gauge_downstream,9.81,False,fair,39,22,9.39
+LWC-5386,Sansom Park Dr,Marine Creek,Tarrant,Vented Ford,CITY,,FIS,-97.377552,32.812095,USGS-08048543,gauge_downstream,10.62,False,fair,38,22,9.95
+LWC-5387,Ne 23Rd St,Marine Creek Trib Stream Mc-1,Tarrant,Vented Ford,CITY,,FIS,-97.344415,32.785876,USGS-08048543,gauge_downstream,6.38,False,fair,41,25,8.25
+LWC-5388,Exchange Ave,Marine Creek Trib Stream Mc-1,Tarrant,Vented Ford,CITY,,FIS,-97.344429,32.788833,USGS-08048000,nearby_other_stream,3.29,False,weak,41,25,8.25
+LWC-5389,Ne 29Th St,Marine Creek Trib Stream Mc-1,Tarrant,Vented Ford,CITY,,FIS,-97.347244,32.797492,USGS-08048000,nearby_other_stream,4.29,False,weak,40,25,8.28
+LWC-5390,Long Ave,Marine Creek Trib Stream Mc-1,Tarrant,Vented Ford,CITY,,FIS,-97.348281,32.805134,USGS-08048000,nearby_other_stream,5.13,False,weak,39,25,8.25
+LWC-5391,Fm 2871 (Chapin School R*,Marys Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.496956,32.713288,USGS-08047050,gauge_downstream,5.07,True,good,48,10,6.07
+LWC-5392,Diamond Bar Trl,South Marys Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.513885,32.714926,USGS-08047050,gauge_downstream,6.61,False,fair,48,8,5.01
+LWC-5393,Linkhill Dr,South Marys Creek,Tarrant,Vented Ford,COUNTY,,FIS,-97.531055,32.71144,USGS-08047050,gauge_downstream,8.05,False,fair,48,6,5.52
+LWC-5394,Alemeda St,Marys Creek Trib Stream Msc-1,Tarrant,Vented Ford,CITY,,FIS,-97.48374,32.723497,USGS-08047050,nearby_other_stream,4.65,True,weak,47,11,6.95
+LWC-5395,Ih 80,Marys Creek Trib Stream Msc-1,Tarrant,Vented Ford,TXDOT,,FIS,-97.484692,32.724611,USGS-08047050,nearby_other_stream,4.8,True,weak,47,11,6.95
+LWC-5396,Santa Monica Dr,Marys Creek Trib Stream Msc-1,Tarrant,Vented Ford,CITY,,FIS,-97.486578,32.727057,USGS-08047050,nearby_other_stream,5.11,True,weak,47,11,6.95
+LWC-5397,Marys Creek Dr,Stream Msc-1A,Tarrant,Vented Ford,CITY,,FIS,-97.467383,32.7121,USGS-08047050,nearby_other_stream,2.67,False,weak,48,13,7.12
+LWC-5398,Dawn Dr,Stream Msc-1A,Tarrant,Bridge Class,TXDOT,,FIS,-97.467945,32.714307,USGS-08047050,nearby_other_stream,2.88,False,weak,48,13,7.12
+LWC-5399,Marys Creek School Rd,"Marys Creek, Trib Stream Msc-2",Tarrant,Vented Ford,CITY,,FIS,-97.490624,32.716875,USGS-08047050,nearby_other_stream,4.72,True,weak,48,10,6.07
+LWC-5400,Chapin Rd,Marys Creek Trib Stream Msc-2,Tarrant,Vented Ford,CITY,,FIS,-97.496793,32.717632,USGS-08047050,nearby_other_stream,5.27,True,weak,48,10,6.07
+LWC-5401,Nw Douglas St,North Creek,Tarrant,Vented Ford,CITY,,FIS,-97.330912,32.555965,USGS-08048890,nearby_other_stream,2.45,False,weak,64,26,5.53
+LWC-5402,Ne Alsbury Blvd,North Creek,Tarrant,Vented Ford,CITY,,FIS,-97.334539,32.556881,USGS-08048890,nearby_other_stream,2.75,False,weak,64,26,5.53
+LWC-5403,Park Row Dr,Pantego Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.168138,32.721194,USGS-08049300,nearby_other_stream,7.93,False,weak,47,43,6.74
+LWC-5404,Wagon Wheel Trl,Pantego Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.16159,32.715335,USGS-08049300,nearby_other_stream,8.38,False,weak,48,43,6.78
+LWC-5405,Sh 199 Nb Frontage Rd,Paschal Branch,Tarrant,Vented Ford,TXDOT,,FIS,-97.533998,32.879922,USGS-08044800,nearby_other_stream,8.63,False,weak,32,6,5.16
+LWC-5406,Sh 199 Nb,Paschal Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.534328,32.879784,USGS-08044800,nearby_other_stream,8.63,False,weak,32,6,5.16
+LWC-5407,Sh 199 Sb,Paschal Branch,Tarrant,Vented Ford,TXDOT,,FIS,-97.534528,32.879628,USGS-08044800,nearby_other_stream,8.63,False,weak,32,6,5.16
+LWC-5408,Sh 199 Sb Frontage Rd,Paschal Branch,Tarrant,Vented Ford,TXDOT,,FIS,-97.534762,32.879417,USGS-08044800,nearby_other_stream,8.64,False,weak,32,6,5.16
+LWC-5409,Plantation Dr,Plantation East Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.461878,32.714159,USGS-08047050,nearby_other_stream,2.52,False,weak,48,13,7.12
+LWC-5410,Sycamore St,Pond Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.139646,32.565681,USGS-08049700,nearby_other_stream,3.92,False,weak,63,46,4.7
+LWC-5411,Dallas St And Pond St,Pond Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.140119,32.560382,USGS-08049700,nearby_other_stream,4.25,False,weak,63,45,4.88
+LWC-5412,Ragland Rd,Ragland Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.100476,32.593333,USGS-08049700,nearby_other_stream,1.38,False,weak,60,49,4.85
+LWC-5413,Silver Creek Azle Rd,Reynolds Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.545935,32.886882,USGS-08044800,nearby_other_stream,7.4,False,weak,31,5,5.21
+LWC-5414,Mandy Way,Rush Creek,Tarrant,Vented Ford,CITY,,FIS,-97.154683,32.664146,USGS-08049300,gauge_downstream,13.89,False,fair,53,44,5.59
+LWC-5415,Woodland Park Blvd,Rush Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.17275,32.71397,USGS-08049300,gauge_downstream,8.83,False,fair,48,42,6.61
+LWC-5416,Harris Rd,Rush Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.142028,32.626844,USGS-08049300,gauge_downstream,17.97,False,fair,57,45,4.82
+LWC-5417,Willow Oak Ln,Rush Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.143789,32.62238,USGS-08049300,gauge_downstream,18.47,False,fair,57,45,4.82
+LWC-5418,Sh 180 (W Division St),Rush Creek Trib Stream Rc-1,Tarrant,Vented Ford,TXDOT,,FIS,-97.163017,32.734227,USGS-08049300,gauge_downstream,6.4,False,fair,46,43,6.82
+LWC-5419,Norwood Ln,Rush Creek Trib Stream Rc-1,Tarrant,Vented Ford,CITY,,FIS,-97.155875,32.728178,USGS-08049300,gauge_downstream,6.87,False,fair,47,44,7.24
+LWC-5420,Creekside Dr,Rush Creek Trib Stream Rc-2,Tarrant,Vented Ford,CITY,,FIS,-97.17478,32.71266,USGS-08049300,nearby_other_stream,9.03,False,weak,48,42,6.61
+LWC-5421,Woodside Dr,Rush Creek Trib Stream Rc-2,Tarrant,Vented Ford,CITY,,FIS,-97.177988,32.711906,USGS-08049300,nearby_other_stream,9.22,False,weak,48,42,6.61
+LWC-5422,Creekside Dr,Rush Creek Trib Stream Rc-2,Tarrant,Vented Ford,CITY,,FIS,-97.181117,32.711371,USGS-08049300,nearby_other_stream,9.39,False,weak,48,41,6.57
+LWC-5423,Arkansas Ln,Rush Creek Trib Stream Rc-2,Tarrant,Vented Ford,CITY,,FIS,-97.185696,32.707267,USGS-08049300,nearby_other_stream,9.99,False,weak,49,41,6.43
+LWC-5424,Roosevelt Dr,Ryan'S Creek,Tarrant,Vented Ford,CITY,,FIS,-97.152555,32.694116,USGS-08049300,nearby_other_stream,10.56,False,weak,50,44,6.44
+LWC-5425,Silver Creek Rd,Silver Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.500802,32.802919,USGS-08045550,gauge_downstream,10.25,False,fair,39,9,7.58
+LWC-5426,Starnes Rd,Singing Hills Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.24049,32.881421,USGS-08048800,nearby_other_stream,8.27,False,weak,31,35,5.81
+LWC-5427,Anglin Dr,South Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.252671,32.653008,USGS-08048970,nearby_other_stream,5.63,False,weak,54,34,5.56
+LWC-5428,Forest Hill Dr,South Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.269925,32.654377,USGS-08048970,nearby_other_stream,5.68,False,weak,54,33,5.6
+LWC-5429,Stonewall Dr,South Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.277328,32.651632,USGS-08048970,nearby_other_stream,5.48,False,weak,54,32,5.98
+LWC-5430,Wichita St,South Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.283517,32.65348,USGS-08048970,nearby_other_stream,5.82,False,weak,54,31,6.19
+LWC-5431,Loop 820 Wb Frontage,South Creek North Fork N,Tarrant,Vented Ford,CITY,,FIS,-97.278248,32.661833,USGS-08048970,nearby_other_stream,6.61,False,weak,53,32,6.38
+LWC-5432,Wichita St,South Creek North Fork N,Tarrant,Bridge Class,TXDOT,,FIS,-97.280975,32.663251,USGS-08048970,nearby_other_stream,6.81,False,weak,53,31,6.49
+LWC-5433,Calender Rd,Sublett Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.158161,32.640043,USGS-08049300,gauge_downstream,16.59,False,fair,55,44,5.24
+LWC-5434,Eden Rd,Sublett Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.175206,32.633713,USGS-08049300,gauge_downstream,17.52,False,fair,56,42,5.53
+LWC-5435,Bedford-Arlington Rd (,Sulphur Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.139078,32.806535,USGS-08049300,nearby_other_stream,2.01,False,weak,39,46,6.41
+LWC-5436,Donna Ln,Sulphur Branch Trib Stream,Tarrant,Bridge Class,TXDOT,,FIS,-97.146755,32.831665,USGS-08049300,nearby_other_stream,4.84,False,weak,36,45,6.54
+LWC-5437,Vickery Blvd,Sycamore Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.293348,32.735987,USGS-08048543,gauge_downstream,1.8,False,fair,46,30,6.99
+LWC-5438,Maddox Ave,Sycamore Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.293725,32.726693,USGS-08048543,gauge_downstream,2.82,False,fair,47,30,7.21
+LWC-5439,N Crowley Cleburne Rd,Sycamore Creek,Tarrant,Vented Ford,CITY,,FIS,-97.357542,32.606803,USGS-08048543,gauge_downstream,17.34,False,fair,59,24,3.87
+LWC-5440,Collard St,Sycamore Creek Trib Stream,Tarrant,Vented Ford,CITY,,FIS,-97.278323,32.73621,USGS-08048543,nearby_other_stream,2.02,False,weak,46,32,7.21
+LWC-5441,Riverside Dr,Sycamore Creek Trib Stream,Tarrant,Vented Ford,CITY,,FIS,-97.303048,32.73573,USGS-08048543,nearby_other_stream,2.19,False,weak,46,29,7.44
+LWC-5442,E Berry St,Sycamore Creek Trib Stream,Tarrant,Vented Ford,CITY,,FIS,-97.296537,32.707027,USGS-08048543,nearby_other_stream,5.02,False,weak,49,30,7.44
+LWC-5443,Glen Gardens Dr,Sycamore Creek Trib Stream,Tarrant,Vented Ford,CITY,,FIS,-97.292633,32.703553,USGS-08048543,nearby_other_stream,5.37,False,weak,49,30,7.44
+LWC-5444,Butler St,Sycamore Creek Trib Stream,Tarrant,Vented Ford,CITY,,FIS,-97.310931,32.694454,USGS-08047500,nearby_other_stream,6.16,False,weak,50,28,8.03
+LWC-5445,Drew St,Sycamore Creek Trib Stream,Tarrant,Vented Ford,CITY,,FIS,-97.317895,32.690166,USGS-08047500,nearby_other_stream,6.06,False,weak,50,28,8.03
+LWC-5446,Cunningham Ave,Sycamore Creek Trib Stream,Tarrant,Vented Ford,CITY,,FIS,-97.349914,32.622094,USGS-08048922,nearby_other_stream,4.72,False,weak,57,25,5.12
+LWC-5447,Cunningham Ave,Sycamore Creek Trib Stream,Tarrant,Vented Ford,CITY,,FIS,-97.357714,32.622591,USGS-08048922,nearby_other_stream,5.24,False,weak,57,24,4.66
+LWC-5448,John Reagan St,Timber Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.456494,32.671435,USGS-08047000,nearby_other_stream,1.53,False,weak,52,14,3.72
+LWC-5449,Park Center St,Timber Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.458161,32.671927,USGS-08047000,nearby_other_stream,1.69,False,weak,52,14,3.72
+LWC-5450,Warden St,Timber Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.459333,32.672847,USGS-08047000,nearby_other_stream,1.84,False,weak,52,14,3.72
+LWC-5451,Childers Ave,Timber Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.46005,32.673433,USGS-08047000,nearby_other_stream,1.93,False,weak,52,13,4.18
+LWC-5452,Old Denton Rd,Little Fossil Creek Trib C,Tarrant,Vented Ford,CITY,,FIS,-97.287875,32.817989,USGS-08048800,nearby_other_stream,3.85,False,weak,38,31,8.19
+LWC-5453,Bowen Rd,Twin Springs Draw,Tarrant,Vented Ford,CITY,,FIS,-97.14962,32.680259,USGS-08049700,nearby_other_stream,11.91,False,weak,51,45,6.28
+LWC-5454,Trinity Blvd,Valley View Branch,Tarrant,Vented Ford,CITY,,FIS,-97.165371,32.802124,USGS-08049300,nearby_other_stream,2.82,False,weak,39,43,6.35
+LWC-5455,Brown Trl,Valley View Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.166752,32.812419,USGS-08049300,nearby_other_stream,3.65,False,weak,38,43,6.74
+LWC-5456,Oak Dr,Valley View Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.168354,32.821224,USGS-08049300,nearby_other_stream,4.5,False,weak,37,43,6.72
+LWC-5457,Pipeline Rd,Valley View Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.167007,32.823609,USGS-08049300,nearby_other_stream,4.65,False,weak,37,43,6.72
+LWC-5458,Cheryl Ave,Valley View Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.166504,32.827683,USGS-08049300,nearby_other_stream,5.01,False,weak,37,43,6.72
+LWC-5459,Valley View Dr,Valley View Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.167086,32.828359,USGS-08049300,nearby_other_stream,5.11,False,weak,37,43,6.72
+LWC-5460,Bedford Ct,Valley View Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.167655,32.830352,USGS-08049300,nearby_other_stream,5.33,False,weak,36,43,6.77
+LWC-5461,Sh 121 & Sh 183 Eb,Valley View Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.164366,32.83976,USGS-08049300,nearby_other_stream,6.14,False,weak,36,43,6.77
+LWC-5462,Sh 121 & Sh 183 Wb,Valley View Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.164409,32.839914,USGS-08049300,nearby_other_stream,6.16,False,weak,36,43,6.77
+LWC-5463,Pleasantview Dr,Valley View Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.166025,32.842601,USGS-08049300,nearby_other_stream,6.49,False,weak,35,43,6.89
+LWC-5464,Louella Dr,Valley View Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.167008,32.845919,USGS-08049300,nearby_other_stream,6.87,False,weak,35,43,6.89
+LWC-5465,Norwood Dr,Valley View Branch Trib,Tarrant,Vented Ford,CITY,,FIS,-97.16765,32.847159,USGS-08049300,nearby_other_stream,7.02,False,weak,35,43,6.89
+LWC-5466,Green Oaks Blvd,Village Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.154238,32.757062,USGS-08048970,gauge_upstream,19.98,True,good,44,44,6.53
+LWC-5467,Burleson Cardinal,Village Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.283682,32.560755,USGS-08048890,gauge_upstream,3.85,True,good,63,31,5.05
+LWC-5468,W Lamar Blvd,Village Creek Trib Stream Vc,Tarrant,Bridge Class,TXDOT,,FIS,-97.142073,32.765749,USGS-08049300,nearby_other_stream,2.53,False,weak,43,45,6.57
+LWC-5469,Parkhill Dr,Village Creek Trib Stream Vc,Tarrant,Bridge Class,TXDOT,,FIS,-97.141286,32.764246,USGS-08049300,nearby_other_stream,2.7,False,weak,43,45,6.57
+LWC-5470,Fielder Rd,Village Creek Trib Stream Vc,Tarrant,Vented Ford,CITY,,FIS,-97.131677,32.75818,USGS-08049300,nearby_other_stream,3.46,False,weak,44,46,6.48
+LWC-5471,Cravens Rd,Village Creek Trib Stream Vc,Tarrant,Vented Ford,CITY,,FIS,-97.227944,32.702096,USGS-08048543,nearby_other_stream,7.98,False,weak,49,37,6.7
+LWC-5472,Carey Rd,Village Creek Trib Stream Vc,Tarrant,Bridge Class,TXDOT,,FIS,-97.243365,32.703808,USGS-08048543,nearby_other_stream,6.86,False,weak,49,35,7.1
+LWC-5473,Hilldale Rd,Village Creek Trib Stream Vc,Tarrant,Bridge Class,TXDOT,,FIS,-97.245976,32.703571,USGS-08048543,nearby_other_stream,6.73,False,weak,49,35,7.1
+LWC-5474,Freshfield Rd,Village Creek Trib Stream Vc,Tarrant,Bridge Class,TXDOT,,FIS,-97.250946,32.705627,USGS-08048543,nearby_other_stream,6.27,False,weak,49,34,7.28
+LWC-5475,Parker Henderson Rd,Village Creek Trib Stream Vc,Tarrant,Bridge Class,TXDOT,,FIS,-97.255764,32.685532,USGS-08048543,nearby_other_stream,8.01,False,weak,51,34,6.67
+LWC-5476,Nell St,Village Creek Trib Stream Vc,Tarrant,Bridge Class,TXDOT,,FIS,-97.261041,32.686852,USGS-08048543,nearby_other_stream,7.7,False,weak,51,33,7.02
+LWC-5477,Miller Ave,Village Creek Trib Stream Vc,Tarrant,Bridge Class,TXDOT,,FIS,-97.263219,32.687582,USGS-08048543,nearby_other_stream,7.55,False,weak,51,33,7.02
+LWC-5478,Trentman St,Village Creek Trib Stream Vc,Tarrant,Bridge Class,TXDOT,,FIS,-97.266857,32.685968,USGS-08048543,nearby_other_stream,7.62,False,weak,51,33,7.02
+LWC-5479,Shackleford St,Village Creek Trib Stream Vc,Tarrant,Bridge Class,TXDOT,,FIS,-97.271609,32.683443,USGS-08048543,nearby_other_stream,7.78,False,weak,51,32,7.3
+LWC-5480,Nolan St,Village Creek Trib Stream Vc,Tarrant,Vented Ford,CITY,,FIS,-97.274439,32.681594,USGS-08048543,nearby_other_stream,7.93,False,weak,51,32,7.3
+LWC-5481,Bu 287,Village Creek Trib Stream Vc,Tarrant,Vented Ford,CITY,,FIS,-97.275073,32.6809,USGS-08048543,nearby_other_stream,8.0,False,weak,51,32,7.3
+LWC-5482,Cr 2025,Stream Vc-4 Trib Stream Vc-4A,Tarrant,Bridge Class,TXDOT,,FIS,-97.219319,32.636113,USGS-08048970,nearby_other_stream,5.61,False,weak,56,38,6.34
+LWC-5483,Oak Grove Rd,Village Creek Trib Stream Vc,Tarrant,Vented Ford,CITY,,FIS,-97.304444,32.613908,USGS-08048922,nearby_other_stream,3.13,False,weak,58,29,5.9
+LWC-5484,Oak Grove E Rd,Village Creek Trib Stream Vc,Tarrant,Vented Ford,CITY,,FIS,-97.290607,32.5976,USGS-08048970,nearby_other_stream,2.48,True,weak,60,30,5.74
+LWC-5485,Oak Grove Rd,Village Creek Trib Stream Vc,Tarrant,Vented Ford,CITY,,FIS,-97.308714,32.602643,USGS-08048922,nearby_other_stream,1.84,False,weak,59,29,5.85
+LWC-5486,Fm 1187,Village Creek Trib Stream Vc,Tarrant,Vented Ford,TXDOT,,FIS,-97.287579,32.579761,USGS-08048922,nearby_other_stream,3.1,False,weak,62,31,4.82
+LWC-5487,Oak Grove Rd,Village Creek Trib Stream,Tarrant,Vented Ford,COUNTY,,FIS,-97.290545,32.579719,USGS-08048922,nearby_other_stream,2.84,False,weak,62,30,4.94
+LWC-5488,Greenbelt Rd,Walker Branch,Tarrant,Vented Ford,CITY,,FIS,-97.140214,32.803246,USGS-08049300,nearby_other_stream,1.64,False,weak,39,45,6.43
+LWC-5489,Trinity Blvd,Walker Branch,Tarrant,Vented Ford,CITY,,FIS,-97.151768,32.801641,USGS-08049300,nearby_other_stream,1.83,False,weak,39,44,6.5
+LWC-5490,Norwood Dr,Walker Branch,Tarrant,Vented Ford,CITY,,FIS,-97.169235,32.798163,USGS-08049300,nearby_other_stream,2.94,False,weak,40,43,6.02
+LWC-5491,Kemp Rd,Walker Branch,Tarrant,Vented Ford,CITY,,FIS,-97.176791,32.799958,USGS-08049300,nearby_other_stream,3.67,False,weak,40,42,6.1
+LWC-5492,Trinity Blvd,Walker Branch,Tarrant,Vented Ford,CITY,,FIS,-97.179483,32.802095,USGS-08049300,nearby_other_stream,3.99,False,weak,39,42,6.31
+LWC-5493,Precinct Line Rd,Walker Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.183992,32.802671,USGS-08049300,nearby_other_stream,4.4,False,weak,39,41,6.67
+LWC-5494,Brookview Ln,Walker Branch,Tarrant,Vented Ford,CITY,,FIS,-97.201138,32.876339,USGS-08048800,nearby_other_stream,8.86,False,weak,32,39,7.13
+LWC-5495,Fm 730,Walnut Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.543501,32.921797,USGS-08044800,gauge_upstream,4.55,True,good,27,5,3.76
+LWC-5496,Us 377,Walnut Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.45788,32.689125,USGS-08047050,gauge_downstream,1.2,False,fair,51,14,4.71
+LWC-5497,Retta Rd,Walnut Creek,Tarrant,Bridge Class,TXDOT,,FIS,-97.172068,32.563303,USGS-08049700,gauge_downstream,6.86,True,good,63,42,4.38
+LWC-5498,Fm 157,Watson Branch,Tarrant,Vented Ford,TXDOT,,FIS,-97.151965,32.586404,USGS-08049700,nearby_other_stream,4.72,False,weak,61,44,4.64
+LWC-5499,Green Oaks Blvd Wb,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.064763,32.784898,USGS-0804956950,nearby_other_stream,5.57,False,weak,41,53,6.83
+LWC-5500,Green Oaks Blvd Eb,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.064696,32.784721,USGS-0804956950,nearby_other_stream,5.58,False,weak,41,53,6.83
+LWC-5501,Heather Ridge Ln,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.064472,32.782272,USGS-0804956950,nearby_other_stream,5.67,False,weak,41,53,6.83
+LWC-5502,Forest Oak Ln,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.066489,32.771946,USGS-0804956950,nearby_other_stream,6.41,False,weak,42,53,7.18
+LWC-5503,Friendly Village Dr,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.071738,32.769689,USGS-08049300,nearby_other_stream,6.72,False,weak,43,52,6.3
+LWC-5504,Ball Park Way,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.073733,32.767538,USGS-08049300,nearby_other_stream,6.62,False,weak,43,52,6.3
+LWC-5505,Green Oaks Blvd Eb,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.115835,32.782405,USGS-08049300,nearby_other_stream,2.36,False,weak,41,48,6.42
+LWC-5506,Green Oaks Blvd Wb,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.115928,32.782542,USGS-08049300,nearby_other_stream,2.35,False,weak,41,48,6.42
+LWC-5507,Randol Mill Rd,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.194575,32.781445,USGS-08049300,nearby_other_stream,5.16,False,weak,41,40,6.58
+LWC-5508,Randol Mill Rd,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.200523,32.780298,USGS-08048800,nearby_other_stream,5.41,False,weak,41,39,6.8
+LWC-5509,Randol Mill Rd,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.20237,32.779892,USGS-08048800,nearby_other_stream,5.29,False,weak,42,39,6.76
+LWC-5510,Randol Mill Rd,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.238672,32.771427,USGS-08048800,nearby_other_stream,4.1,False,weak,42,36,7.62
+LWC-5511,Bridge St,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.239697,32.760989,USGS-08048543,nearby_other_stream,4.76,False,weak,43,36,7.3
+LWC-5512,Brentwood Stair Rd,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.239632,32.759985,USGS-08048543,nearby_other_stream,4.75,False,weak,44,36,7.41
+LWC-5513,Brennan St,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.334421,32.790335,USGS-08048000,nearby_other_stream,3.27,False,weak,40,26,8.09
+LWC-5514,Sh 183 (Ne 28Th St),Trinity River W Fork Trib,Tarrant,Vented Ford,TXDOT,,FIS,-97.33678,32.795103,USGS-08048000,nearby_other_stream,3.82,False,weak,40,26,8.09
+LWC-5515,Dewey St,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.337134,32.798557,USGS-08048000,nearby_other_stream,4.2,False,weak,40,26,8.09
+LWC-5516,Vera Cruz St,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.334226,32.801459,USGS-08048000,nearby_other_stream,4.51,False,weak,39,26,8.07
+LWC-5517,Schwartz Ave,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.33251,32.801573,USGS-08048000,nearby_other_stream,4.52,False,weak,39,26,8.07
+LWC-5518,Oscar Ave,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.331329,32.801855,USGS-08048000,nearby_other_stream,4.55,False,weak,39,26,8.07
+LWC-5519,Ne 33Rd St,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.330075,32.805215,USGS-08048000,nearby_other_stream,4.93,False,weak,39,26,8.07
+LWC-5520,Ne 36Th St,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.330468,32.810379,USGS-08048000,nearby_other_stream,5.5,False,weak,38,26,7.89
+LWC-5521,Beaumont St,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.331575,32.813244,USGS-08048000,nearby_other_stream,5.81,False,weak,38,26,7.89
+LWC-5522,Jasper St,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.332091,32.815079,USGS-08048000,nearby_other_stream,6.02,False,weak,38,26,7.89
+LWC-5523,Terminal Rd,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.332908,32.817405,USGS-08048000,nearby_other_stream,6.28,False,weak,38,26,7.89
+LWC-5524,Weber Rd,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.334535,32.817976,USGS-08048000,nearby_other_stream,6.34,False,weak,38,26,7.89
+LWC-5525,Hardy St,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.336709,32.818978,USGS-08048000,nearby_other_stream,6.46,False,weak,38,26,7.89
+LWC-5526,Decatur Ave,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.33882,32.820085,USGS-08048000,nearby_other_stream,6.6,False,weak,37,26,7.99
+LWC-5527,De Ridder Ave,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.340823,32.821623,USGS-08048000,nearby_other_stream,6.79,False,weak,37,25,8.09
+LWC-5528,Ohio Garden Rd,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.38202,32.78063,USGS-08045550,nearby_other_stream,3.1,False,weak,41,21,8.37
+LWC-5529,Shoreline Rd,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.482365,32.846019,USGS-08045550,nearby_other_stream,12.08,False,weak,35,11,7.26
+LWC-5530,Nine Mile Bridge Rd,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.486438,32.835066,USGS-08045550,nearby_other_stream,11.39,False,weak,36,11,7.4
+LWC-5531,Sh 121,Trinity River W Fork Trib,Tarrant,Vented Ford,TXDOT,,FIS,-97.214003,32.804086,USGS-08048800,nearby_other_stream,3.26,False,weak,39,38,6.88
+LWC-5532,Sh 183,Trinity River W Fork Trib,Tarrant,Vented Ford,TXDOT,,FIS,-97.214633,32.809018,USGS-08048800,nearby_other_stream,3.18,False,weak,39,38,6.88
+LWC-5533,Shoreview Dr,Trinity River W Fork Trib,Tarrant,Vented Ford,CITY,,FIS,-97.453446,32.777315,USGS-08045550,nearby_other_stream,5.03,False,weak,42,14,9.33
+LWC-5534,Silver Creek Rd,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.456728,32.770834,USGS-08045550,nearby_other_stream,5.09,False,weak,42,14,9.33
+LWC-5535,Saddle Dr,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.463369,32.766739,USGS-08045550,nearby_other_stream,5.62,False,weak,43,13,8.35
+LWC-5536,Las Vegas Trl,Trinity River W Fork Trib,Tarrant,Bridge Class,TXDOT,,FIS,-97.468907,32.764913,USGS-08045550,nearby_other_stream,6.11,False,weak,43,13,8.35
+LWC-5537,Dove Rd,W Jones Branch,Tarrant,Vented Ford,CITY,,FIS,-97.108061,32.956065,USGS-08055000,nearby_other_stream,9.53,False,weak,24,49,3.94
+LWC-5538,Shady Ln,W Jones Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.113709,32.95162,USGS-08055000,nearby_other_stream,10.21,False,weak,24,48,4.11
+LWC-5539,Arcadia Park Dr,Whites Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.301176,32.901326,USGS-08048800,nearby_other_stream,11.55,False,weak,29,29,5.56
+LWC-5540,Burnice St,Wildcat Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.235114,32.709325,USGS-08048543,nearby_other_stream,6.94,False,weak,49,36,6.77
+LWC-5541,Stalcup St,Wildcat Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.237957,32.709532,USGS-08048543,nearby_other_stream,6.73,False,weak,49,36,6.77
+LWC-5542,Dillard St,Wildcat Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.242904,32.709681,USGS-08048543,nearby_other_stream,6.39,False,weak,49,35,7.1
+LWC-5543,Village Creek Rd,Wildcat Branch,Tarrant,Bridge Class,TXDOT,,FIS,-97.248493,32.713086,USGS-08048543,nearby_other_stream,5.76,False,weak,48,35,7.54
+LWC-5544,Stalcup Ave,Wildcat Branch Trib Stream,Tarrant,Vented Ford,CITY,,FIS,-97.237759,32.72043,USGS-08048543,nearby_other_stream,5.96,False,weak,47,36,7.78
+LWC-5545,Ramey Ave,Wildcat Branch Trib Stream,Tarrant,Vented Ford,CITY,,FIS,-97.238806,32.721096,USGS-08048543,nearby_other_stream,5.84,False,weak,47,36,7.78
+LWC-5546,Ferndale Dr,Willow Bend Creek,Tarrant,Vented Ford,CITY,,FIS,-97.453517,32.713868,USGS-08047050,nearby_other_stream,2.16,False,weak,48,14,7.66
+LWC-5547,Northbrook Dr,Willow Bend Creek,Tarrant,Vented Ford,CITY,,FIS,-97.453411,32.714765,USGS-08047050,nearby_other_stream,2.26,False,weak,48,14,7.66
+LWC-5548,Williams Rd,Willow Bend Creek,Tarrant,Vented Ford,CITY,,FIS,-97.452819,32.71549,USGS-08047050,nearby_other_stream,2.32,False,weak,48,14,7.66
+LWC-5720,Fm 730 (Azle Hwy),Ash Creek,Parker,Bridge Class,TXDOT,,FIS,-97.551788,32.900522,USGS-08044800,nearby_other_stream,5.81,False,weak,29,4,5.03
+LWC-5740,Thunderbird Ln,Bowman Branch,Collin,Bridge Class,TXDOT,,FIS,-96.709916,33.047857,USGS-08061540,nearby_other_stream,13.23,False,weak,15,89,2.72
+LWC-5741,Camfield Way,Cottonwood Branch,Collin,Vented Ford,CITY,,FIS,-96.807266,33.158566,USGS-08053000,gauge_downstream,19.05,False,fair,4,79,1.84
+LWC-5742,Meadow Hill Dr,"Cottonwood Branch, Trib 5",Collin,Vented Ford,CITY,,FIS,-96.809978,33.162291,,none,16.1,False,weak,3,79,1.75
+LWC-5743,Betsy Ln (Park Blvd),Cottonwood Creek,Collin,Bridge Class,TXDOT,,FIS,-96.639868,33.033823,USGS-08061540,gauge_downstream,8.56,False,fair,16,96,1.86
+LWC-5744,Bethany Rd,Cottonwood Creek,Collin,Bridge Class,TXDOT,,FIS,-96.658053,33.085842,USGS-08061540,gauge_downstream,14.59,False,fair,11,94,1.57
+LWC-5745,Sh 121,Cottonwood Creek,Collin,Bridge Class,TXDOT,,FIS,-96.673228,33.14699,USGS-08061540,gauge_downstream,21.52,False,fair,5,92,1.24
+LWC-5746,Cr 381 (Elm Dr),Cottonwood Creek East Fork,Collin,Vented Ford,COUNTY,,FIS,-96.53311,32.990412,USGS-08061750,gauge_downstream,24.19,False,fair,20,106,2.44
+LWC-5749,Hiltonhead Rd,Hall Branch,Collin,Vented Ford,CITY,,FIS,-96.824063,32.988679,USGS-08053090,nearby_other_stream,8.5,False,weak,21,77,3.42
+LWC-5750,Frankford Rd,Hall Branch,Collin,Bridge Class,TXDOT,,FIS,-96.832637,32.99752,USGS-08053090,nearby_other_stream,8.27,False,weak,20,76,3.15
+LWC-5751,Mcmillan Rd,Muddy Creek,Collin,Bridge Class,TXDOT,,FIS,-96.580991,33.032556,USGS-08061548,gauge_downstream,5.68,True,good,16,101,2.31
+LWC-5752,Timber Creek Dr,Mustang Creek,Collin,Bridge Class,TXDOT,,FIS,-96.641195,33.106099,USGS-08059590,nearby_other_stream,8.79,False,weak,9,95,1.13
+LWC-5753,Mcallum Blvd,Osage Branch,Collin,Bridge Class,TXDOT,,FIS,-96.785826,32.987978,USGS-08057200,nearby_other_stream,11.31,False,weak,21,81,3.57
+LWC-5754,Park Blvd,Pittman Creek,Collin,Bridge Class,TXDOT,,FIS,-96.736248,33.026547,USGS-08061540,gauge_downstream,13.57,False,fair,17,86,3.04
+LWC-5755,Parkhaven Dr,Pittman Creek,Collin,Bridge Class,TXDOT,,FIS,-96.7441,33.03382,USGS-08061540,gauge_downstream,14.62,False,fair,16,85,2.76
+LWC-5756,Roundrouck Trl,Pittman Creek,Collin,Bridge Class,TXDOT,,FIS,-96.744698,33.034545,USGS-08061540,gauge_downstream,14.72,False,fair,16,85,2.76
+LWC-5757,Diamondhead Dr,Pittman Creek,Collin,Bridge Class,TXDOT,,FIS,-96.758121,33.039383,USGS-08053009,nearby_other_stream,14.9,False,weak,16,84,2.54
+LWC-5758,Independence Pkwy,Prairie Creek,Collin,Bridge Class,TXDOT,,FIS,-96.749213,33.012995,USGS-08061540,gauge_downstream,13.89,False,fair,18,85,3.18
+LWC-5759,Woodburn Cors,Prairie Creek,Collin,Bridge Class,TXDOT,,FIS,-96.762125,33.028861,USGS-08053009,nearby_other_stream,14.46,False,weak,17,83,2.9
+LWC-5760,Fm 2478 (Custer Rd),"Rowlett Creek, Trib",Collin,Bridge Class,TXDOT,,FIS,-96.732979,33.165312,USGS-08059590,nearby_other_stream,9.01,False,weak,3,86,1.19
+LWC-5761,Fm 431,Rush Creek,Collin,Vented Ford,TXDOT,,FIS,-96.510024,32.99534,USGS-08061548,nearby_other_stream,4.45,False,weak,20,108,1.99
+LWC-5762,Cr 382 (E Stone Rd),Rush Creek,Collin,Vented Ford,COUNTY,,FIS,-96.5166,33.005632,USGS-08061548,nearby_other_stream,4.32,False,weak,19,108,1.78
+LWC-5763,Old Sh 78 (E Brown St),Rush Creek,Collin,Vented Ford,TXDOT,,FIS,-96.524518,33.016924,USGS-08061548,nearby_other_stream,4.56,False,weak,18,107,1.82
+LWC-5764,Old Sh 78 (E Brown St),"Rush Creek, Trib",Collin,Vented Ford,TXDOT,,FIS,-96.528334,33.017044,USGS-08061548,nearby_other_stream,4.35,False,weak,18,107,1.82
+LWC-5765,Fm 2478 (Custer Rd),Russell Creek,Collin,Bridge Class,TXDOT,,FIS,-96.734817,33.089686,USGS-08059590,nearby_other_stream,13.86,False,weak,11,86,1.75
+LWC-5767,Plano Pkwy,Spring Creek,Collin,Bridge Class,TXDOT,,FIS,-96.711351,33.009041,USGS-08061540,gauge_downstream,10.57,False,fair,19,88,3.05
+LWC-5768,Crossbend St,Spring Creek,Collin,Bridge Class,TXDOT,,FIS,-96.726137,33.049213,USGS-08061540,gauge_downstream,14.4,False,fair,15,87,2.69
+LWC-5769,Deerfield Dr,Spring Creek,Collin,Bridge Class,TXDOT,,FIS,-96.729503,33.054068,USGS-08061540,gauge_downstream,15.0,False,fair,14,87,2.4
+LWC-5770,Spring Creek Pkwy,Spring Creek,Collin,Bridge Class,TXDOT,,FIS,-96.73639,33.058516,USGS-08061540,gauge_downstream,15.8,False,fair,14,86,2.33
+LWC-5771,Independence Pkwy,Spring Creek,Collin,Bridge Class,TXDOT,,FIS,-96.750364,33.065957,USGS-08061540,gauge_downstream,17.32,False,fair,13,84,2.15
+LWC-5772,S Fifth St,"Stewart Creek, Trib 4",Collin,Bridge Class,TXDOT,,FIS,-96.82516,33.142672,,none,15.46,False,weak,5,77,2.08
+LWC-5773,Ridgewood Dr,Stream 2D8,Collin,Bridge Class,TXDOT,,FIS,-96.66798,33.027598,USGS-08061540,nearby_other_stream,9.04,False,weak,17,93,2.31
+LWC-5774,Sherrye Dr,Stream 2D9,Collin,Vented Ford,CITY,,FIS,-96.665087,33.025304,USGS-08061540,nearby_other_stream,8.68,False,weak,17,93,2.31
+LWC-5775,Ridgewood Dr,Stream 2D9,Collin,Vented Ford,CITY,,FIS,-96.668685,33.019445,USGS-08061540,nearby_other_stream,8.34,False,weak,18,93,2.85
+LWC-5776,Rigsbee Rd,Stream 2D10,Collin,Vented Ford,CITY,,FIS,-96.67786,33.025875,USGS-08061540,nearby_other_stream,9.43,False,weak,17,92,2.81
+LWC-5777,Jupiter Rd,Stream 2D10,Collin,Vented Ford,CITY,,FIS,-96.681818,33.024082,USGS-08061540,nearby_other_stream,9.51,False,weak,17,91,2.95
+LWC-5778,18Th St,Stream 2D10,Collin,Vented Ford,CITY,,FIS,-96.681985,33.023967,USGS-08061540,nearby_other_stream,9.51,False,weak,17,91,2.95
+LWC-5779,P Ave,Stream 2D11,Collin,Vented Ford,CITY,,FIS,-96.690201,33.036048,USGS-08061540,nearby_other_stream,11.03,False,weak,16,90,2.71
+LWC-5780,Keith St,Stream 2G2,Collin,Vented Ford,CITY,,FIS,-96.666984,33.096206,USGS-08059590,nearby_other_stream,10.22,False,weak,10,93,1.37
+LWC-5781,Allen Dr,Stream 2G3,Collin,Vented Ford,CITY,,FIS,-96.672116,33.108952,USGS-08059590,nearby_other_stream,9.01,False,weak,9,92,1.12
+LWC-5782,Plano Pkwy,Stream 2H3,Collin,Vented Ford,CITY,,FIS,-96.724153,33.007242,USGS-08061540,nearby_other_stream,11.51,False,weak,19,87,3.17
+LWC-5783,Country Place Dr,Stream 2I9,Collin,Bridge Class,TXDOT,,FIS,-96.726307,33.038109,USGS-08061540,nearby_other_stream,13.59,False,weak,16,87,2.96
+LWC-5784,N 40 Pl,Stream 5B15,Collin,Vented Ford,CITY,,FIS,-96.812606,33.000638,USGS-08053090,nearby_other_stream,10.05,False,weak,19,78,3.46
+LWC-5785,Preston Meadow Dr,Stream 5B27,Collin,Vented Ford,CITY,,FIS,-96.780065,33.049799,USGS-08053009,nearby_other_stream,13.04,False,weak,15,81,1.97
+LWC-5786,Sh 121,West Rowlett Creek,Collin,Bridge Class,TXDOT,,FIS,-96.735409,33.124321,USGS-08059590,nearby_other_stream,11.23,False,weak,7,86,1.51
+LWC-5787,Independence Pkwy,West Rowlett Creek,Collin,Bridge Class,TXDOT,,FIS,-96.750327,33.142226,USGS-08059590,nearby_other_stream,11.4,False,weak,5,84,1.47
+LWC-5788,Cr 62,White Rock Creek,Collin,Vented Ford,COUNTY,,FIS,-96.786905,33.101507,USGS-08057200,gauge_downstream,23.77,True,good,9,81,1.51
+LWC-5789,Winningkoff Rd,White Rock Creek East,Collin,Bridge Class,TXDOT,,FIS,-96.570171,33.107528,USGS-08061000,gauge_downstream,12.83,False,fair,9,102,1.43
+LWC-5790,Us 75 Nb Frontage Rd,Wilson Creek,Collin,Bridge Class,TXDOT,,FIS,-96.639181,33.185139,USGS-08059590,gauge_upstream,0.0,True,good,1,96,0.89
+LWC-5791,Us 75 Sb Frontage Rd,Wilson Creek,Collin,Bridge Class,TXDOT,,FIS,-96.64014,33.185182,USGS-08059590,gauge_upstream,0.09,True,good,1,95,0.97
+LWC-5882,Cr 714 (S Dobson St),Village Creek,Johnson,Bridge Class,TXDOT,,FIS,-97.318308,32.529007,USGS-08048890,gauge_upstream,1.09,True,good,67,28,6.43
+LWC-5883,Cr 714 (S Dobson St),Little Booger Creek,Johnson,Bridge Class,TXDOT,,FIS,-97.318751,32.538737,USGS-08048890,nearby_other_stream,0.35,False,weak,66,28,6.43
+LWC-5884,Sw Johnson Ave,Little Booger Creek,Johnson,Bridge Class,TXDOT,,FIS,-97.329711,32.538905,USGS-08048890,nearby_other_stream,1.38,False,weak,66,27,6.39
+LWC-5885,Newton Dr,Little Booger Creek,Johnson,Bridge Class,TXDOT,,FIS,-97.326923,32.539558,USGS-08048890,nearby_other_stream,1.12,False,weak,66,27,6.39
+LWC-5886,Fm 731,South Shannon Creek,Johnson,Vented Ford,TXDOT,,FIS,-97.346165,32.51863,USGS-08048890,nearby_other_stream,3.66,False,weak,68,25,7.25
+LWC-5887,Fm 714,Stream 3,Johnson,Vented Ford,TXDOT,,FIS,-97.344031,32.515779,USGS-08048890,nearby_other_stream,3.71,False,weak,68,25,7.25
+LWC-5890,Cr 608,"Walnut Creek, Trib A",Johnson,Vented Ford,COUNTY,,FIS,-97.220298,32.513048,USGS-08049700,gauge_downstream,13.42,True,good,68,37,4.56
+LWC-5893,Cr 528,Valley Branch,Johnson,Bridge Class,TXDOT,,FIS,-97.21732,32.529837,USGS-08049700,gauge_downstream,12.22,False,fair,67,38,4.04
+LWC-5894,Cr 608,"Valley Branch, Trib A",Johnson,Vented Ford,COUNTY,,FIS,-97.224462,32.530933,USGS-08048890,nearby_other_stream,8.53,False,weak,66,37,3.81
+LWC-5895,Us 287,Low Branch,Tarrant,Vented Ford,TXDOT,,FIS,-97.109639,32.550527,USGS-08049700,nearby_other_stream,3.46,False,weak,64,49,4.23
+LWC-7659,Mcdonald Rd,Long Branch,Rockwall,Vented Ford,COUNTY,665 FT SW OF FALCON POINT DR,VGI,-96.439927,32.833957,USGS-08061551,nearby_other_stream,6.41,False,weak,36,116,7.54
+LWC-7667,Fm 1140,Yankee Creek,Rockwall,Vented Ford,CITY,.25 MI NW OF TERRY LN,VGI,-96.483047,32.841684,USGS-08061551,nearby_other_stream,4.9,False,weak,35,111,9.1
+LWC-7668,E Quail Run,Phelps Lake,Rockwall,Bridge Class,CITY,.33 MI W OF JOHN KING BLVD,VGI,-96.448782,32.951105,USGS-08061480,nearby_other_stream,2.32,False,weak,24,115,1.59
+LWC-7673,Washington St,Squabble Creek Branch,Rockwall,Bridge Class,CITY,.13 FT NW OF ALUMINUM PLANT RD,VGI,-96.450887,32.930371,USGS-08061480,nearby_other_stream,3.23,True,weak,26,114,2.12
+LWC-7845,Tantor Rd And X St,Elm Fork Of Trinity River,Dallas,Vented Ford,CITY,0.41 MI S OF ROYAL LN,VGI,-96.91305,32.889749,USGS-08055560,nearby_other_stream,2.45,True,weak,31,68,6.6

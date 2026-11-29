@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1c2127;
+  background: #f6f7f9;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.shell { display: flex; height: 100vh; }
+.panel {
+  width: 360px; flex-shrink: 0; overflow-y: auto; background: #fff;
+  border-right: 1px solid #dde1e6; padding: 20px 20px 16px;
+  display: flex; flex-direction: column; gap: 18px;
+}
+.map { flex: 1; height: 100vh; background: #e8ebee; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 14px; margin: 0 0 8px; }
+.sub { margin: 4px 0 0; color: #4a5560; }
+.muted { color: #6b7680; font-size: 12px; }
+.note { color: #4a5560; font-size: 13px; margin: 8px 0 0; }
+code { background: #eef1f4; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+button {
+  font: inherit; border: 1px solid #c3cad2; background: #fff; border-radius: 6px;
+  padding: 6px 12px; cursor: pointer;
+}
+button:hover:not(:disabled) { background: #f0f3f6; }
+button:disabled { opacity: 0.5; cursor: default; }
+.tabs { display: flex; gap: 6px; }
+.tabs button { flex: 1; }
+.tabs button[aria-selected="true"] { background: #1c2127; color: #fff; border-color: #1c2127; }
+.clock { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.controls { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+.controls button { width: 72px; }
+.controls input { flex: 1; }
+.legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.check { display: flex; gap: 6px; align-items: center; margin-top: 10px; font-size: 13px; }
+.signup { display: flex; gap: 6px; margin-top: 8px; }
+.signup input { flex: 1; font: inherit; padding: 6px 8px; border: 1px solid #c3cad2; border-radius: 6px; }
+.alerts { padding-left: 16px; margin: 0; display: grid; gap: 6px; }
+footer { margin-top: auto; }
+.gauge-icon { color: #1c2127; font-size: 12px; line-height: 12px; text-align: center; text-shadow: 0 0 2px #fff; }
+.leaflet-popup-content button { margin-top: 6px; }
+@media (max-width: 760px) {
+  .shell { flex-direction: column-reverse; height: auto; }
+  .panel { width: 100%; border-right: none; }
+  .map { height: 60vh; }
+}

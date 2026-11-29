@@ -7,3 +7,7 @@ app/node_modules/
 app/.next/
 app/.env.local
 app/data/signups.json
+data/processed/hourly/
+data/processed/*.parquet
+data/processed/models.joblib
+data/processed/mrms_event.npz
