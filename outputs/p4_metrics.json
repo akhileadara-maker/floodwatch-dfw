@@ -1,0 +1,74 @@
+{
+ "val_1h": {
+  "n_all": 208820,
+  "n_high": 904,
+  "persistence_rmse_all": 0.24066878074380624,
+  "persistence_rmse_high": 2.009812295862917,
+  "linear_rmse_all": 0.19283616206613877,
+  "linear_rmse_high": 1.8009572063620327,
+  "gbm_rmse_all": 0.1679909943893455,
+  "gbm_rmse_high": 1.486923784889736,
+  "gbm_strict_rmse_all": 0.16843125301549342,
+  "gbm_strict_rmse_high": 1.4919827731337343
+ },
+ "test_1h": {
+  "n_all": 1849,
+  "n_high": 97,
+  "persistence_rmse_all": 0.6234958753224258,
+  "persistence_rmse_high": 1.626483779364579,
+  "linear_rmse_all": 0.4611117176099107,
+  "linear_rmse_high": 1.2355773475402672,
+  "gbm_rmse_all": 0.37424099991603144,
+  "gbm_rmse_high": 0.9591703716448733,
+  "gbm_strict_rmse_all": 0.3859251456411593,
+  "gbm_strict_rmse_high": 0.9926643672765506
+ },
+ "val_2h": {
+  "n_all": 208799,
+  "n_high": 904,
+  "persistence_rmse_all": 0.42468878542563954,
+  "persistence_rmse_high": 3.7121449056960256,
+  "linear_rmse_all": 0.36989919323827297,
+  "linear_rmse_high": 3.562815678637743,
+  "gbm_rmse_all": 0.3102959825665884,
+  "gbm_rmse_high": 3.017007107714122,
+  "gbm_strict_rmse_all": 0.3121374722967085,
+  "gbm_strict_rmse_high": 3.0175931915914864
+ },
+ "test_2h": {
+  "n_all": 1847,
+  "n_high": 97,
+  "persistence_rmse_all": 1.1425782497706423,
+  "persistence_rmse_high": 3.2352894674424935,
+  "linear_rmse_all": 0.9832624236911647,
+  "linear_rmse_high": 2.4653598061000626,
+  "gbm_rmse_all": 0.760374861275619,
+  "gbm_rmse_high": 2.1656471937391397,
+  "gbm_strict_rmse_all": 0.7685078593296703,
+  "gbm_strict_rmse_high": 2.143315226808232
+ },
+ "val_3h": {
+  "n_all": 208780,
+  "n_high": 904,
+  "persistence_rmse_all": 0.5708096692534803,
+  "persistence_rmse_high": 4.93710635262885,
+  "linear_rmse_all": 0.5175685741447644,
+  "linear_rmse_high": 4.810824735593646,
+  "gbm_rmse_all": 0.42931045393574646,
+  "gbm_rmse_high": 4.235703911012002,
+  "gbm_strict_rmse_all": 0.4300901414103955,
+  "gbm_strict_rmse_high": 4.207009092224165
+ },
+ "test_3h": {
+  "n_all": 1845,
+  "n_high": 97,
+  "persistence_rmse_all": 1.5537095918912773,
+  "persistence_rmse_high": 4.479570694636643,
+  "linear_rmse_all": 1.4310986068972613,
+  "linear_rmse_high": 3.705006472096118,
+  "gbm_rmse_all": 1.086908056698605,
+  "gbm_rmse_high": 3.3460649566692595,
+  "gbm_strict_rmse_all": 1.0958628568575823,
+  "gbm_strict_rmse_high": 3.3878663461730585
+ }
+}

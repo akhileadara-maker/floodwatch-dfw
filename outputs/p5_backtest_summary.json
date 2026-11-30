@@ -1,0 +1,96 @@
+{
+ "event": [
+  {
+   "model": "Gradient boosting",
+   "flood_onsets": 10,
+   "warned_in_advance": 10,
+   "missed": 0,
+   "median_lead_h_when_warned": 1.0,
+   "mean_lead_h_all_onsets": 1.4,
+   "false_alarms": 3
+  },
+  {
+   "model": "Gradient boosting (pre-2022 data only)",
+   "flood_onsets": 10,
+   "warned_in_advance": 10,
+   "missed": 0,
+   "median_lead_h_when_warned": 1.0,
+   "mean_lead_h_all_onsets": 1.3,
+   "false_alarms": 1
+  },
+  {
+   "model": "Linear",
+   "flood_onsets": 10,
+   "warned_in_advance": 8,
+   "missed": 2,
+   "median_lead_h_when_warned": 1.0,
+   "mean_lead_h_all_onsets": 1.0,
+   "false_alarms": 4
+  },
+  {
+   "model": "Persistence",
+   "flood_onsets": 10,
+   "warned_in_advance": 0,
+   "missed": 10,
+   "median_lead_h_when_warned": NaN,
+   "mean_lead_h_all_onsets": 0.0,
+   "false_alarms": 0
+  }
+ ],
+ "validation": [
+  {
+   "model": "Gradient boosting",
+   "flood_onsets": 117,
+   "warned_in_advance": 74,
+   "missed": 43,
+   "median_lead_h_when_warned": 1.0,
+   "mean_lead_h_all_onsets": 0.8974358974358975,
+   "false_alarms": 48,
+   "false_alarms_per_gauge_year": 2.01
+  },
+  {
+   "model": "Gradient boosting (pre-2022 data only)",
+   "flood_onsets": 117,
+   "warned_in_advance": 77,
+   "missed": 40,
+   "median_lead_h_when_warned": 1.0,
+   "mean_lead_h_all_onsets": 0.9743589743589743,
+   "false_alarms": 55,
+   "false_alarms_per_gauge_year": 2.31
+  },
+  {
+   "model": "Linear",
+   "flood_onsets": 117,
+   "warned_in_advance": 78,
+   "missed": 39,
+   "median_lead_h_when_warned": 1.0,
+   "mean_lead_h_all_onsets": 0.9743589743589743,
+   "false_alarms": 91,
+   "false_alarms_per_gauge_year": 3.82
+  },
+  {
+   "model": "Persistence",
+   "flood_onsets": 117,
+   "warned_in_advance": 0,
+   "missed": 117,
+   "median_lead_h_when_warned": NaN,
+   "mean_lead_h_all_onsets": 0.0,
+   "false_alarms": 0,
+   "false_alarms_per_gauge_year": 0.0
+  }
+ ],
+ "validation_years": 1.83,
+ "crossings": {
+  "crossings_total": 937,
+  "crossings_good_or_fair_match": 281,
+  "trusted_crossings_whose_gauge_flooded": 80,
+  "trusted_flooded_warned_gbm": 80,
+  "trusted_flooded_median_lead_gbm_h": 1.0,
+  "trusted_flooded_warned_linear": 41,
+  "lead_hist_gbm": {
+   "1.0": 41,
+   "3.0": 39
+  }
+ },
+ "gauges_scored": 13
+}

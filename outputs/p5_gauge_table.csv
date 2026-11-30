@@ -1,0 +1,14 @@
+site_id,name,leads_h_linear,leads_h_gbm,n_false_alarms_linear,n_false_alarms_gbm
+USGS-08044500,"W Fk Trinity Rv nr Boyd, TX",[],[],0,0
+USGS-08045995,"Clear Fork Trinity Rv at Kelly Rd nr Aledo, TX",[],[],0,0
+USGS-08047500,"Clear Fk Trinity Rv at Ft Worth, TX","[1, 1]","[1, 1]",0,0
+USGS-08048543,"W Fk Trinity Rv at Beach St, Ft Worth, TX","[1, 2]","[1, 1]",0,0
+USGS-08048970,"Village Ck at Everman, TX",[1],[1],0,0
+USGS-0804956950,"Bear Ck at Shady Grove Rd, Grand Prairie, TX",[1],[1],0,0
+USGS-08052780,"Hickory Ck at Denton, TX",[],[],0,0
+USGS-08053025,"Timber Ck at S. Edmonds Ln, Lewisville, TX",[],[],2,3
+USGS-08057000,"Trinity Rv at Dallas, TX",[0],[3],1,0
+USGS-08057200,"White Rk Ck at Greenville Ave, Dallas, TX",[1],[1],0,0
+USGS-08057300,"White Rk Ck at White Rk Lk, Dallas, TX",[2],[1],0,0
+USGS-08057410,"Trinity Rv bl Dallas, TX",[0],[3],1,0
+USGS-08061548,"Muddy Ck at Creek Crossing Ln nr Sachse, TX",[],[],0,0

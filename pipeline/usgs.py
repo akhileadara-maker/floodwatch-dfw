@@ -145,7 +145,7 @@ def continuous(site_id, parameter_code, start, end, chunk_days=100):
     if not frames:
         return pd.Series(dtype=float, name=site_id)
     df = pd.concat(frames)
-    df["time"] = pd.to_datetime(df["time"], utc=True)
+    df["time"] = pd.to_datetime(df["time"], utc=True, format="ISO8601")  # some readings carry fractional seconds
     df["value"] = pd.to_numeric(df["value"], errors="coerce")
     s = df.drop_duplicates("time").set_index("time")["value"].sort_index()
     # Intervals are half-open on our side, so drop anything outside the window

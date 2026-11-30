@@ -65,10 +65,12 @@ def main():
     rain.to_csv(PROCESSED / "rain_gauges.csv", index=False)
     print(f"Stream gauges: {len(gauges)}   Rain stations (ASOS): {len(rain)}")
 
-    # One request at a time. The API allows 1,000 requests/hour without a key,
-    # so parallel downloads would not finish any sooner.
-    # Stream gauges that recorded the 2022 event first (they matter most).
-    gauges = gauges.sort_values("has_event_data", ascending=False)
+    # One request at a time. The API advertises 1,000 requests/hour without a
+    # key, but in practice it let through only ~100/hour, so parallel downloads
+    # would not finish any sooner.
+    # Only gauges that recorded the 2022 event: the model and backtest use only
+    # these, so downloading the other 8 would cost hours for nothing.
+    gauges = gauges[gauges.has_event_data]
     rain_h = pd.DataFrame({sid: rain_asos.hourly(sid, HISTORY_START, HISTORY_END) for sid in rain.site_id})
     rain_h.to_parquet(PROCESSED / "rain_hourly.parquet")
     print("ASOS rain downloaded:", rain_h.shape, flush=True)

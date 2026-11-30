@@ -79,7 +79,7 @@ def main():
 
     # High-water threshold per gauge, from TRAINING hours only
     tr = df[df.split == "train"]
-    thr = tr.groupby("site_id")["stage"].quantile(THRESHOLD_PCTL / 100).rename("threshold_ft")
+    thr = tr.groupby("site_id")["stage"].quantile(THRESHOLD_PCTL / 100).round(2).rename("threshold_ft")
     n_train = tr.groupby("site_id")["stage"].count().rename("train_hours")
     thresholds = pd.concat([thr, n_train], axis=1).reset_index()
     thresholds = thresholds.merge(gauges[["site_id", "name", "nws_flood_stage_ft"]], on="site_id")
