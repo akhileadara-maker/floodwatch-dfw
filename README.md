@@ -5,7 +5,7 @@ before they do**, shows them on a live map, and lets people sign up for alerts.
 Built for the 2027 Presidential SI Challenge (Trailblazer track).
 
 Most flood deaths in Texas happen when people drive into flooded roads. FloodWatch DFW
-watches USGS stream gauges and rain gauges, uses a machine-learning model to forecast
+watches USGS stream gauges and airport rain gauges, uses a machine-learning model to forecast
 water levels 1, 2 and 3 hours ahead, and flags every low-water crossing whose creek is
 expected to rise past a high-water threshold.
 
@@ -19,7 +19,7 @@ that storm during training.
 | What | Source | Notes |
 |---|---|---|
 | Stream water levels (gage height, 00065) | [USGS Water Data OGC API](https://api.waterdata.usgs.gov/ogcapi/v1) `continuous` + `time-series-metadata` + `monitoring-locations` | 15-minute data. The old waterservices.usgs.gov API is not used. |
-| Rain gauges (precipitation, 00045) | Same USGS API | 15-minute rain totals at USGS rain gauges in the DFW box |
+| Rain gauges (model input) | [NOAA ASOS airport weather stations](https://mesonet.agron.iastate.edu/request/download.phtml) via the Iowa Environmental Mesonet archive | Hourly rain at 14 DFW airport stations; 10 pass quality checks. USGS rain gauges were tried first, but the new USGS API has no DFW rain data before 2023. |
 | Radar rainfall grid | [NOAA MRMS](https://registry.opendata.aws/noaa-mrms-pds/) MultiSensor QPE 01H Pass2, public AWS bucket | ~1 km hourly grid; used for the event map, animation and app replay |
 | River network / upstream gauges | [USGS NLDI](https://api.water.usgs.gov/nldi) | Which gauges are upstream/downstream of each crossing |
 | Low-water crossings | [Texas Geographic Information Office statewide low-water crossing inventory](https://feature.geographic.texas.gov/arcgis/rest/services/Basemap/Low_Water_Crossing/MapServer) | 937 crossings inside the DFW box |
@@ -58,15 +58,15 @@ See **REVIEW.md, section 7** for the step-by-step version. Short form:
 
 ```bash
 python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt
-./run_downloads.sh                          # phases 1-3a downloads (hours without an API key)
 cd pipeline
-../.venv/bin/python p1_gauges.py
+../.venv/bin/python p1_gauges.py            # Phase 1: find gauges, pull Aug 2022
+cd .. && ./run_downloads.sh && cd pipeline  # Phases 2-3a downloads (about 14 hours without an API key)
 ../.venv/bin/python p3_build_dataset.py
 ../.venv/bin/python p4_model.py
 ../.venv/bin/python p5_backtest.py
 ../.venv/bin/python p6_export_app.py
 ../.venv/bin/python p7_live.py              # optional: live predictions
-cd ../app && npm install && npm run dev     # http://localhost:3000
+cd ../app && npm install && npm run dev     # http://localhost:3000 (needs Node 20+)
 ```
 
 ## Limits
