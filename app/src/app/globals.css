@@ -49,3 +49,9 @@ footer { margin-top: auto; }
   .panel { width: 100%; border-right: none; }
   .map { height: 60vh; }
 }
+
+/* Fade the street map so risk colors stand out */
+.basemap {
+  filter: grayscale(0.85) brightness(1.05) contrast(0.9);
+  opacity: 0.75;
+}

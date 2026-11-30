@@ -38,9 +38,12 @@ export default function MapView({ crossings, gauges, stateOf, gaugeInfo, rain, w
   useEffect(() => {
     if (!divRef.current || mapRef.current) return;
     const map = L.map(divRef.current, { preferCanvas: true }).setView([32.85, -97.0], 10);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
-      maxZoom: 18,
+    // OpenStreetMap's free tiles (fine for light use; CARTO's now needs a key).
+    // Faded with CSS (.basemap) so the colored crossings stand out.
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+      className: "basemap",
     }).addTo(map);
     crossingLayer.current = L.layerGroup().addTo(map);
     gaugeLayer.current = L.layerGroup().addTo(map);

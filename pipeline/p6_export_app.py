@@ -18,6 +18,23 @@ REPLAY_START = pd.Timestamp("2022-08-21T17:00Z")   # noon CDT Aug 21
 REPLAY_END = pd.Timestamp("2022-08-23T05:00Z")     # midnight CDT Aug 22/23
 
 
+def clean(x):
+    """Replace NaN (blank cells in pandas) with None, which becomes JSON null.
+    Python would otherwise write NaN, which browsers refuse to parse."""
+    if isinstance(x, dict):
+        return {k: clean(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [clean(v) for v in x]
+    if isinstance(x, float) and np.isnan(x):
+        return None
+    return x
+
+
+def write_json(name, obj, **kw):
+    # allow_nan=False makes json.dumps fail loudly if a NaN ever slips through
+    (APP_DATA / name).write_text(json.dumps(clean(obj), allow_nan=False, **kw))
+
+
 def main():
     gauges = pd.read_csv(PROCESSED / "gauges.csv")
     gauges = gauges[gauges.has_event_data]
@@ -27,7 +44,7 @@ def main():
            "nws_flood_stage_ft": None if pd.isna(g.nws_flood_stage_ft) else g.nws_flood_stage_ft,
            "drainage_area_sqmi": None if pd.isna(g.drainage_area_sqmi) else g.drainage_area_sqmi}
           for g in gauges.itertuples()]
-    (APP_DATA / "gauges.json").write_text(json.dumps(gj))
+    write_json("gauges.json", gj)
 
     cx = pd.read_csv(PROCESSED / "crossings.csv")
     cj = [{"id": c.crossing_id, "road": c.road, "stream": c.stream, "county": c.county,
@@ -36,7 +53,7 @@ def main():
            "match_type": c.match_type, "match_quality": c.match_quality,
            "event_rain_in": c.event_rain_in}
           for c in cx.itertuples()]
-    (APP_DATA / "crossings.json").write_text(json.dumps(cj))
+    write_json("crossings.json", cj)
 
     # Replay: per hour, per gauge -> [state, stage, predicted max]
     st = pd.read_parquet(PROCESSED / "event_states.parquet")
@@ -63,10 +80,10 @@ def main():
                        "north": float(lat.max()), "south": float(lat.min()),
                        "west": float(lon.min()), "east": float(lon.max())},
               "frames": frames}
-    (APP_DATA / "replay.json").write_text(json.dumps(replay, separators=(",", ":")))
+    write_json("replay.json", replay, separators=(",", ":"))
 
     summary = json.loads((OUTPUTS / "p5_backtest_summary.json").read_text())
-    (APP_DATA / "metrics.json").write_text(json.dumps(summary))
+    write_json("metrics.json", summary)
     print(f"Wrote {len(gj)} gauges, {len(cj)} crossings, {len(frames)} replay frames to {APP_DATA}")
 
 
