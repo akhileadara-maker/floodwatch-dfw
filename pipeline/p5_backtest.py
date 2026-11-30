@@ -34,6 +34,7 @@ from matplotlib.animation import FuncAnimation, PillowWriter
 
 from config import BBOX, EVENT_END, EVENT_START, HORIZONS, OUTPUTS, PROCESSED
 from features import FEATURES
+from p6_export_app import clean   # NaN -> null so the JSON is valid
 
 MODEL_NAMES = {"persistence": "Persistence", "linear": "Linear", "gbm": "Gradient boosting",
                "gbm_strict": "Gradient boosting (pre-2022 data only)"}
@@ -186,7 +187,7 @@ def main():
     summary = {"event": event_summary.to_dict("records"), "validation": val_summary.to_dict("records"),
                "validation_years": round(years, 2), "crossings": cross_summary,
                "gauges_scored": int(res.site_id.nunique())}
-    (OUTPUTS / "p5_backtest_summary.json").write_text(json.dumps(summary, indent=1, default=str))
+    (OUTPUTS / "p5_backtest_summary.json").write_text(json.dumps(clean(summary), indent=1, default=str, allow_nan=False))
 
     # ---------------- Per-gauge table (for REVIEW.md) -------------------------
     tab = res[res.model.isin(["linear", "gbm"])].pivot(index="site_id", columns="model",

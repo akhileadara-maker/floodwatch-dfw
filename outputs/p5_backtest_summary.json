@@ -32,7 +32,7 @@
    "flood_onsets": 23,
    "warned_in_advance": 0,
    "missed": 23,
-   "median_lead_h_when_warned": NaN,
+   "median_lead_h_when_warned": null,
    "mean_lead_h_all_onsets": 0.0,
    "false_alarms": 0
   }
@@ -73,7 +73,7 @@
    "flood_onsets": 307,
    "warned_in_advance": 0,
    "missed": 307,
-   "median_lead_h_when_warned": NaN,
+   "median_lead_h_when_warned": null,
    "mean_lead_h_all_onsets": 0.0,
    "false_alarms": 0,
    "false_alarms_per_gauge_year": 0.0
