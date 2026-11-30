@@ -3,14 +3,14 @@ Error = RMSE of predicted water level, in feet (lower is better).
 
 | Model | Split | 1h all | 1h high water | 2h all | 2h high water | 3h all | 3h high water |
 |---|---|---|---|---|---|---|---|
-| Persistence (no change) | Validation 2024-25 | 0.208 | 0.696 | 0.367 | 1.277 | 0.496 | 1.723 |
-| Linear (ridge) | Validation 2024-25 | 0.171 | 0.635 | 0.320 | 1.196 | 0.446 | 1.623 |
-| Gradient boosting | Validation 2024-25 | 0.148 | 0.524 | 0.270 | 1.020 | 0.373 | 1.439 |
-| Gradient boosting, pre-2022 data only | Validation 2024-25 | 0.150 | 0.546 | 0.273 | 1.049 | 0.376 | 1.452 |
-| Persistence (no change) | Test: Aug 2022 event | 0.533 | 1.504 | 0.969 | 2.857 | 1.322 | 3.978 |
-| Linear (ridge) | Test: Aug 2022 event | 0.393 | 1.127 | 0.814 | 2.277 | 1.185 | 3.281 |
-| Gradient boosting | Test: Aug 2022 event | 0.349 | 0.978 | 0.699 | 2.042 | 0.968 | 3.049 |
-| Gradient boosting, pre-2022 data only | Test: Aug 2022 event | 0.360 | 1.034 | 0.710 | 2.135 | 0.973 | 3.056 |
+| Persistence (no change) | Validation 2024-25 | 0.211 | 1.723 | 0.372 | 3.160 | 0.503 | 4.266 |
+| Linear (ridge) | Validation 2024-25 | 0.173 | 1.569 | 0.324 | 2.957 | 0.452 | 4.014 |
+| Gradient boosting | Validation 2024-25 | 0.150 | 1.287 | 0.273 | 2.518 | 0.378 | 3.547 |
+| Gradient boosting, pre-2022 data only | Validation 2024-25 | 0.150 | 1.293 | 0.276 | 2.537 | 0.380 | 3.567 |
+| Persistence (no change) | Test: Aug 2022 event | 0.533 | 1.503 | 0.972 | 2.874 | 1.325 | 3.994 |
+| Linear (ridge) | Test: Aug 2022 event | 0.392 | 1.113 | 0.818 | 2.294 | 1.193 | 3.318 |
+| Gradient boosting | Test: Aug 2022 event | 0.350 | 0.966 | 0.695 | 2.005 | 0.962 | 3.021 |
+| Gradient boosting, pre-2022 data only | Test: Aug 2022 event | 0.361 | 1.048 | 0.703 | 2.082 | 0.970 | 3.038 |
 
-val: rows per horizon = 631,376, high-water rows (1h) = 12,604
-test: rows per horizon = 5,590, high-water rows (1h) = 226
+val: rows per horizon = 613,986, high-water rows (1h) = 2,055
+test: rows per horizon = 5,446, high-water rows (1h) = 221

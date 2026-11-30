@@ -82,7 +82,10 @@ def score_gauge(times, stage, warn, thr, horizon=max(HORIZONS)):
         t = window[window].index.max()
         while (t - pd.Timedelta(hours=1)) in warn.index and warn[t - pd.Timedelta(hours=1)]:
             t -= pd.Timedelta(hours=1)
-        leads.append(int((T - t) / pd.Timedelta(hours=1)))
+        # Cap at the forecast horizon: a warning means "it will cross within
+        # 3 h", so a warning that started earlier than that can't honestly be
+        # credited with more than 3 h of lead.
+        leads.append(min(int((T - t) / pd.Timedelta(hours=1)), horizon))
     # False alarms: group consecutive warning hours into runs
     false_alarms = 0
     above = stage >= thr

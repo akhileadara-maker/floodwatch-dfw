@@ -33,6 +33,47 @@ def upstream_map(gauges):
     return ups
 
 
+STUCK_HOURS = 72
+LONG_STUCK_HOURS = 24 * 30   # flat for a whole month = broken, at any level
+MAX_STUCK_FRACTION = 0.25
+
+
+def remove_stuck(stage):
+    """QUALITY CHECK: blank out stretches where a sensor is stuck.
+
+    Example: Village Ck at Burleson reads 12.92 ft, unchanging to 0.01 ft, for
+    most of 2024-25 while the creek normally sits near 5.7 ft. Real creeks can
+    sit flat at LOW water (a still pool), so we only flag stretches that are
+    both flat (moves less than 0.02 ft over 72 hours) AND high (above the
+    gauge's 90th percentile). Separately, a gauge that moves less than 0.02 ft
+    in 30 days is treated as broken at any level (real creeks always move a
+    little over a month). This is cleaning historical data, so it may look
+    at the whole window around each hour; it is not a model feature.
+    """
+    out = stage.copy()
+    rows = []
+    for c in stage.columns:
+        s = stage[c]
+        # Pass 1: flat for a whole month, at any level
+        rng30 = s.rolling(LONG_STUCK_HOURS, min_periods=LONG_STUCK_HOURS // 2).max() - s.rolling(LONG_STUCK_HOURS, min_periods=LONG_STUCK_HOURS // 2).min()
+        # mark every hour inside each flagged window, not just the window end
+        flat = (rng30 <= 0.02)[::-1].astype(float).rolling(LONG_STUCK_HOURS, min_periods=1).max()[::-1] > 0
+        # Pass 2: flat for 72 h AND high. "High" is measured on what is left
+        # after pass 1, so a long stuck stretch can't drag the 90th percentile up.
+        rng = s.rolling(STUCK_HOURS, min_periods=STUCK_HOURS).max() - s.rolling(STUCK_HOURS, min_periods=STUCK_HOURS).min()
+        flat_end = (rng <= 0.02) & (s > s[~flat].quantile(0.90))
+        flat |= flat_end[::-1].astype(float).rolling(STUCK_HOURS, min_periods=1).max()[::-1] > 0
+        out.loc[flat, c] = np.nan
+        rows.append({"site_id": c, "stuck_hours_removed": int(flat.sum()), "hours_with_data": int(s.notna().sum())})
+    qc = pd.DataFrame(rows)
+    # A gauge stuck for more than a quarter of its record can't be trusted at
+    # all (its other readings may sit on a floor, too): drop it entirely.
+    qc["dropped"] = qc.stuck_hours_removed > MAX_STUCK_FRACTION * qc.hours_with_data
+    qc.to_csv(OUTPUTS / "p3_stuck_sensor_qc.csv", index=False)
+    print("Stuck-sensor QC (gauges with any hours removed):\n" + qc[qc.stuck_hours_removed > 0].to_string(index=False))
+    return out.drop(columns=qc.site_id[qc.dropped].tolist())
+
+
 def label_split(t):
     t = pd.DatetimeIndex(t)
     split = np.where(t >= VAL_START, "val", "train").astype(object)
@@ -53,6 +94,8 @@ def main():
     # One shared hourly clock for everything
     idx = pd.date_range(stage.index.min(), stage.index.max(), freq="1h")
     stage, rain = stage.reindex(idx), rain.reindex(idx)
+    stage = remove_stuck(stage)
+    gauges = gauges[gauges.site_id.isin(stage.columns)].reset_index(drop=True)
     # Readings over 4 in/hour at a single gauge are far beyond DFW records:
     # treated as sensor errors.
     rain = rain.where(rain <= 4.0)

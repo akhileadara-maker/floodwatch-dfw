@@ -1,14 +1,39 @@
 site_id,name,leads_h_linear,leads_h_gbm,n_false_alarms_linear,n_false_alarms_gbm
 USGS-08044500,"W Fk Trinity Rv nr Boyd, TX",[],[],0,0
+USGS-08044800,"Walnut Ck at Reno, TX",[2],[3],0,1
+USGS-08045550,"WFk TrinityRv at White Settlement Rd,Fort Worth,TX",[],[],2,0
 USGS-08045995,"Clear Fork Trinity Rv at Kelly Rd nr Aledo, TX",[],[],0,0
-USGS-08047500,"Clear Fk Trinity Rv at Ft Worth, TX","[1, 1]","[1, 1]",0,0
-USGS-08048543,"W Fk Trinity Rv at Beach St, Ft Worth, TX","[1, 2]","[1, 1]",0,0
+USGS-08047000,"Clear Fk Trinity Rv nr Benbrook, TX",[],[],0,0
+USGS-08047050,"Marys Ck at Benbrook, TX",[1],[1],1,1
+USGS-08047500,"Clear Fk Trinity Rv at Ft Worth, TX","[1, 1]","[0, 0]",0,0
+USGS-08048000,"W Fk Trinity Rv at Ft Worth, TX",[2],[1],1,1
+USGS-08048543,"W Fk Trinity Rv at Beach St, Ft Worth, TX","[1, 1]","[1, 1]",0,0
+USGS-08048800,"Big Fossil Ck at Haltom City, TX","[1, 1]","[1, 1]",0,0
 USGS-08048970,"Village Ck at Everman, TX",[1],[1],0,0
+USGS-08049300,"W Fk Trinity Rv at Greenbelt Rd, Fort Worth, TX",[1],[2],0,0
+USGS-08049500,"W Fk Trinity Rv at Grand Prairie, TX",[1],[1],0,0
 USGS-0804956950,"Bear Ck at Shady Grove Rd, Grand Prairie, TX",[1],[1],0,0
+USGS-08049700,"Walnut Ck nr Mansfield, TX",[1],[1],0,0
+USGS-08050100,"Mountain Ck at Grand Prairie, TX",[1],[1],0,0
 USGS-08052780,"Hickory Ck at Denton, TX",[],[],0,0
-USGS-08053025,"Timber Ck at S. Edmonds Ln, Lewisville, TX",[],[],2,3
-USGS-08057000,"Trinity Rv at Dallas, TX",[0],[3],1,0
+USGS-08053000,"Elm Fk Trinity Rv nr Lewisville, TX",[],[],0,0
+USGS-08053009,"Indian Ck at FM 2281, Carrollton, TX",[],[],0,0
+USGS-08053025,"Timber Ck at S. Edmonds Ln, Lewisville, TX",[],[],2,2
+USGS-08053090,"Hutton Br at N Denton Dr at Carrollton, TX","[0, 0]","[0, 1]",2,3
+USGS-08053500,"Denton Ck nr Justin, TX",[],[],0,0
+USGS-08055000,"Denton Ck nr Grapevine, TX",[],[],0,0
+USGS-08055500,"Elm Fk Trinity Rv nr Carrollton, TX",[],[],0,0
+USGS-08055560,"Elm Fk Trinity Rv at Spur 348, Irving, TX",[],[],0,0
+USGS-08056500,"Turtle Ck at Dallas, TX",[1],[0],1,0
+USGS-08057000,"Trinity Rv at Dallas, TX",[0],[2],1,0
 USGS-08057200,"White Rk Ck at Greenville Ave, Dallas, TX",[1],[1],0,0
 USGS-08057300,"White Rk Ck at White Rk Lk, Dallas, TX",[2],[1],0,0
-USGS-08057410,"Trinity Rv bl Dallas, TX",[0],[3],1,0
+USGS-08057410,"Trinity Rv bl Dallas, TX",[0],[1],0,0
+USGS-08059590,"Wilson Ck Dws of Hwy 75 at McKinney, TX",[],[],0,0
+USGS-08061000,"E Fk Trinity Rv nr Lavon, TX",[],[],0,0
+USGS-08061480,"Squabble Ck at Shores Blvd nr Rockwall, TX",[],[],1,0
+USGS-08061540,"Rowlett Ck nr Sachse, TX",[],[],0,0
 USGS-08061548,"Muddy Ck at Creek Crossing Ln nr Sachse, TX",[],[],0,0
+USGS-08061551,"E Fk Trinity Rv blw Lk Ray Hubbard nr Forney, TX",[],[],0,0
+USGS-08061750,"E Fk Trinity Rv nr Forney, TX",[],[],1,1
+USGS-08062000,"E Fk Trinity Rv nr Crandall, TX",[3],[1],0,0

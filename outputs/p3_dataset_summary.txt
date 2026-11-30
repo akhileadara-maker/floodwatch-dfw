@@ -1,12 +1,12 @@
-Rows (gauge-hours): 3,798,760
-Gauges: 40   Rain gauges: 10
+Rows (gauge-hours): 3,703,791
+Gauges: 39   Rain gauges: 10
 Time span: 2015-01-01 00:00:00+00:00 to 2025-11-01 00:00:00+00:00
 Rows with a 1-hour target by split:
 split
-train      2832955
-val         631376
-holdout      23382
-test          5590
+train      2816037
+val         613986
+holdout      22782
+test          5446
 Gauges with upstream gauges: 14
 
 Biggest DFW storms in the data (mean 24-h rain across rain gauges, top days):
