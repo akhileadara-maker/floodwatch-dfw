@@ -37,14 +37,16 @@ from features import FEATURES
 from p6_export_app import clean   # NaN -> null so the JSON is valid
 
 MODEL_NAMES = {"persistence": "Persistence", "linear": "Linear", "gbm": "Gradient boosting",
-               "gbm_strict": "Gradient boosting (pre-2022 data only)"}
+               "gbm_strict": "Gradient boosting, strict (pre-Aug-2022 data, thresholds and cleaning)"}
+MAIN = ["persistence", "linear", "gbm"]
+STRICT = ["persistence", "gbm_strict"]
 ONSET_GAP_H = 6   # a new flood onset needs at least 6 dry-ish hours below threshold before it
 
 
-def predict_stages(rows, models):
+def predict_stages(rows, models, names=None):
     """Predicted future stage at +1,+2,+3 h for every model."""
     out = {}
-    for name in MODEL_NAMES:
+    for name in names or MODEL_NAMES:
         p = {}
         for k in HORIZONS:
             if name == "persistence":
@@ -105,11 +107,11 @@ def score_gauge(times, stage, warn, thr, horizon=max(HORIZONS)):
             "n_false_alarms": false_alarms}
 
 
-def run_period(df, models, thr):
+def run_period(df, models, thr, names=MAIN):
     """Score every gauge/model over one period of hourly rows."""
-    preds = predict_stages(df, models)
+    preds = predict_stages(df, models, names)
     results = []
-    for name in MODEL_NAMES:
+    for name in names:
         df = df.assign(**{f"{name}_max": preds[name].max(axis=1)})
         for i, k in enumerate(HORIZONS):
             df = df.assign(**{f"{name}_{k}h": preds[name][:, i]})
@@ -117,7 +119,7 @@ def run_period(df, models, thr):
         if sid not in thr or pd.isna(thr[sid]):
             continue
         g = g.sort_values("time")
-        for name in MODEL_NAMES:
+        for name in names:
             warn = (g["stage"] < thr[sid]) & (g[f"{name}_max"] >= thr[sid])
             r = score_gauge(pd.DatetimeIndex(g["time"]), g["stage"].values, warn.values, thr[sid])
             r.update({"site_id": sid, "model": name})
@@ -162,6 +164,22 @@ def main():
     val_summary = summarize(vres, years=years)
     print(f"\nVALIDATION 2024-25 ({years:.2f} years):\n" + val_summary.to_string(index=False))
 
+    # ---------------- STRICT CHECK (Round 2 fix) -------------------------------
+    # Model, cleaning statistics AND thresholds all from before Aug 10, 2022.
+    ds = pd.read_parquet(PROCESSED / "dataset_strict.parquet")
+    thr_s = pd.read_csv(PROCESSED / "thresholds_strict.csv").set_index("site_id")["threshold_ft"].dropna()
+    ds = ds[ds.site_id.isin(thr_s.index)]
+    sres, _ = run_period(ds[ds.split == "test"].dropna(subset=["stage"]).copy(), models, thr_s, names=STRICT)
+    sval = ds[ds.split == "val"].dropna(subset=["stage"]).copy()
+    svres, _ = run_period(sval, models, thr_s, names=STRICT)
+    syears = (sval.time.max() - sval.time.min()) / pd.Timedelta(days=365.25)
+    strict_check = {"event": summarize(sres).to_dict("records"),
+                    "validation": summarize(svres, years=syears).to_dict("records"),
+                    "gauges_scored": int(sres.site_id.nunique())}
+    sres.to_csv(OUTPUTS / "p5_strict_gauge_results.csv", index=False)
+    print("\nSTRICT CHECK, Aug 2022 event:\n" + summarize(sres).to_string(index=False))
+    print("STRICT CHECK, validation:\n" + summarize(svres, years=syears).to_string(index=False))
+
     # ---------------- Crossing level ------------------------------------------
     gbm = res[res.model == "gbm"].set_index("site_id")
     lin = res[res.model == "linear"].set_index("site_id")
@@ -185,7 +203,7 @@ def main():
     print("\nCROSSINGS:", json.dumps(cross_summary, indent=1, default=str))
 
     summary = {"event": event_summary.to_dict("records"), "validation": val_summary.to_dict("records"),
-               "validation_years": round(years, 2), "crossings": cross_summary,
+               "validation_years": round(years, 2), "crossings": cross_summary, "strict_check": strict_check,
                "gauges_scored": int(res.site_id.nunique())}
     (OUTPUTS / "p5_backtest_summary.json").write_text(json.dumps(clean(summary), indent=1, default=str, allow_nan=False))
 

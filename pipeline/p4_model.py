@@ -72,13 +72,19 @@ def evaluate(df, preds, k, thr):
 def main():
     df = pd.read_parquet(PROCESSED / "dataset.parquet")
     thr = pd.read_csv(PROCESSED / "thresholds.csv").set_index("site_id")["threshold_ft"]
+    # STRICT CHECK (Round 2 fix): its own dataset whose cleaning statistics and
+    # thresholds come only from data before Aug 10, 2022 (see p3_build_dataset.py).
+    ds = pd.read_parquet(PROCESSED / "dataset_strict.parquet")
+    thr_s = pd.read_csv(PROCESSED / "thresholds_strict.csv").set_index("site_id")["threshold_ft"].dropna()
+    ds = ds[ds.site_id.isin(thr_s.index)]          # only gauges that have a strict threshold
     models, metrics = {}, {}
 
     for k in HORIZONS:
         tgt = f"target_{k}h"
         d = df.dropna(subset=[tgt, "stage"])
         train = d[d.split == "train"]
-        strict = d[d.strict_train & (d.split == "train")]
+        dss = ds.dropna(subset=[tgt, "stage"])
+        strict = dss[dss.strict_train & (dss.split == "train")]
         print(f"\n=== {k}-hour horizon: {len(train):,} training rows ===")
 
         t0 = time.time()
@@ -93,20 +99,25 @@ def main():
             s = d[d.split == split]
             preds = {"persistence": np.zeros(len(s)),
                      "linear": lin.predict(s[FEATURES]),
-                     "gbm": gbm.predict(s[FEATURES]),
-                     "gbm_strict": gbm_strict.predict(s[FEATURES])}
+                     "gbm": gbm.predict(s[FEATURES])}
             m = evaluate(s, preds, k, thr)
             metrics[f"{split}_{k}h"] = m
             print(f"  {split}: " + ", ".join(f"{n}={m[f'{n}_rmse_high']:.3f}" for n in preds
                                              if m[f"{n}_rmse_high"] is not None)
                   + f"  (RMSE ft on {m['n_high']} high-water hours)")
+            # Strict check, on the strict dataset with strict thresholds
+            ss = dss[dss.split == split]
+            ms = evaluate(ss, {"persistence": np.zeros(len(ss)), "gbm_strict": gbm_strict.predict(ss[FEATURES])}, k, thr_s)
+            metrics[f"strict_{split}_{k}h"] = ms
+            print(f"  strict {split}: persistence={ms['persistence_rmse_high']:.3f}, "
+                  f"gbm_strict={ms['gbm_strict_rmse_high']:.3f} ({ms['n_high']} high-water hours)")
 
     joblib.dump(models, PROCESSED / "models.joblib")
     (OUTPUTS / "p4_metrics.json").write_text(json.dumps(metrics, indent=1))
 
     # ---- Comparison table ----------------------------------------------------
     names = {"persistence": "Persistence (no change)", "linear": "Linear (ridge)",
-             "gbm": "Gradient boosting", "gbm_strict": "Gradient boosting, pre-2022 data only"}
+             "gbm": "Gradient boosting"}
     lines = ["Error = RMSE of predicted water level, in feet (lower is better).",
              "\"High water\" = hours when the real level was at/above the gauge's high-water threshold.", "",
              "| Model | Split | " + " | ".join(f"{k}h all | {k}h high water" for k in HORIZONS) + " |",
@@ -116,6 +127,18 @@ def main():
             cells = []
             for k in HORIZONS:
                 m = metrics[f"{split}_{k}h"]
+                hi = m[f"{n}_rmse_high"]
+                cells += [f"{m[f'{n}_rmse_all']:.3f}", f"{hi:.3f}" if hi is not None else "n/a"]
+            lines.append(f"| {nice} | {label} | " + " | ".join(cells) + " |")
+    lines += ["", "STRICT CHECK: model, cleaning statistics and thresholds all from data before Aug 10, 2022",
+              "(its own dataset and thresholds, so compare it with persistence on the same rows):", "",
+              "| Model | Split | " + " | ".join(f"{k}h all | {k}h high water" for k in HORIZONS) + " |",
+              "|---|---|" + "---|---|" * len(HORIZONS)]
+    for split, label in (("val", "Validation 2024-25"), ("test", "Test: Aug 2022 event")):
+        for n, nice in (("persistence", "Persistence (no change)"), ("gbm_strict", "Gradient boosting, strict")):
+            cells = []
+            for k in HORIZONS:
+                m = metrics[f"strict_{split}_{k}h"]
                 hi = m[f"{n}_rmse_high"]
                 cells += [f"{m[f'{n}_rmse_all']:.3f}", f"{hi:.3f}" if hi is not None else "n/a"]
             lines.append(f"| {nice} | {label} | " + " | ".join(cells) + " |")

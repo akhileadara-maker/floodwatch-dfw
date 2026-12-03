@@ -36,9 +36,10 @@ def upstream_map(gauges):
 STUCK_HOURS = 72
 LONG_STUCK_HOURS = 24 * 30   # flat for a whole month = broken, at any level
 MAX_STUCK_FRACTION = 0.25
+MIN_THRESHOLD_HOURS = 24 * 183   # a threshold needs at least ~6 months of training hours
 
 
-def remove_stuck(stage):
+def remove_stuck(stage, stats_ok, tag=""):
     """QUALITY CHECK: blank out stretches where a sensor is stuck.
 
     Example: Village Ck at Burleson reads 12.92 ft, unchanging to 0.01 ft, for
@@ -49,7 +50,12 @@ def remove_stuck(stage):
     in 30 days is treated as broken at any level (real creeks always move a
     little over a month). This is cleaning historical data, so it may look
     at the whole window around each hour; it is not a model feature.
+
+    stats_ok: which hours may be used for the STATISTICS (the 90th percentile and
+    the "stuck more than 25% of the record" decision). The main dataset uses every
+    hour except the held-out month; the strict dataset only hours before Aug 10, 2022.
     """
+    test = (stage.index >= pd.Timestamp(EVENT_START)) & (stage.index < pd.Timestamp(EVENT_END))
     out = stage.copy()
     rows = []
     for c in stage.columns:
@@ -61,17 +67,31 @@ def remove_stuck(stage):
         # Pass 2: flat for 72 h AND high. "High" is measured on what is left
         # after pass 1, so a long stuck stretch can't drag the 90th percentile up.
         rng = s.rolling(STUCK_HOURS, min_periods=STUCK_HOURS).max() - s.rolling(STUCK_HOURS, min_periods=STUCK_HOURS).min()
-        flat_end = (rng <= 0.02) & (s > s[~flat].quantile(0.90))
+        flat_end = (rng <= 0.02) & (s > s[~flat & stats_ok].quantile(0.90))
         flat |= flat_end[::-1].astype(float).rolling(STUCK_HOURS, min_periods=1).max()[::-1] > 0
         out.loc[flat, c] = np.nan
-        rows.append({"site_id": c, "stuck_hours_removed": int(flat.sum()), "hours_with_data": int(s.notna().sum())})
+        rows.append({"site_id": c, "stuck_hours_removed": int((flat & stats_ok).sum()),
+                     "hours_with_data": int((s.notna() & stats_ok).sum()),
+                     "removed_in_test_storm": int((flat & test & s.notna()).sum())})
     qc = pd.DataFrame(rows)
     # A gauge stuck for more than a quarter of its record can't be trusted at
     # all (its other readings may sit on a floor, too): drop it entirely.
     qc["dropped"] = qc.stuck_hours_removed > MAX_STUCK_FRACTION * qc.hours_with_data
-    qc.to_csv(OUTPUTS / "p3_stuck_sensor_qc.csv", index=False)
-    print("Stuck-sensor QC (gauges with any hours removed):\n" + qc[qc.stuck_hours_removed > 0].to_string(index=False))
+    qc.to_csv(OUTPUTS / f"p3_stuck_sensor_qc{tag}.csv", index=False)
+    print(f"Stuck-sensor QC{tag} (gauges with any hours removed):\n" + qc[qc.stuck_hours_removed > 0].to_string(index=False))
+    print(f"  hours removed inside the Aug 2022 test window: {int(qc.removed_in_test_storm.sum())}")
     return out.drop(columns=qc.site_id[qc.dropped].tolist())
+
+
+def make_thresholds(train_rows, gauges):
+    """99.5th percentile of training-hour stage per gauge. Gauges with fewer than
+    MIN_THRESHOLD_HOURS training hours get no threshold (a percentile of a few
+    months of data says little about floods)."""
+    thr = train_rows.groupby("site_id")["stage"].quantile(THRESHOLD_PCTL / 100).round(2).rename("threshold_ft")
+    n = train_rows.groupby("site_id")["stage"].count().rename("train_hours")
+    out = pd.concat([thr, n], axis=1).reset_index()
+    out.loc[out.train_hours < MIN_THRESHOLD_HOURS, "threshold_ft"] = np.nan
+    return out.merge(gauges[["site_id", "name", "nws_flood_stage_ft"]], on="site_id")
 
 
 def label_split(t):
@@ -94,8 +114,10 @@ def main():
     # One shared hourly clock for everything
     idx = pd.date_range(stage.index.min(), stage.index.max(), freq="1h")
     stage, rain = stage.reindex(idx), rain.reindex(idx)
-    stage = remove_stuck(stage)
-    gauges = gauges[gauges.site_id.isin(stage.columns)].reset_index(drop=True)
+    raw_stage, all_gauges = stage, gauges
+    hold = (idx >= pd.Timestamp(HOLDOUT_START)) & (idx < pd.Timestamp(HOLDOUT_END))
+    stage = remove_stuck(raw_stage, stats_ok=~hold)
+    gauges = all_gauges[all_gauges.site_id.isin(stage.columns)].reset_index(drop=True)
     # Readings over 4 in/hour at a single gauge are far beyond DFW records:
     # treated as sensor errors.
     rain = rain.where(rain <= 4.0)
@@ -121,14 +143,28 @@ def main():
     df["strict_train"] = (df["time"] < STRICT_END)   # only data from BEFORE the event
 
     # High-water threshold per gauge, from TRAINING hours only
-    tr = df[df.split == "train"]
-    thr = tr.groupby("site_id")["stage"].quantile(THRESHOLD_PCTL / 100).round(2).rename("threshold_ft")
-    n_train = tr.groupby("site_id")["stage"].count().rename("train_hours")
-    thresholds = pd.concat([thr, n_train], axis=1).reset_index()
-    thresholds = thresholds.merge(gauges[["site_id", "name", "nws_flood_stage_ft"]], on="site_id")
+    thresholds = make_thresholds(df[df.split == "train"], gauges)
     thresholds.to_csv(PROCESSED / "thresholds.csv", index=False)
-
     df.to_parquet(PROCESSED / "dataset.parquet")
+
+    # ---- STRICT version (Round 2 fix): every statistic from before Aug 10, 2022 ----
+    # The stuck-sensor percentile and drop decision, the rain-station check (already
+    # pre-2022 above) and the thresholds all use only hours before HOLDOUT_START.
+    pre = idx < pd.Timestamp(HOLDOUT_START)
+    stage_s = remove_stuck(raw_stage, stats_ok=pre, tag="_strict")
+    gauges_s = all_gauges[all_gauges.site_id.isin(stage_s.columns)].reset_index(drop=True)
+    ups_s = {k: [u for u in v if u in set(gauges_s.site_id)] for k, v in upstream_map(gauges_s).items()}
+    ds = build_features(stage_s, rain, gauges_s, rain_gauges, ups_s)
+    ds["split"] = label_split(ds["time"])
+    ds["strict_train"] = ds["time"] < STRICT_END
+    thr_s = make_thresholds(ds[ds.strict_train & (ds.split == "train")], gauges_s)
+    thr_s.to_csv(PROCESSED / "thresholds_strict.csv", index=False)
+    ds.to_parquet(PROCESSED / "dataset_strict.parquet")
+    both = thresholds.merge(thr_s[["site_id", "threshold_ft", "train_hours"]], on="site_id", how="outer",
+                            suffixes=("_main", "_strict"))
+    both.to_csv(OUTPUTS / "p3_thresholds_main_vs_strict.csv", index=False)
+    print(f"Strict dataset: {ds.site_id.nunique()} gauges, {thr_s.threshold_ft.notna().sum()} with a strict threshold")
+    print(both[["site_id", "name", "threshold_ft_main", "threshold_ft_strict", "train_hours_strict"]].to_string(index=False))
 
     lines = [f"Rows (gauge-hours): {len(df):,}",
              f"Gauges: {df.site_id.nunique()}   Rain gauges: {rain.shape[1]}",
