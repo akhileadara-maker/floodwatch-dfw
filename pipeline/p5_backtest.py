@@ -237,7 +237,8 @@ def risk_states(ev, thr):
              np.where(pred >= e["thr"], 2,
              np.where(np.maximum(pred, e["stage"]) >= halfway, 1, 0)))
     return pd.DataFrame({"time": e["time"], "site_id": e["site_id"], "stage": e["stage"].round(2),
-                         "pred_max_3h": pred.round(2), "threshold": e["thr"].round(2), "state": state})
+                         "pred_max_3h": pred.round(2), "pred_1h": e["gbm_1h"].round(2), "pred_2h": e["gbm_2h"].round(2),
+                         "pred_3h": e["gbm_3h"].round(2), "threshold": e["thr"].round(2), "state": state})
 
 
 def hydrographs(ev, thr, gauges):

@@ -56,7 +56,7 @@ def main():
           for c in cx.itertuples()]
     write_json("crossings.json", cj)
 
-    # Replay: per hour, per gauge -> [state, stage, predicted max]
+    # Replay: per hour, per gauge -> [state, stage, +1 h, +2 h, +3 h]
     st = pd.read_parquet(PROCESSED / "event_states.parquet")
     st = st[(st.time >= REPLAY_START) & (st.time <= REPLAY_END)]
     times = sorted(st.time.unique())
@@ -70,8 +70,9 @@ def main():
         rain = np.nan_to_num(grid[i]) if i >= 0 else np.zeros(grid.shape[1:])
         frames.append({
             "t": pd.Timestamp(t).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "g": {r.site_id: [int(r.state), None if pd.isna(r.stage) else float(r.stage),
-                              None if pd.isna(r.pred_max_3h) else float(r.pred_max_3h)]
+            # g[site] = [state, level now, forecast +1 h, +2 h, +3 h]
+            "g": {r.site_id: [int(r.state)] + [None if pd.isna(v) else round(float(v), 2)
+                                               for v in (r.stage, r.pred_1h, r.pred_2h, r.pred_3h)]
                   for r in s.itertuples()},
             # rain in whole mm, row-major, north row first
             "rain": np.clip(np.round(rain), 0, 255).astype(int).flatten().tolist(),

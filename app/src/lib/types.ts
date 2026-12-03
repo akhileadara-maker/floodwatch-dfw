@@ -45,10 +45,10 @@ export interface LiveGauge {
   updated_at: string;
 }
 
-// One replay frame: g[siteId] = [state, stage, predicted max next 3 h]
+// One replay frame: g[siteId] = [state, level now, forecast +1 h, +2 h, +3 h]
 export interface ReplayFrame {
   t: string;
-  g: Record<string, [RiskState, number | null, number | null]>;
+  g: Record<string, [RiskState, number | null, number | null, number | null, number | null]>;
   rain: number[];
 }
 

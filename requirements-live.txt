@@ -1,0 +1,8 @@
+# Only what the scheduled live job needs (pipeline/p7_live.py + p14_notify.py).
+# scikit-learn MUST match the version the saved model was trained with.
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+joblib==1.6.0
+requests==2.34.2
+pyarrow==26.0.1

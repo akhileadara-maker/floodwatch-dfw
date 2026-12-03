@@ -1,0 +1,43 @@
+{
+ "note": "15-minute time steps; RMSE on on-the-hour rows so it matches the hourly model",
+ "validation": {
+  "rmse_1h_all": 0.1427692106503202,
+  "rmse_1h_high": 1.2684570893868106,
+  "n_1h_high": 2045,
+  "rmse_2h_all": 0.2686354045578234,
+  "rmse_2h_high": 2.5165054102149442,
+  "n_2h_high": 2045,
+  "rmse_3h_all": 0.37450707662920646,
+  "rmse_3h_high": 3.553529978998461,
+  "n_3h_high": 2045,
+  "warnings": {
+   "onsets": 321,
+   "hits": 276,
+   "misses": 45,
+   "false_alarms": 331,
+   "csi": 0.4233,
+   "median_lead_min": 30.0,
+   "mean_lead_min_when_warned": 50.3
+  }
+ },
+ "test": {
+  "rmse_1h_all": 0.32881252062282734,
+  "rmse_1h_high": 0.9797901810120634,
+  "n_1h_high": 217,
+  "rmse_2h_all": 0.6708415590951518,
+  "rmse_2h_high": 2.0854004240649786,
+  "n_2h_high": 217,
+  "rmse_3h_all": 0.9616968069093818,
+  "rmse_3h_high": 3.0677788267941906,
+  "n_3h_high": 217,
+  "warnings": {
+   "onsets": 24,
+   "hits": 23,
+   "misses": 1,
+   "false_alarms": 15,
+   "csi": 0.5897,
+   "median_lead_min": 30.0,
+   "mean_lead_min_when_warned": 45.7
+  }
+ }
+}

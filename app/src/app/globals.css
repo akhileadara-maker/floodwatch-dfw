@@ -31,7 +31,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .tabs button[aria-selected="true"] { background: #1c2127; color: #fff; border-color: #1c2127; }
 .clock { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .controls { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
-.controls button { width: 72px; }
+.controls button { min-width: 72px; }
 .controls input { flex: 1; }
 .legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .legend li { display: flex; align-items: center; gap: 8px; }
@@ -80,3 +80,20 @@ footer { margin-top: auto; }
   .mapwrap { height: 60vh; }
   .banners { left: 50px; }
 }
+
+/* ---- Round 2: language, popups chart, route guide ---- */
+.titlerow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lang { font-size: 12px; padding: 4px 10px; }
+.fchart { margin-top: 6px; }
+.fchart-title { font-size: 11px; color: #4a5560; margin-bottom: 2px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.route-buttons { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.route-buttons button { flex: 1; font-size: 13px; }
+.route-buttons button[aria-pressed="true"] { background: #1c7ed6; color: #fff; border-color: #1c7ed6; }
+.route-warn { background: #fff3bf; padding: 6px 8px; border-radius: 6px; color: #5c3c00; }
+.route-pin {
+  background: #1c7ed6; color: #fff; border-radius: 50%; font-weight: 700; font-size: 12px;
+  line-height: 22px; text-align: center; box-shadow: 0 0 0 2px #fff;
+}
+.map.picking { cursor: crosshair; }
+.map.picking .leaflet-interactive { cursor: crosshair; }

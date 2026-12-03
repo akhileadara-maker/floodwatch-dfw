@@ -14,6 +14,8 @@ interface Props {
   rain?: { grid: Replay["grid"]; values: number[] } | null;
   watched: Set<string>;
   onToggleWatch: (id: string) => void;
+  onMapClick?: (latlon: [number, number]) => void;   // used while picking route points
+  route?: { line: [number, number][] | null; start: [number, number] | null; end: [number, number] | null };
 }
 
 // Rain in mm/hour -> blue with transparency (0 = invisible)
@@ -24,16 +26,19 @@ function rainColor(mm: number): [number, number, number, number] {
   return [light * 0.5, light * 0.8, 255, Math.round(a * 200)];
 }
 
-export default function MapView({ crossings, gauges, stateOf, crossingPopup, gaugePopup, rain, watched, onToggleWatch }: Props) {
+export default function MapView({ crossings, gauges, stateOf, crossingPopup, gaugePopup, rain, watched, onToggleWatch, onMapClick, route }: Props) {
   const mapRef = useRef<L.Map | null>(null);
   const divRef = useRef<HTMLDivElement>(null);
   const crossingLayer = useRef<L.LayerGroup | null>(null);
   const gaugeLayer = useRef<L.LayerGroup | null>(null);
   const rainLayer = useRef<L.ImageOverlay | null>(null);
+  const routeLayer = useRef<L.LayerGroup | null>(null);
   const toggleRef = useRef(onToggleWatch);
+  const clickRef = useRef(onMapClick);
   useEffect(() => {
     toggleRef.current = onToggleWatch;
-  }, [onToggleWatch]);
+    clickRef.current = onMapClick;
+  }, [onToggleWatch, onMapClick]);
 
   // Create the map once
   useEffect(() => {
@@ -48,6 +53,8 @@ export default function MapView({ crossings, gauges, stateOf, crossingPopup, gau
     }).addTo(map);
     crossingLayer.current = L.layerGroup().addTo(map);
     gaugeLayer.current = L.layerGroup().addTo(map);
+    routeLayer.current = L.layerGroup().addTo(map);
+    map.on("click", (e) => clickRef.current?.([e.latlng.lat, e.latlng.lng]));
     // Popup buttons call back into React through a delegated click handler
     map.getContainer().addEventListener("click", (e) => {
       const t = e.target as HTMLElement;
@@ -123,6 +130,23 @@ export default function MapView({ crossings, gauges, stateOf, crossingPopup, gau
     }).addTo(map);
     rainLayer.current.bringToBack();
   }, [rain]);
+
+  // Route guide: line + start/end markers
+  useEffect(() => {
+    const layer = routeLayer.current;
+    if (!layer) return;
+    layer.clearLayers();
+    if (!route) return;
+    if (route.line) L.polyline(route.line, { color: "#1c7ed6", weight: 5, opacity: 0.75, dashArray: "10 6" }).addTo(layer);
+    const pin = (p: [number, number], label: string) =>
+      L.marker(p, { icon: L.divIcon({ className: "route-pin", html: label, iconSize: [22, 22] }) }).addTo(layer);
+    if (route.start) pin(route.start, "A");
+    if (route.end) pin(route.end, "B");
+  }, [route]);
+
+  useEffect(() => {
+    divRef.current?.classList.toggle("picking", !!onMapClick);
+  }, [onMapClick]);
 
   return <div ref={divRef} className="map" />;
 }

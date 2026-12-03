@@ -1,0 +1,61 @@
+{
+ "note": "warning if any forecast 1..6 h ahead crosses; lead capped at 6 h; false alarm if not verified within 6 h",
+ "validation": {
+  "rmse_1h_all": 0.1497917425611252,
+  "rmse_1h_high": 1.2870753589460575,
+  "n_1h_high": 2055,
+  "rmse_2h_all": 0.27340692176031384,
+  "rmse_2h_high": 2.5182030121607824,
+  "n_2h_high": 2055,
+  "rmse_3h_all": 0.3782904055516243,
+  "rmse_3h_high": 3.547126994951735,
+  "n_3h_high": 2055,
+  "rmse_4h_all": 0.468312435774243,
+  "rmse_4h_high": 4.444686333154408,
+  "n_4h_high": 2055,
+  "rmse_5h_all": 0.5475176363878668,
+  "rmse_5h_high": 5.22666602310362,
+  "n_5h_high": 2055,
+  "rmse_6h_all": 0.6156475667161827,
+  "rmse_6h_high": 5.80365512560483,
+  "n_6h_high": 2055,
+  "warnings": {
+   "onsets": 321,
+   "hits": 187,
+   "misses": 134,
+   "false_alarms": 188,
+   "csi": 0.3674,
+   "median_lead_min": 45.0,
+   "mean_lead_min_when_warned": 77.4
+  }
+ },
+ "test": {
+  "rmse_1h_all": 0.34975537467744344,
+  "rmse_1h_high": 0.9659812104573717,
+  "n_1h_high": 221,
+  "rmse_2h_all": 0.6951023978968611,
+  "rmse_2h_high": 2.0053305504677903,
+  "n_2h_high": 221,
+  "rmse_3h_all": 0.9619182413743921,
+  "rmse_3h_high": 3.0209365256933127,
+  "n_3h_high": 221,
+  "rmse_4h_all": 1.204097321384279,
+  "rmse_4h_high": 3.894040371910336,
+  "n_4h_high": 221,
+  "rmse_5h_all": 1.3949399253763066,
+  "rmse_5h_high": 4.677198553853719,
+  "n_5h_high": 221,
+  "rmse_6h_all": 1.581699621335416,
+  "rmse_6h_high": 5.363155926522419,
+  "n_6h_high": 221,
+  "warnings": {
+   "onsets": 24,
+   "hits": 20,
+   "misses": 4,
+   "false_alarms": 9,
+   "csi": 0.6061,
+   "median_lead_min": 30.0,
+   "mean_lead_min_when_warned": 57.8
+  }
+ }
+}

@@ -11,3 +11,8 @@ data/processed/hourly/
 data/processed/*.parquet
 data/processed/models.joblib
 data/processed/mrms_event.npz
+data/processed/stage15/
+data/processed/models_*.joblib
+data/processed/alert_log.json
+app/.vercel
+.vercel

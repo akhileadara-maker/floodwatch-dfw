@@ -23,7 +23,7 @@ Outputs: data/processed/basins.json, data/raw/mrms_archive/YYYY-MM.npz,
 import gzip
 import json
 import sys
-from multiprocessing import Pool
+from concurrent.futures import ProcessPoolExecutor
 
 import eccodes
 import numpy as np
@@ -125,13 +125,33 @@ def one_hour(t):
                 return t, None
 
 
+def one_hour_retry(t):
+    """Retry one hour in this process (used when a worker failed or timed out)."""
+    global CFG
+    if CFG is None:
+        CFG = setup()
+    try:
+        return one_hour(t)
+    except Exception:
+        return t, None
+
+
 def month(m, workers):
     path = OUT / f"{m:%Y-%m}.npz"
     if path.exists():
         return
     hours = pd.date_range(max(m, START), min(m + pd.offsets.MonthBegin(1), END), freq="1h", inclusive="left")
-    with Pool(workers, initializer=_init) as pool:
-        res = pool.map(one_hour, hours, chunksize=4)
+    # ProcessPoolExecutor (not Pool.map): if a worker dies, Pool.map can hang forever.
+    # Here every hour has a timeout; an hour that fails twice is recorded as missing.
+    res = []
+    with ProcessPoolExecutor(workers, initializer=_init) as ex:
+        futs = {ex.submit(one_hour, h): h for h in hours}
+        for f, h in futs.items():
+            try:
+                res.append(f.result(timeout=600))
+            except Exception:
+                res.append(one_hour_retry(h))
+    res.sort(key=lambda x: x[0])
     cfg = CFG or setup()
     ids = cfg["ids"]
     stats = np.full((len(hours), len(ids), 3), np.nan, np.float32)

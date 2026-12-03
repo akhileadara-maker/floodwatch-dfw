@@ -1,0 +1,43 @@
+{
+ "note": "current headline model: hourly, 1-3 h, airport rain",
+ "validation": {
+  "rmse_1h_all": 0.1497917425611252,
+  "rmse_1h_high": 1.2870753589460575,
+  "n_1h_high": 2055,
+  "rmse_2h_all": 0.27340692176031384,
+  "rmse_2h_high": 2.5182030121607824,
+  "n_2h_high": 2055,
+  "rmse_3h_all": 0.37829040555162435,
+  "rmse_3h_high": 3.5471269949517343,
+  "n_3h_high": 2055,
+  "warnings": {
+   "onsets": 321,
+   "hits": 179,
+   "misses": 142,
+   "false_alarms": 135,
+   "csi": 0.3925,
+   "median_lead_min": 45.0,
+   "mean_lead_min_when_warned": 60.4
+  }
+ },
+ "test": {
+  "rmse_1h_all": 0.3497553746774435,
+  "rmse_1h_high": 0.9659812104573717,
+  "n_1h_high": 221,
+  "rmse_2h_all": 0.6951023978968611,
+  "rmse_2h_high": 2.0053305504677903,
+  "n_2h_high": 221,
+  "rmse_3h_all": 0.961918241374392,
+  "rmse_3h_high": 3.0209365256933127,
+  "n_3h_high": 221,
+  "warnings": {
+   "onsets": 24,
+   "hits": 20,
+   "misses": 4,
+   "false_alarms": 8,
+   "csi": 0.625,
+   "median_lead_min": 30.0,
+   "mean_lead_min_when_warned": 45.8
+  }
+ }
+}

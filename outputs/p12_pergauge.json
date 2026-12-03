@@ -1,0 +1,119 @@
+{
+ "gauges": [
+  {
+   "site_id": "USGS-08057410",
+   "name": "Trinity Rv bl Dallas, TX",
+   "drainage_area_sqmi": 6278.0
+  },
+  {
+   "site_id": "USGS-08057000",
+   "name": "Trinity Rv at Dallas, TX",
+   "drainage_area_sqmi": 6106.0
+  },
+  {
+   "site_id": "USGS-08049500",
+   "name": "W Fk Trinity Rv at Grand Prairie, TX",
+   "drainage_area_sqmi": 3065.0
+  },
+  {
+   "site_id": "USGS-08049300",
+   "name": "W Fk Trinity Rv at Greenbelt Rd, Fort Worth, TX",
+   "drainage_area_sqmi": 2861.0
+  },
+  {
+   "site_id": "USGS-08048543",
+   "name": "W Fk Trinity Rv at Beach St, Ft Worth, TX",
+   "drainage_area_sqmi": 2685.0
+  },
+  {
+   "site_id": "USGS-08048000",
+   "name": "W Fk Trinity Rv at Ft Worth, TX",
+   "drainage_area_sqmi": 2615.0
+  }
+ ],
+ "note": "the 6 largest drainage areas; both models scored on exactly these gauges' rows",
+ "validation": {
+  "pooled_model": {
+   "rmse_1h_all": 0.09645730169969965,
+   "rmse_1h_high": 0.6339576328124099,
+   "n_1h_high": 14,
+   "rmse_2h_all": 0.20127000825730212,
+   "rmse_2h_high": 1.4903528983527918,
+   "n_2h_high": 14,
+   "rmse_3h_all": 0.30513596684760574,
+   "rmse_3h_high": 3.3769649818932597,
+   "n_3h_high": 14,
+   "warnings": {
+    "onsets": 4,
+    "hits": 4,
+    "misses": 0,
+    "false_alarms": 2,
+    "csi": 0.6667,
+    "median_lead_min": 52.5,
+    "mean_lead_min_when_warned": 71.2
+   }
+  },
+  "per_gauge_models": {
+   "rmse_1h_all": 0.09658307347989488,
+   "rmse_1h_high": 0.5044546023813328,
+   "n_1h_high": 14,
+   "rmse_2h_all": 0.2011660232470302,
+   "rmse_2h_high": 1.1718101887364603,
+   "n_2h_high": 14,
+   "rmse_3h_all": 0.30476879410006386,
+   "rmse_3h_high": 3.0423741204819517,
+   "n_3h_high": 14,
+   "warnings": {
+    "onsets": 4,
+    "hits": 4,
+    "misses": 0,
+    "false_alarms": 3,
+    "csi": 0.5714,
+    "median_lead_min": 52.5,
+    "mean_lead_min_when_warned": 56.2
+   }
+  }
+ },
+ "test": {
+  "pooled_model": {
+   "rmse_1h_all": 0.4198358316570462,
+   "rmse_1h_high": 0.6700898077290852,
+   "n_1h_high": 77,
+   "rmse_2h_all": 0.8741124381186158,
+   "rmse_2h_high": 1.5316069305783817,
+   "n_2h_high": 77,
+   "rmse_3h_all": 1.31835253730983,
+   "rmse_3h_high": 2.6056697250831844,
+   "n_3h_high": 77,
+   "warnings": {
+    "onsets": 7,
+    "hits": 7,
+    "misses": 0,
+    "false_alarms": 1,
+    "csi": 0.875,
+    "median_lead_min": 45.0,
+    "mean_lead_min_when_warned": 62.1
+   }
+  },
+  "per_gauge_models": {
+   "rmse_1h_all": 0.4041623380859292,
+   "rmse_1h_high": 0.6011437457578973,
+   "n_1h_high": 77,
+   "rmse_2h_all": 0.8606800173328271,
+   "rmse_2h_high": 1.5353669767122078,
+   "n_2h_high": 77,
+   "rmse_3h_all": 1.2874161485396833,
+   "rmse_3h_high": 2.591645819175664,
+   "n_3h_high": 77,
+   "warnings": {
+    "onsets": 7,
+    "hits": 6,
+    "misses": 1,
+    "false_alarms": 0,
+    "csi": 0.8571,
+    "median_lead_min": 82.5,
+    "mean_lead_min_when_warned": 82.5
+   }
+  }
+ }
+}
