@@ -34,7 +34,11 @@ export async function POST(req: Request) {
     await writeFile(file, JSON.stringify(existing, null, 1));
   }
   if (channel === "sms") {
-    await sendSms(contact, `FloodWatch DFW: you'll get alerts for ${ids.length} crossing(s). Reply STOP to cancel.`);
+    await sendSms(
+      contact,
+      `FloodWatch DFW: you'll get forecast alerts for ${ids.length} crossing(s). Alerts can be late or wrong; ` +
+        `no alert never means a road is passable. Never drive into water. Reply STOP to cancel.`,
+    );
   }
   return Response.json({ ok: true, channel, stored: sb ? "supabase" : "local file", sms: "stub" });
 }

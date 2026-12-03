@@ -1,19 +1,27 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import { Crossing, Gauge, LiveGauge, Replay, RiskState, STATE_COLORS, STATE_LABELS } from "@/lib/types";
+import { Crossing, Gauge, LiveGauge, NO_DATA_COLOR, NO_DATA_STROKE, Replay, RiskState, STATE_COLORS } from "@/lib/types";
+import { DICTS, Lang } from "@/lib/i18n";
+import { displayState, isStale } from "@/lib/risk";
 
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="map" /> });
 
 type Mode = "live" | "replay";
 interface Alert { id: string; event: string; headline: string; severity: string; ends: string }
 
-const fmtLocal = (iso: string) =>
-  new Date(iso).toLocaleString("en-US", {
+const fmtLocal = (iso: string, lang: Lang) =>
+  new Date(iso).toLocaleString(lang === "en" ? "en-US" : "es-US", {
     timeZone: "America/Chicago", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
   });
 
+// Text from data files goes into popup HTML, so escape it.
+const esc = (s: string | null | undefined) =>
+  (s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!);
+
 export default function FloodApp() {
+  const [lang] = useState<Lang>("en");
+  const t = DICTS[lang];
   const [mode, setMode] = useState<Mode>("replay");
   const [gauges, setGauges] = useState<Gauge[]>([]);
   const [crossings, setCrossings] = useState<Crossing[]>([]);
@@ -26,6 +34,7 @@ export default function FloodApp() {
   const [watched, setWatched] = useState<Set<string>>(new Set());
   const [contact, setContact] = useState("");
   const [signupMsg, setSignupMsg] = useState<string | null>(null);
+  const [now, setNow] = useState(0);   // set after load (Date.now() is not allowed during prerender)
 
   // Static data from the pipeline (app/public/data/*.json)
   useEffect(() => {
@@ -41,8 +50,14 @@ export default function FloodApp() {
       const first = (rp as Replay).frames.findIndex((f) => Object.values(f.g).some((v) => v[0] >= 2));
       setFrame(Math.max(0, first - 3));
     });
-    fetch("/api/live").then((r) => r.json()).then(setLive);
-    fetch("/api/alerts").then((r) => r.json()).then((d) => setAlerts(d.alerts ?? []));
+    const load = () => {
+      fetch("/api/live").then((r) => r.json()).then(setLive);
+      fetch("/api/alerts").then((r) => r.json()).then((d) => setAlerts(d.alerts ?? []));
+      setNow(Date.now());
+    };
+    load();
+    const id = setInterval(load, 5 * 60 * 1000);   // refresh live data every 5 minutes
+    return () => clearInterval(id);
   }, []);
 
   // Replay animation: one hour per 700 ms
@@ -63,8 +78,15 @@ export default function FloodApp() {
   const gaugeById = useMemo(() => new Map(gauges.map((g) => [g.id, g])), [gauges]);
   const liveById = useMemo(() => new Map((live?.gauges ?? []).map((g) => [g.site_id, g])), [live]);
   const current = replay?.frames[frame];
+  const liveStale = mode === "live" && isStale(live?.generated_at, now);
 
-  const stateOf = useCallback(
+  // Is this gauge's data too old to show? (replay data is historical, never "stale")
+  const gaugeStale = useCallback(
+    (gid: string) => mode === "live" && (liveStale || isStale(liveById.get(gid)?.obs_time, now)),
+    [mode, liveStale, liveById, now],
+  );
+
+  const rawState = useCallback(
     (gid: string | null): number | null => {
       if (!gid) return null;
       if (mode === "replay") return current?.g[gid]?.[0] ?? null;
@@ -73,22 +95,56 @@ export default function FloodApp() {
     [mode, current, liveById],
   );
 
-  const gaugeInfo = useCallback(
+  const stateOf = useCallback(
+    (c: Crossing) => displayState(rawState(c.gauge_id), c, c.gauge_id ? gaugeStale(c.gauge_id) : true),
+    [rawState, gaugeStale],
+  );
+
+  const gaugeLines = useCallback(
     (gid: string) => {
       const g = gaugeById.get(gid);
-      if (!g) return gid;
-      let now = "";
+      if (!g) return "";
+      const lines = [`<b>${esc(g.name)}</b>`];
+      if (g.threshold_ft !== null) lines.push(`${t.threshold}: ${g.threshold_ft.toFixed(1)} ft`);
       if (mode === "replay" && current?.g[gid]) {
         const [, st, pr] = current.g[gid];
-        now = st !== null ? `<br>Level ${st.toFixed(1)} ft, predicted max next 3 h ${pr?.toFixed(1)} ft` : "";
+        if (st !== null) lines.push(`${t.level} ${st.toFixed(1)} ft; ${t.predMax} ${pr?.toFixed(1)} ft`);
       } else if (mode === "live" && liveById.get(gid)) {
         const l = liveById.get(gid)!;
-        now = `<br>Level ${l.stage_ft.toFixed(1)} ft, +1h ${l.pred_1h_ft.toFixed(1)}, +2h ${l.pred_2h_ft.toFixed(1)}, +3h ${l.pred_3h_ft.toFixed(1)} ft`;
+        lines.push(`${t.level} ${l.stage_ft.toFixed(1)} ft (${fmtLocal(l.obs_time, lang)})`);
+        if (gaugeStale(gid)) lines.push(`<i>${t.stale}</i>`);
       }
-      return `${g.name}${g.threshold_ft !== null ? `<br>High-water threshold ${g.threshold_ft.toFixed(1)} ft` : ""}${now}`;
+      return lines.join("<br>");
     },
-    [gaugeById, mode, current, liveById],
+    [gaugeById, mode, current, liveById, gaugeStale, t, lang],
   );
+
+  const crossingPopup = useCallback(
+    (c: Crossing, s: number | null, isWatched: boolean) => {
+      const label = s === null ? t.unknown : t.states[s];
+      const color = s === null ? NO_DATA_COLOR : STATE_COLORS[s];
+      const parts = [
+        `<b>${esc(c.road) || t.unnamedRoad}</b> ${t.over} ${esc(c.stream) || t.unnamedCreek}`,
+        `<span class="muted">${esc(c.type)}, ${esc(c.county)} ${t.county}</span>`,
+        `${t.status}: <span class="pill" style="background:${color};border-color:${s === null ? NO_DATA_STROKE : color}"></span><b>${label}</b>`,
+        `<b>${t.notMeasured}</b>`,
+      ];
+      if (c.gauge_id && gaugeById.get(c.gauge_id)?.threshold_ft != null) {
+        parts.push(t.basedOn(c.gauge_dist_km?.toFixed(1) ?? "?", t.how[c.match_quality] ?? c.match_quality));
+        if (c.match_quality === "weak" && s === null) parts.push(`<i>${t.weakUnknown}</i>`);
+        parts.push(`<div class="popup-gauge">${gaugeLines(c.gauge_id)}</div>`);
+      } else {
+        parts.push(t.noGauge);
+      }
+      if (s === 0) parts.push(`<i>${t.noWarningIsNotSafe}</i>`);
+      parts.push(`<b class="danger">${t.safetyBanner}</b>`);
+      parts.push(`<button data-watch="${esc(c.id)}">${isWatched ? t.unwatch : t.watch}</button>`);
+      return parts.join("<br>");
+    },
+    [t, gaugeById, gaugeLines],
+  );
+
+  const gaugePopup = useCallback((gid: string) => `<b>${t.gaugeTitle}</b><br>${gaugeLines(gid)}`, [t, gaugeLines]);
 
   const shown = useMemo(
     () => crossings.filter((c) => !trustedOnly || c.match_quality !== "weak"),
@@ -97,7 +153,7 @@ export default function FloodApp() {
   const counts = useMemo(() => {
     const n = [0, 0, 0, 0, 0];
     for (const c of shown) {
-      const s = stateOf(c.gauge_id);
+      const s = stateOf(c);
       n[s === null ? 4 : s]++;
     }
     return n;
@@ -118,105 +174,118 @@ export default function FloodApp() {
     const res = await fetch("/api/signup", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contact, crossing_ids: [...watched] }),
+      body: JSON.stringify({ contact, crossing_ids: [...watched], lang }),
     });
     const d = await res.json();
-    setSignupMsg(d.ok ? `Signed up for ${watched.size} crossing(s). Saved to ${d.stored}. (Texts are a demo stub.)` : d.error);
+    setSignupMsg(d.ok ? t.signedUp(watched.size) : d.error);
   }
 
   const rain = mode === "replay" && replay && current ? { grid: replay.grid, values: current.rain } : null;
+  const nwsWarnings = (alerts ?? []).filter((a) => /warning/i.test(a.event));
 
   return (
     <div className="shell">
       <aside className="panel">
         <header>
-          <h1>FloodWatch DFW</h1>
-          <p className="sub">Predicts which low-water crossings will flood in the next 1 to 3 hours.</p>
+          <h1>{t.title}</h1>
+          <p className="sub">{t.subtitle}</p>
         </header>
 
         <div className="tabs" role="tablist">
-          <button role="tab" aria-selected={mode === "replay"} onClick={() => setMode("replay")}>Replay: Aug 2022 flood</button>
-          <button role="tab" aria-selected={mode === "live"} onClick={() => { setMode("live"); setPlaying(false); }}>Live</button>
+          <button role="tab" aria-selected={mode === "replay"} onClick={() => setMode("replay")}>{t.tabReplay}</button>
+          <button role="tab" aria-selected={mode === "live"} onClick={() => { setMode("live"); setPlaying(false); }}>{t.tabLive}</button>
         </div>
 
         {mode === "replay" && replay && current && (
           <section>
-            <div className="clock">{fmtLocal(current.t)} CDT</div>
+            <div className="clock">{fmtLocal(current.t, lang)} CDT</div>
             <div className="controls">
-              <button onClick={() => setPlaying((p) => !p)}>{playing ? "Pause" : "Play"}</button>
+              <button onClick={() => setPlaying((p) => !p)}>{playing ? t.pause : t.play}</button>
               <input
                 type="range" min={0} max={replay.frames.length - 1} value={frame}
                 onChange={(e) => { setFrame(+e.target.value); setPlaying(false); }}
-                aria-label="Replay time"
+                aria-label={t.replayTime}
               />
             </div>
-            <p className="note">
-              Every hour, the model sees only data available at that moment. Blue = rain in the past hour (NOAA MRMS radar).
-            </p>
+            <p className="note">{t.replayNote}</p>
           </section>
         )}
 
         {mode === "live" && (
           <section>
-            {live && live.gauges.length > 0 ? (
-              <div className="clock">Model run {fmtLocal(live.generated_at!)} CDT <span className="muted">({live.source})</span></div>
+            {live && live.gauges.length > 0 && live.generated_at ? (
+              <div className="clock">{t.modelRun} {fmtLocal(live.generated_at, lang)}</div>
             ) : (
-              <p className="note">No live predictions yet. Run <code>pipeline/p7_live.py</code> to create them.</p>
+              <p className="note warn-text">{t.noLive}</p>
             )}
-            <h2>National Weather Service alerts</h2>
-            {alerts === null ? (
-              <p className="muted">Loading…</p>
-            ) : alerts.length === 0 ? (
-              <p className="muted">No active alerts for DFW counties.</p>
-            ) : (
-              <ul className="alerts">
-                {alerts.map((a) => (
-                  <li key={a.id}><b>{a.event}</b><br /><span className="muted">{a.headline}</span></li>
-                ))}
-              </ul>
-            )}
+            {live && live.gauges.length > 0 && liveStale && <p className="note warn-text">{t.staleLive}</p>}
           </section>
         )}
 
         <section>
-          <h2>Crossings ({shown.length})</h2>
+          <h2>{t.nwsTitle}</h2>
+          {alerts === null ? (
+            <p className="muted">{t.nwsLoading}</p>
+          ) : alerts.length === 0 ? (
+            <p className="muted">{t.nwsNone}</p>
+          ) : (
+            <ul className="alerts">
+              {alerts.map((a) => (
+                <li key={a.id}><b>{a.event}</b><br /><span className="muted">{a.headline}</span></li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section>
+          <h2>{t.crossings} ({shown.length})</h2>
           <ul className="legend">
-            {STATE_LABELS.map((l, i) => (
+            {t.states.map((l, i) => (
               <li key={l}><span className="dot" style={{ background: STATE_COLORS[i] }} />{l}<b>{counts[i]}</b></li>
             ))}
-            <li><span className="dot" style={{ background: "#9aa0a6" }} />No gauge data<b>{counts[4]}</b></li>
+            <li><span className="dot unknown" style={{ background: NO_DATA_COLOR }} />{t.unknown}<b>{counts[4]}</b></li>
           </ul>
+          <p className="note">{t.legendNote}</p>
           <label className="check">
             <input type="checkbox" checked={trustedOnly} onChange={(e) => setTrustedOnly(e.target.checked)} />
-            Hide crossings with only a weak gauge match
+            {t.hideWeak}
           </label>
         </section>
 
         <section>
-          <h2>Get alerts</h2>
-          <p className="note">Click crossings on the map and choose “Watch this crossing”. Watching: {watched.size}</p>
+          <h2>{t.getAlerts}</h2>
+          <p className="note">{t.alertsNote} {watched.size}</p>
           <form onSubmit={signup} className="signup">
-            <input value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Phone (10 digits) or email" aria-label="Phone or email" />
-            <button type="submit" disabled={watched.size === 0 || !contact}>Sign up</button>
+            <input value={contact} onChange={(e) => setContact(e.target.value)} placeholder={t.contactPlaceholder} aria-label={t.contactPlaceholder} />
+            <button type="submit" disabled={watched.size === 0 || !contact}>{t.signUp}</button>
           </form>
+          <p className="muted">{t.consent}</p>
           {signupMsg && <p className="note">{signupMsg}</p>}
         </section>
 
-        <footer className="muted">
-          Data: USGS Water Data API, NOAA MRMS, TxGIO low-water crossing inventory, NWS. Student project, not an official warning system.
-          Turn around, don’t drown.
-        </footer>
+        <footer className="muted">{t.footer}</footer>
       </aside>
 
-      <MapView
-        crossings={shown}
-        gauges={gauges}
-        stateOf={stateOf as (g: string | null) => RiskState | null}
-        gaugeInfo={gaugeInfo}
-        rain={rain}
-        watched={watched}
-        onToggleWatch={toggleWatch}
-      />
+      <div className="mapwrap">
+        {/* SAFETY: always visible, can't be dismissed */}
+        <div className="banners" role="status">
+          <div className="banner safety"><b>{t.safetyBanner}</b> <span>{t.safetyDetail}</span></div>
+          {mode === "replay" && <div className="banner replay">{t.replayBanner}</div>}
+          {nwsWarnings.length > 0 && (
+            <div className="banner nws"><b>{t.nwsBanner}:</b> {nwsWarnings.map((a) => a.event).join(", ")}</div>
+          )}
+        </div>
+        <MapView
+          crossings={shown}
+          gauges={gauges}
+          stateOf={stateOf as (c: Crossing) => RiskState | null}
+          crossingPopup={crossingPopup}
+          gaugePopup={gaugePopup}
+          rain={rain}
+          watched={watched}
+          onToggleWatch={toggleWatch}
+        />
+      </div>
     </div>
   );
 }

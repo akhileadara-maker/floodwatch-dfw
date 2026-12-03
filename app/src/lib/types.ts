@@ -1,8 +1,11 @@
 export type RiskState = 0 | 1 | 2 | 3; // normal, elevated, warning, flooding now
 
-export const STATE_LABELS = ["Normal", "Elevated", "Warning: flood predicted", "Flooding now"];
-export const STATE_COLORS = ["#2f9e44", "#e0b400", "#f76707", "#c92a2a"];
-export const NO_DATA_COLOR = "#9aa0a6";
+// SAFETY: no green. State 0 is a neutral slate ("no forecast warning"), because
+// green reads as "safe to drive" and the model can't promise that.
+// Labels live in lib/i18n.ts.
+export const STATE_COLORS = ["#8a9bb0", "#e8b200", "#f76707", "#c92a2a"];
+export const NO_DATA_COLOR = "#ffffff";      // Unknown: white with a dashed gray ring
+export const NO_DATA_STROKE = "#5c6670";
 
 export interface Gauge {
   id: string;
@@ -26,6 +29,7 @@ export interface Crossing {
   gauge_id: string | null;
   match_type: string;
   match_quality: "good" | "fair" | "weak";
+  gauge_dist_km: number | null;
   event_rain_in: number;
 }
 

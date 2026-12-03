@@ -51,6 +51,7 @@ def main():
            "type": c.type, "location": c.location, "lat": c.lat, "lon": c.lon,
            "gauge_id": None if pd.isna(c.gauge_id) else c.gauge_id,
            "match_type": c.match_type, "match_quality": c.match_quality,
+           "gauge_dist_km": None if pd.isna(c.gauge_dist_km) else round(float(c.gauge_dist_km), 1),
            "event_rain_in": c.event_rain_in}
           for c in cx.itertuples()]
     write_json("crossings.json", cj)

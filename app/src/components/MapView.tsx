@@ -3,13 +3,14 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { Crossing, Gauge, NO_DATA_COLOR, Replay, STATE_COLORS, STATE_LABELS } from "@/lib/types";
+import { Crossing, Gauge, NO_DATA_COLOR, NO_DATA_STROKE, Replay, STATE_COLORS } from "@/lib/types";
 
 interface Props {
   crossings: Crossing[];
   gauges: Gauge[];
-  stateOf: (gaugeId: string | null) => number | null; // risk state for a crossing's gauge
-  gaugeInfo: (gaugeId: string) => string;            // popup text for a gauge
+  stateOf: (c: Crossing) => number | null;            // what the crossing SHOWS (null = unknown)
+  crossingPopup: (c: Crossing, s: number | null, watched: boolean) => string;
+  gaugePopup: (gaugeId: string) => string;
   rain?: { grid: Replay["grid"]; values: number[] } | null;
   watched: Set<string>;
   onToggleWatch: (id: string) => void;
@@ -23,7 +24,7 @@ function rainColor(mm: number): [number, number, number, number] {
   return [light * 0.5, light * 0.8, 255, Math.round(a * 200)];
 }
 
-export default function MapView({ crossings, gauges, stateOf, gaugeInfo, rain, watched, onToggleWatch }: Props) {
+export default function MapView({ crossings, gauges, stateOf, crossingPopup, gaugePopup, rain, watched, onToggleWatch }: Props) {
   const mapRef = useRef<L.Map | null>(null);
   const divRef = useRef<HTMLDivElement>(null);
   const crossingLayer = useRef<L.LayerGroup | null>(null);
@@ -65,29 +66,24 @@ export default function MapView({ crossings, gauges, stateOf, gaugeInfo, rain, w
     if (!layer) return;
     layer.clearLayers();
     // Draw calm crossings first so risky ones sit on top
-    const sorted = [...crossings].sort((a, b) => (stateOf(a.gauge_id) ?? -1) - (stateOf(b.gauge_id) ?? -1));
+    const sorted = [...crossings].sort((a, b) => (stateOf(a) ?? -1) - (stateOf(b) ?? -1));
     for (const c of sorted) {
-      const s = stateOf(c.gauge_id);
-      const color = s === null ? NO_DATA_COLOR : STATE_COLORS[s];
+      const s = stateOf(c);
+      const unknown = s === null;
+      const color = unknown ? NO_DATA_COLOR : STATE_COLORS[s];
       const isWatched = watched.has(c.id);
       L.circleMarker([c.lat, c.lon], {
         radius: s !== null && s >= 2 ? 6 : 4,
-        color: isWatched ? "#111" : color,
-        weight: isWatched ? 2.5 : 1,
+        color: isWatched ? "#111" : unknown ? NO_DATA_STROKE : color,
+        weight: isWatched ? 2.5 : unknown ? 1.2 : 1,
+        dashArray: unknown && !isWatched ? "2 2" : undefined,
         fillColor: color,
         fillOpacity: 0.9,
       })
-        .bindPopup(
-          `<b>${c.road || "Unnamed road"}</b> over ${c.stream || "unnamed creek"}<br>` +
-            `${c.type}, ${c.county} County<br>` +
-            `Status: <b>${s === null ? "no gauge data" : STATE_LABELS[s]}</b><br>` +
-            `Gauge: ${c.gauge_id ? gaugeInfo(c.gauge_id) : "none within 15 km"}<br>` +
-            `Gauge match: ${c.match_quality} (${c.match_type.replaceAll("_", " ")})<br>` +
-            `<button data-watch="${c.id}">${isWatched ? "Stop watching" : "Watch this crossing"}</button>`,
-        )
+        .bindPopup(crossingPopup(c, s, isWatched), { maxWidth: 300 })
         .addTo(layer);
     }
-  }, [crossings, stateOf, gaugeInfo, watched]);
+  }, [crossings, stateOf, crossingPopup, watched]);
 
   // Gauges as small black triangles
   useEffect(() => {
@@ -96,9 +92,9 @@ export default function MapView({ crossings, gauges, stateOf, gaugeInfo, rain, w
     layer.clearLayers();
     const icon = L.divIcon({ className: "gauge-icon", html: "&#9650;", iconSize: [12, 12] });
     for (const g of gauges) {
-      L.marker([g.lat, g.lon], { icon }).bindPopup(`<b>USGS gauge</b><br>${gaugeInfo(g.id)}`).addTo(layer);
+      L.marker([g.lat, g.lon], { icon }).bindPopup(gaugePopup(g.id), { maxWidth: 300 }).addTo(layer);
     }
-  }, [gauges, gaugeInfo]);
+  }, [gauges, gaugePopup]);
 
   // Rain overlay: paint the grid into a small canvas, stretch it over the map
   useEffect(() => {

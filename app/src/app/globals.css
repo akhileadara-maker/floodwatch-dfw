@@ -55,3 +55,28 @@ footer { margin-top: auto; }
   filter: grayscale(0.85) brightness(1.05) contrast(0.9);
   opacity: 0.75;
 }
+
+/* ---- Safety (Round 2) ---- */
+.mapwrap { flex: 1; position: relative; display: flex; }
+.mapwrap .map { flex: 1; }
+.banners {
+  position: absolute; z-index: 1000; top: 10px; left: 56px; right: 10px;
+  display: grid; gap: 6px; pointer-events: none;
+}
+.banner {
+  pointer-events: auto; padding: 8px 12px; border-radius: 6px; font-size: 13px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); background: #fff;
+}
+.banner.safety { background: #1c2127; color: #fff; }
+.banner.safety b { color: #ffd43b; margin-right: 6px; }
+.banner.replay { background: #fff3bf; color: #5c3c00; font-weight: 600; }
+.banner.nws { background: #c92a2a; color: #fff; }
+.dot.unknown { border: 1.5px dashed #5c6670; }
+.pill { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid; margin: 0 5px -1px 3px; }
+.popup-gauge { margin-top: 4px; padding: 4px 6px; background: #f3f5f7; border-radius: 4px; font-size: 12px; }
+.danger { color: #c92a2a; }
+.warn-text { color: #a61e1e; font-weight: 600; }
+@media (max-width: 760px) {
+  .mapwrap { height: 60vh; }
+  .banners { left: 50px; }
+}

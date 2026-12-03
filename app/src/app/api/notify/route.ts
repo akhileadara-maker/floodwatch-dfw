@@ -25,7 +25,12 @@ export async function POST(req: Request) {
       .filter((c): c is Crossing => !!c && !!c.gauge_id && (stateBy.get(c.gauge_id)?.state ?? 0) >= 2);
     if (risky.length && s.channel === "sms") {
       const names = risky.slice(0, 3).map((c) => `${c.road} at ${c.stream}`).join("; ");
-      await sendSms(s.contact, `FloodWatch DFW WARNING: flooding likely within 3 hours at ${names}. Turn around, don't drown.`);
+      // SAFETY wording: forecast for the creek GAUGE, crossing not measured, never "safe/all clear".
+      await sendSms(
+        s.contact,
+        `FloodWatch DFW (student forecast, not official): the creek gauge for ${names} is forecast to reach high water within 3 h. ` +
+          `Crossings are not measured directly. Never drive into water. Turn Around, Don't Drown. Official warnings: weather.gov`,
+      );
       sent++;
     }
   }
