@@ -1,0 +1,6 @@
+{
+ "model": "gradient boosting, 15-minute steps, 1-3 h",
+ "model_file": "data/live/model15.joblib",
+ "warning_f": -0.05,
+ "chosen_by": "2024-25 validation CSI (outputs/p12_tune15.json)"
+}

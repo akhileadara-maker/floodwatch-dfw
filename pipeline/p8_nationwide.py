@@ -46,6 +46,9 @@ from p2_rain_crossings import SNAP_M, min_dist_m
 from p3_download_history import to_hourly_stage
 from p5_backtest import MODEL_NAMES, predict_stages, score_gauge, summarize
 from p6_export_app import clean
+from config import ROOT
+from features15 import FEATURES15, build_features15, to_15min
+from scoring15 import score_gauge_precise, summarize_precise
 
 LOOKBACK_DAYS = 8
 RAIN_SEARCH_PAD = 0.5   # degrees: also look for airports just outside the box
@@ -211,7 +214,42 @@ def main(region):
                   "readings_in_3h_to_1h_before_each_onset": [readings_before(r.site_id, o) for o in r.onsets]}
                  for r in gb.itertuples() if r.n_onsets or r.n_false_alarms]
 
+    # ---- HEADLINE model (Round 2): 15-minute steps, f chosen on DFW validation ------
+    # Same model file and rule the live system uses; nothing refit for this region.
+    settings = json.loads((ROOT / "data" / "live" / "settings.json").read_text())
+    m15, F = joblib.load(ROOT / settings["model_file"]), settings["warning_f"]
+    grid15 = pd.date_range(start + pd.Timedelta(minutes=15), ev_end, freq="15min")
+    wide15 = pd.DataFrame({sid: to_15min(s).reindex(grid15) for sid, s in s15.items() if sid in set(gauges.site_id)})
+    f15 = build_features15(wide15, rain, gauges, rg, ups, with_targets=False)
+    h15 = f15[(f15.time >= ev_start) & (f15.time < ev_end)].dropna(subset=["stage"]).reset_index(drop=True)
+    for k in (1, 2, 3):
+        h15[f"p{k}"] = h15.stage + m15[k].predict(h15[FEATURES15])
+    h15["pmax"] = h15[["p1", "p2", "p3"]].max(axis=1)
+    h15["base"] = h15.stage - h15.stage_above_7d_min
+    h15["warn"] = False
+    res15, res_hourly_precise = [], []
+    for sid, g in h15.groupby("site_id"):
+        if sid not in thr:
+            continue
+        trig = thr[sid] - F * (thr[sid] - g.base).clip(lower=0)
+        w = (g.stage < thr[sid]) & (g.pmax >= trig)
+        h15.loc[g.index, "warn"] = w
+        r = score_gauge_precise(pd.DatetimeIndex(g.time), w.values, s15[sid], thr[sid], ev_start, ev_end, step_min=15)
+        r.update({"site_id": sid, "name": gauges.set_index("site_id").name[sid],
+                  "readings_in_3h_to_1h_before_each_onset": [readings_before(sid, o) for o in r["onsets"]]})
+        res15.append(r)
+        gh = ev[ev.site_id == sid].sort_values("time")      # Round 1 hourly model, same precise scoring
+        wh = (gh.stage < thr[sid]) & (gh.gbm_max >= thr[sid])
+        res_hourly_precise.append(score_gauge_precise(pd.DatetimeIndex(gh.time), wh.values, s15[sid], thr[sid],
+                                                      ev_start, ev_end, step_min=60))
+    headline = {"model": settings["model"], "warning_f": F, "warnings": summarize_precise(res15),
+                "per_gauge": [r for r in res15 if r["n_onsets"] or r["n_false_alarms"]],
+                "round1_hourly_model_same_scoring": summarize_precise(res_hourly_precise)}
+    print("\nHEADLINE (15-min) model vs NWS flood stage:", json.dumps(headline["warnings"]),
+          "\nRound 1 hourly model, same scoring:", json.dumps(headline["round1_hourly_model_same_scoring"]))
+
     summary = {"region": reg["name"], "bbox": bbox, "event_utc": [str(ev_start), str(ev_end)],
+               "headline_15min": headline,
                "downloaded_from_utc": str(start), "stream_gauges": int(len(health)),
                "gauges_with_event_data": int((health.readings > 0).sum()),
                "gauges_with_nws_flood_stage": int(health.nws_flood_stage_ft.notna().sum()),
@@ -225,11 +263,11 @@ def main(region):
                "forecast_rmse_ft": err}
     (OUTPUTS / f"p8_{region}_summary.json").write_text(json.dumps(clean(summary), indent=1, default=str, allow_nan=False))
     print("\nForecast RMSE (ft):", json.dumps(err, indent=1))
-    hydrographs(region, reg, ev, gauges, thr, s15, health)
+    hydrographs(region, reg, h15, gauges, thr, s15, health)
 
 
 def hydrographs(region, reg, ev, gauges, thr, s15, health, n=6):
-    """Real level (15-min, so gaps show) vs boosting forecasts, for the gauges that rose most."""
+    """Real level (gaps show) vs the HEADLINE model's forecasts (15-min steps)."""
     names = gauges.set_index("site_id").name
     rise = {sid: (s.max() - s.iloc[: 4 * 24 * 7].median()) for sid, s in s15.items() if len(s)}
     # Gauges WITH a flood stage first (those are the ones scored), biggest rise first
@@ -248,16 +286,15 @@ def hydrographs(region, reg, ev, gauges, thr, s15, health, n=6):
         gap_at = raw.index[1:][np.diff(raw.index.values) > np.timedelta64(30, "m")]
         raw = pd.concat([raw, pd.Series(np.nan, index=gap_at - pd.Timedelta(minutes=1))]).sort_index()
         ax.plot(raw.index.tz_convert(tz), raw.values, color="black", lw=1.8, label="Actual level (gaps = no data)")
-        hourly = pd.date_range(g.time.min(), g.time.max(), freq="1h")
-        gg = g.set_index("time").reindex(hourly)
-        th = hourly.tz_convert(tz)
-        ax.plot(th + pd.Timedelta(hours=1), gg["gbm_1h"], color="#fd8d3c", lw=1.2, ls="--", label="Forecast made 1 h earlier")
-        ax.plot(th + pd.Timedelta(hours=3), gg["gbm_3h"], color="#a63603", lw=1.2, ls=":", label="Forecast made 3 h earlier")
+        steps = pd.date_range(g.time.min(), g.time.max(), freq="15min")
+        gg = g.set_index("time").reindex(steps)
+        th = steps.tz_convert(tz)
+        ax.plot(th + pd.Timedelta(hours=1), gg["p1"], color="#fd8d3c", lw=1.1, ls="--", label="Forecast made 1 h earlier")
+        ax.plot(th + pd.Timedelta(hours=3), gg["p3"], color="#a63603", lw=1.1, ls=":", label="Forecast made 3 h earlier")
         if sid in thr:
             ax.axhline(thr[sid], color="#de2d26", lw=1, label="NWS flood stage")
-            warn = (g.stage < thr[sid]) & (g.gbm_max >= thr[sid])
-            for tt in t[warn.values]:
-                ax.axvspan(tt, tt + pd.Timedelta(hours=1), color="#fdae6b", alpha=0.35, lw=0)
+            for tt in t[g.warn.values.astype(bool)]:
+                ax.axvspan(tt, tt + pd.Timedelta(minutes=15), color="#fdae6b", alpha=0.45, lw=0)
         st = health.set_index("site_id").status.get(sid, "")
         ax.set_title(f"{names[sid]}  [{st}]", fontsize=10, loc="left")
         ax.set_ylabel("ft")
@@ -265,7 +302,7 @@ def hydrographs(region, reg, ev, gauges, thr, s15, health, n=6):
     np.atleast_1d(axes)[0].legend(fontsize=8, loc="upper left")
     np.atleast_1d(axes)[-1].set_xlabel(f"Local time ({tz}). Orange = warning active. "
                                        "Model trained only on DFW, not refit.")
-    fig.suptitle(f"{reg['name']}: DFW-trained model, no retraining", fontsize=12)
+    fig.suptitle(f"{reg['name']}: DFW-trained headline model (15-minute steps), no retraining", fontsize=12)
     fig.tight_layout()
     fig.savefig(OUTPUTS / f"p8_{region}_hydrographs.png", dpi=140)
     print(f"Saved outputs/p8_{region}_hydrographs.png")

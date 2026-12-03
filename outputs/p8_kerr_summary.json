@@ -10,6 +10,107 @@
   "2025-07-02 00:00:00+00:00",
   "2025-07-08 00:00:00+00:00"
  ],
+ "headline_15min": {
+  "model": "gradient boosting, 15-minute steps, 1-3 h",
+  "warning_f": -0.05,
+  "warnings": {
+   "onsets": 5,
+   "hits": 3,
+   "misses": 2,
+   "false_alarms": 2,
+   "csi": 0.4286,
+   "median_lead_min": 60.0,
+   "mean_lead_min_when_warned": 56.7
+  },
+  "per_gauge": [
+   {
+    "onsets": [],
+    "leads_min": [],
+    "n_onsets": 0,
+    "n_missed": 0,
+    "n_false_alarms": 1,
+    "site_id": "USGS-08152000",
+    "name": "Sandy Ck nr Kingsland, TX",
+    "readings_in_3h_to_1h_before_each_onset": []
+   },
+   {
+    "onsets": [
+     "2025-07-04 08:00:00+00:00",
+     "2025-07-07 00:20:00+00:00"
+    ],
+    "leads_min": [
+     45.0,
+     65.0
+    ],
+    "n_onsets": 2,
+    "n_missed": 0,
+    "n_false_alarms": 1,
+    "site_id": "USGS-08165500",
+    "name": "Guadalupe Rv at Hunt, TX",
+    "readings_in_3h_to_1h_before_each_onset": [
+     24,
+     24
+    ]
+   },
+   {
+    "onsets": [
+     "2025-07-04 11:30:00+00:00"
+    ],
+    "leads_min": [
+     0.0
+    ],
+    "n_onsets": 1,
+    "n_missed": 1,
+    "n_false_alarms": 0,
+    "site_id": "USGS-08166200",
+    "name": "Guadalupe Rv at Kerrville, TX",
+    "readings_in_3h_to_1h_before_each_onset": [
+     0
+    ]
+   },
+   {
+    "onsets": [
+     "2025-07-04 14:30:00+00:00"
+    ],
+    "leads_min": [
+     0.0
+    ],
+    "n_onsets": 1,
+    "n_missed": 1,
+    "n_false_alarms": 0,
+    "site_id": "USGS-08167000",
+    "name": "Guadalupe Rv at Comfort, TX",
+    "readings_in_3h_to_1h_before_each_onset": [
+     8
+    ]
+   },
+   {
+    "onsets": [
+     "2025-07-04 21:30:00+00:00"
+    ],
+    "leads_min": [
+     60.0
+    ],
+    "n_onsets": 1,
+    "n_missed": 0,
+    "n_false_alarms": 0,
+    "site_id": "USGS-08178880",
+    "name": "Medina Rv at Bandera, TX",
+    "readings_in_3h_to_1h_before_each_onset": [
+     8
+    ]
+   }
+  ],
+  "round1_hourly_model_same_scoring": {
+   "onsets": 5,
+   "hits": 2,
+   "misses": 3,
+   "false_alarms": 2,
+   "csi": 0.2857,
+   "median_lead_min": 25.0,
+   "mean_lead_min_when_warned": 25.0
+  }
+ },
  "downloaded_from_utc": "2025-06-24 00:00:00+00:00",
  "stream_gauges": 30,
  "gauges_with_event_data": 29,
@@ -163,7 +264,7 @@
    "false_alarms": 2
   },
   {
-   "model": "Gradient boosting (pre-2022 data only)",
+   "model": "Gradient boosting, strict (pre-Aug-2022 data, thresholds and cleaning)",
    "flood_onsets": 5,
    "warned_in_advance": 2,
    "missed": 3,
@@ -293,15 +394,15 @@
    "3h_above_flood_stage": 13.859,
    "3h_n_above_flood_stage": 27
   },
-  "Gradient boosting (pre-2022 data only)": {
-   "1h_all": 1.108,
-   "1h_above_flood_stage": 8.858,
+  "Gradient boosting, strict (pre-Aug-2022 data, thresholds and cleaning)": {
+   "1h_all": 1.106,
+   "1h_above_flood_stage": 8.846,
    "1h_n_above_flood_stage": 27,
-   "2h_all": 1.593,
-   "2h_above_flood_stage": 11.62,
+   "2h_all": 1.595,
+   "2h_above_flood_stage": 11.689,
    "2h_n_above_flood_stage": 27,
    "3h_all": 1.981,
-   "3h_above_flood_stage": 13.855,
+   "3h_above_flood_stage": 13.807,
    "3h_n_above_flood_stage": 27
   }
  }

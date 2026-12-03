@@ -48,11 +48,13 @@ export interface LiveGauge {
 // One replay frame: g[siteId] = [state, level now, forecast +1 h, +2 h, +3 h]
 export interface ReplayFrame {
   t: string;
+  r: number;   // index into Replay.rain: radar for the most recent completed hour (-1 = none)
   g: Record<string, [RiskState, number | null, number | null, number | null, number | null]>;
-  rain: number[];
 }
 
 export interface Replay {
   grid: { rows: number; cols: number; north: number; south: number; west: number; east: number };
+  step_minutes: number;
+  rain: number[][];
   frames: ReplayFrame[];
 }

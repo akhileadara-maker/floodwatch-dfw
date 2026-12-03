@@ -152,6 +152,75 @@ def run_step15():
     save("step15", out)
 
 
+def run_tune15():
+    """The warning sensitivity f was tuned (p9) for the hourly model. Tune it for the
+    15-minute model too, on VALIDATION only, by CSI; then report the test storm.
+        warn if forecast max >= threshold - f * (threshold - 7-day low)"""
+    from features15 import FEATURES15
+    df = build_dataset15()
+    thr = thresholds()
+    s15 = load_stage15(thr.index)
+    models = joblib.load(PROCESSED / "models_15min.joblib")
+    out = {"note": "f chosen on validation by CSI; test reported for the chosen f", "sweep": []}
+    cache = {}
+    for name, rows in split_rows(df).items():
+        rows = rows.reset_index(drop=True)
+        pm = np.column_stack([rows.stage.values + models[k].predict(rows[FEATURES15]) for k in (1, 2, 3)]).max(axis=1)
+        cache[name] = rows.assign(pmax=pm, base=rows.stage - rows.stage_above_7d_min)
+    for f in np.round(np.arange(-0.3, 0.31, 0.05), 2) + 0.0:
+        for name, rows in cache.items():
+            res = []
+            for sid, g in rows.groupby("site_id"):
+                if sid not in thr or sid not in s15:
+                    continue
+                g = g.sort_values("time")
+                trig = thr[sid] - f * (thr[sid] - g.base).clip(lower=0)
+                warn = (g.stage < thr[sid]) & (g.pmax >= trig)
+                res.append(score_gauge_precise(pd.DatetimeIndex(g.time), warn.values, s15[sid], thr[sid],
+                                               WINDOWS[name][0], WINDOWS[name][1], step_min=15))
+            out["sweep"].append({"f": float(f), "split": name, **summarize_precise(res)})
+            print(f, name, out["sweep"][-1], flush=True)
+    sw = pd.DataFrame(out["sweep"])
+    v = sw[sw.split == "validation"].sort_values("csi", ascending=False).iloc[0]
+    out["chosen_f"] = float(v.f)
+    out["validation"] = {"warnings": v.drop(["f", "split"]).to_dict()}
+    out["test"] = {"warnings": sw[(sw.split == "test") & (sw.f == v.f)].iloc[0].drop(["f", "split"]).to_dict()}
+    save("tune15", out)
+
+
+def run_tune_hourly():
+    """Same sensitivity sweep for the CURRENT hourly model, with the same minute-precise
+    scoring, so the hourly and 15-minute models are compared on equal terms."""
+    df = pd.read_parquet(PROCESSED / "dataset.parquet")
+    models = joblib.load(PROCESSED / "models.joblib")
+    thr = thresholds()
+    s15 = load_stage15(thr.index)
+    out = {"note": "hourly model; f chosen on validation by CSI (precise scoring)", "sweep": []}
+    cache = {}
+    for name, rows in split_rows(df).items():
+        rows = rows.reset_index(drop=True)
+        pm = np.column_stack([rows.stage.values + models[k]["gbm"].predict(rows[FEATURES]) for k in (1, 2, 3)]).max(axis=1)
+        cache[name] = rows.assign(pmax=pm, base=rows.stage - rows.stage_above_7d_min)
+    for f in np.round(np.arange(-0.3, 0.31, 0.05), 2) + 0.0:
+        for name, rows in cache.items():
+            res = []
+            for sid, g in rows.groupby("site_id"):
+                if sid not in thr or sid not in s15:
+                    continue
+                g = g.sort_values("time")
+                trig = thr[sid] - f * (thr[sid] - g.base).clip(lower=0)
+                warn = (g.stage < thr[sid]) & (g.pmax >= trig)
+                res.append(score_gauge_precise(pd.DatetimeIndex(g.time), warn.values, s15[sid], thr[sid],
+                                               WINDOWS[name][0], WINDOWS[name][1], step_min=60))
+            out["sweep"].append({"f": float(f), "split": name, **summarize_precise(res)})
+    sw = pd.DataFrame(out["sweep"])
+    v = sw[sw.split == "validation"].sort_values("csi", ascending=False).iloc[0]
+    out["chosen_f"] = float(v.f)
+    out["validation"] = {"warnings": v.drop(["f", "split"]).to_dict()}
+    out["test"] = {"warnings": sw[(sw.split == "test") & (sw.f == v.f)].iloc[0].drop(["f", "split"]).to_dict()}
+    save("tune_hourly", out)
+
+
 # ---------------------------------------------------------------- 6-hour horizon
 def add_far_targets(df, ks=(4, 5, 6)):
     """target_kh for k = 4..6 from the raw hourly stage (with the same cleaning)."""
@@ -377,4 +446,4 @@ def run_report():
 
 if __name__ == "__main__":
     {"baseline": run_baseline, "step15": run_step15, "horizon6": run_horizon6, "pergauge": run_pergauge,
-     "mrms": run_mrms, "usgsrain": run_usgsrain, "report": run_report}[sys.argv[1]]()
+     "mrms": run_mrms, "usgsrain": run_usgsrain, "tune15": run_tune15, "tune_hourly": run_tune_hourly, "report": run_report}[sys.argv[1]]()

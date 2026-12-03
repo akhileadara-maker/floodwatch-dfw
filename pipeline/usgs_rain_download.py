@@ -31,6 +31,9 @@ def to_hourly_rain(s):
 
 
 def main():
+    # Be gentle: an earlier fast download got this computer temporarily blocked by
+    # USGS's firewall. One request per minute keeps us far below the limit.
+    usgs.POLITE_DELAY = 60
     series = usgs.find_series(P_PRECIP, BBOX)
     meta = pd.DataFrame([{"site_id": s["monitoring_location_id"], "begin": s["begin"], "end": s["end"],
                           "primary": s["primary"]} for s in series])

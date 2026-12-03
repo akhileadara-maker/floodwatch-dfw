@@ -1,0 +1,312 @@
+{
+ "model": "gradient boosting, 15-minute steps, 1-3 h, airport rain",
+ "warning_f": -0.05,
+ "event": {
+  "onsets": 24,
+  "hits": 18,
+  "misses": 6,
+  "false_alarms": 11,
+  "csi": 0.5143,
+  "median_lead_min": 30.0,
+  "mean_lead_min_when_warned": 44.2
+ },
+ "validation": {
+  "onsets": 321,
+  "hits": 253,
+  "misses": 68,
+  "false_alarms": 221,
+  "csi": 0.4668,
+  "median_lead_min": 30.0,
+  "mean_lead_min_when_warned": 39.1,
+  "false_alarms_per_gauge_year": 3.09
+ },
+ "validation_years": 1.83,
+ "gauges_scored": 38,
+ "round1_hourly_model_same_scoring": {
+  "event": {
+   "onsets": 24,
+   "hits": 20,
+   "misses": 4,
+   "false_alarms": 8,
+   "csi": 0.625,
+   "median_lead_min": 30.0,
+   "mean_lead_min_when_warned": 45.8
+  },
+  "validation": {
+   "onsets": 321,
+   "hits": 179,
+   "misses": 142,
+   "false_alarms": 135,
+   "csi": 0.3925,
+   "median_lead_min": 45.0,
+   "mean_lead_min_when_warned": 60.4
+  }
+ },
+ "crossings": {
+  "good_or_fair_whose_gauge_flooded": 166,
+  "warned": 80,
+  "lead_min_counts": {
+   "0.0": 86,
+   "15.0": 11,
+   "30.0": 25,
+   "45.0": 15,
+   "60.0": 7,
+   "120.0": 22
+  }
+ },
+ "strict_check": {
+  "validation": {
+   "onsets": 293,
+   "hits": 228,
+   "misses": 65,
+   "false_alarms": 198,
+   "csi": 0.4644,
+   "median_lead_min": 30.0,
+   "mean_lead_min_when_warned": 37.1
+  },
+  "test": {
+   "onsets": 23,
+   "hits": 14,
+   "misses": 9,
+   "false_alarms": 7,
+   "csi": 0.4667,
+   "median_lead_min": 30.0,
+   "mean_lead_min_when_warned": 37.5
+  }
+ },
+ "per_gauge_event": [
+  {
+   "site_id": "USGS-08044800",
+   "name": "Walnut Ck at Reno, TX",
+   "onsets": [
+    "2022-08-22 17:45:00+00:00"
+   ],
+   "leads_min": [
+    15.0
+   ],
+   "false_alarms": 2
+  },
+  {
+   "site_id": "USGS-08047050",
+   "name": "Marys Ck at Benbrook, TX",
+   "onsets": [
+    "2022-08-22 03:15:00+00:00",
+    "2022-08-22 14:30:00+00:00"
+   ],
+   "leads_min": [
+    15.0,
+    30.0
+   ],
+   "false_alarms": 1
+  },
+  {
+   "site_id": "USGS-08047500",
+   "name": "Clear Fk Trinity Rv at Ft Worth, TX",
+   "onsets": [
+    "2022-08-22 03:30:00+00:00",
+    "2022-08-22 14:45:00+00:00"
+   ],
+   "leads_min": [
+    15.0,
+    15.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-08048000",
+   "name": "W Fk Trinity Rv at Ft Worth, TX",
+   "onsets": [
+    "2022-08-22 17:00:00+00:00"
+   ],
+   "leads_min": [
+    45.0
+   ],
+   "false_alarms": 1
+  },
+  {
+   "site_id": "USGS-08048543",
+   "name": "W Fk Trinity Rv at Beach St, Ft Worth, TX",
+   "onsets": [
+    "2022-08-22 04:45:00+00:00",
+    "2022-08-22 15:30:00+00:00"
+   ],
+   "leads_min": [
+    45.0,
+    30.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-08048800",
+   "name": "Big Fossil Ck at Haltom City, TX",
+   "onsets": [
+    "2022-08-22 03:30:00+00:00",
+    "2022-08-22 14:15:00+00:00"
+   ],
+   "leads_min": [
+    30.0,
+    15.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-08048970",
+   "name": "Village Ck at Everman, TX",
+   "onsets": [
+    "2022-08-22 06:30:00+00:00"
+   ],
+   "leads_min": [
+    60.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-08049300",
+   "name": "W Fk Trinity Rv at Greenbelt Rd, Fort Worth, TX",
+   "onsets": [
+    "2022-08-22 19:00:00+00:00"
+   ],
+   "leads_min": [
+    120.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-08049500",
+   "name": "W Fk Trinity Rv at Grand Prairie, TX",
+   "onsets": [
+    "2022-08-22 16:15:00+00:00"
+   ],
+   "leads_min": [
+    0.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-0804956950",
+   "name": "Bear Ck at Shady Grove Rd, Grand Prairie, TX",
+   "onsets": [
+    "2022-08-22 07:00:00+00:00"
+   ],
+   "leads_min": [
+    60.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-08049700",
+   "name": "Walnut Ck nr Mansfield, TX",
+   "onsets": [
+    "2022-08-22 16:30:00+00:00"
+   ],
+   "leads_min": [
+    15.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-08050100",
+   "name": "Mountain Ck at Grand Prairie, TX",
+   "onsets": [
+    "2022-08-22 17:15:00+00:00"
+   ],
+   "leads_min": [
+    0.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-08053025",
+   "name": "Timber Ck at S. Edmonds Ln, Lewisville, TX",
+   "onsets": [],
+   "leads_min": [],
+   "false_alarms": 2
+  },
+  {
+   "site_id": "USGS-08053090",
+   "name": "Hutton Br at N Denton Dr at Carrollton, TX",
+   "onsets": [
+    "2022-08-22 04:00:00+00:00",
+    "2022-08-22 13:30:00+00:00"
+   ],
+   "leads_min": [
+    30.0,
+    180.0
+   ],
+   "false_alarms": 4
+  },
+  {
+   "site_id": "USGS-08056500",
+   "name": "Turtle Ck at Dallas, TX",
+   "onsets": [
+    "2022-08-21 20:30:00+00:00"
+   ],
+   "leads_min": [
+    0.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-08057000",
+   "name": "Trinity Rv at Dallas, TX",
+   "onsets": [
+    "2022-08-23 02:00:00+00:00"
+   ],
+   "leads_min": [
+    0.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-08057200",
+   "name": "White Rk Ck at Greenville Ave, Dallas, TX",
+   "onsets": [
+    "2022-08-22 06:15:00+00:00"
+   ],
+   "leads_min": [
+    30.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-08057300",
+   "name": "White Rk Ck at White Rk Lk, Dallas, TX",
+   "onsets": [
+    "2022-08-22 07:30:00+00:00"
+   ],
+   "leads_min": [
+    45.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-08057410",
+   "name": "Trinity Rv bl Dallas, TX",
+   "onsets": [
+    "2022-08-23 07:45:00+00:00"
+   ],
+   "leads_min": [
+    0.0
+   ],
+   "false_alarms": 0
+  },
+  {
+   "site_id": "USGS-08061480",
+   "name": "Squabble Ck at Shores Blvd nr Rockwall, TX",
+   "onsets": [],
+   "leads_min": [],
+   "false_alarms": 1
+  },
+  {
+   "site_id": "USGS-08062000",
+   "name": "E Fk Trinity Rv nr Crandall, TX",
+   "onsets": [
+    "2022-08-22 18:15:00+00:00"
+   ],
+   "leads_min": [
+    0.0
+   ],
+   "false_alarms": 0
+  }
+ ]
+}

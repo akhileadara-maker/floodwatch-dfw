@@ -30,9 +30,11 @@ if os.environ.get("USGS_API_KEY"):
 
 # Live prediction turns this off: "latest data" must never come from an old cache.
 USE_CACHE = True
+# Seconds to wait after every real (non-cached) request. Raised for slow, gentle downloads.
+POLITE_DELAY = 0.25
 
 
-def get_json(url, params=None, polite_delay=0.25):
+def get_json(url, params=None, polite_delay=None):
     """GET a URL and return parsed JSON, using the disk cache when possible."""
     req = requests.Request("GET", url, params=params).prepare()
     key = hashlib.sha1(req.url.encode()).hexdigest()
@@ -44,8 +46,10 @@ def get_json(url, params=None, polite_delay=0.25):
         try:
             r = SESSION.get(req.url, timeout=120)
         except requests.RequestException as e:
-            print(f"  network error {e!r}, retrying in 30s", flush=True)
-            time.sleep(30)
+            # Back off longer each time, so a blocked or overloaded server isn't hammered
+            wait = min(60 * (attempt + 1), 900)
+            print(f"  network error {type(e).__name__}, retrying in {wait}s", flush=True)
+            time.sleep(wait)
             continue
         if r.status_code == 429:
             # Without an API key, USGS allows 1,000 requests per hour (shared by
@@ -64,7 +68,7 @@ def get_json(url, params=None, polite_delay=0.25):
         data = r.json()
         if USE_CACHE:
             path.write_text(json.dumps(data))
-        time.sleep(polite_delay)  # be polite to a free public API
+        time.sleep(POLITE_DELAY if polite_delay is None else polite_delay)  # be polite to a free public API
         return data
     raise RuntimeError(f"Failed after retries: {req.url}")
 

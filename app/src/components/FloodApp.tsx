@@ -102,7 +102,7 @@ export default function FloodApp() {
     return () => clearInterval(id);
   }, []);
 
-  // Replay animation: one hour per 700 ms
+  // Replay animation: one 15-minute step per 250 ms
   useEffect(() => {
     if (!playing || !replay) return;
     const id = setInterval(() => {
@@ -113,7 +113,7 @@ export default function FloodApp() {
         }
         return f + 1;
       });
-    }, 700);
+    }, 250);
     return () => clearInterval(id);
   }, [playing, replay]);
 
@@ -227,7 +227,7 @@ export default function FloodApp() {
     setSignupMsg(d.ok ? t.signedUp(watched.size) : d.error);
   }
 
-  const rain = mode === "replay" && replay && current ? { grid: replay.grid, values: current.rain } : null;
+  const rain = mode === "replay" && replay && current && current.r >= 0 ? { grid: replay.grid, values: replay.rain[current.r] } : null;
 
   // ---- Route guide ----------------------------------------------------------
   const onMapClick = useCallback(

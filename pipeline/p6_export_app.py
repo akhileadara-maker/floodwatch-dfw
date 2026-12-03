@@ -57,35 +57,39 @@ def main():
     write_json("crossings.json", cj)
 
     # Replay: per hour, per gauge -> [state, stage, +1 h, +2 h, +3 h]
-    st = pd.read_parquet(PROCESSED / "event_states.parquet")
+    # Replay of the HEADLINE model (15-minute steps, p15_headline.py), one frame per
+    # 15 minutes. Radar rain is hourly, so each hourly grid is stored once and a
+    # frame points to the most recent COMPLETED hour (r = index, -1 = none).
+    st = pd.read_parquet(PROCESSED / "event_states15.parquet")
     st = st[(st.time >= REPLAY_START) & (st.time <= REPLAY_END)]
     times = sorted(st.time.unique())
-    frames = []
     mrms = np.load(PROCESSED / "mrms_event.npz")
     rain_t = pd.DatetimeIndex(pd.to_datetime(mrms["hour_end_utc"], utc=True))
     grid = mrms["rain_mm"][:, ::2, ::2]   # every 2nd cell: ~2 km, keeps the file small
+    used = sorted({int(i) for t in times for i in [rain_t.get_indexer([pd.Timestamp(t).floor("1h")])[0]] if i >= 0})
+    pos = {i: j for j, i in enumerate(used)}
+    rain_list = [np.clip(np.round(np.nan_to_num(grid[i])), 0, 255).astype(int).flatten().tolist() for i in used]
+    frames = []
     for t in times:
         s = st[st.time == t]
-        i = rain_t.get_indexer([pd.Timestamp(t)])[0]
-        rain = np.nan_to_num(grid[i]) if i >= 0 else np.zeros(grid.shape[1:])
+        i = rain_t.get_indexer([pd.Timestamp(t).floor("1h")])[0]
         frames.append({
             "t": pd.Timestamp(t).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "r": pos.get(int(i), -1),
             # g[site] = [state, level now, forecast +1 h, +2 h, +3 h]
             "g": {r.site_id: [int(r.state)] + [None if pd.isna(v) else round(float(v), 2)
-                                               for v in (r.stage, r.pred_1h, r.pred_2h, r.pred_3h)]
+                                               for v in (r.stage, r.p1, r.p2, r.p3)]
                   for r in s.itertuples()},
-            # rain in whole mm, row-major, north row first
-            "rain": np.clip(np.round(rain), 0, 255).astype(int).flatten().tolist(),
         })
     lat, lon = mrms["lat"][::2], mrms["lon"][::2]
     replay = {"grid": {"rows": int(grid.shape[1]), "cols": int(grid.shape[2]),
                        "north": float(lat.max()), "south": float(lat.min()),
                        "west": float(lon.min()), "east": float(lon.max())},
-              "frames": frames}
+              "step_minutes": 15, "rain": rain_list, "frames": frames}
     write_json("replay.json", replay, separators=(",", ":"))
 
-    summary = json.loads((OUTPUTS / "p5_backtest_summary.json").read_text())
-    write_json("metrics.json", summary)
+    write_json("metrics.json", {"headline": json.loads((OUTPUTS / "p15_headline.json").read_text()),
+                                "round1_hourly": json.loads((OUTPUTS / "p5_backtest_summary.json").read_text())})
     print(f"Wrote {len(gj)} gauges, {len(cj)} crossings, {len(frames)} replay frames to {APP_DATA}")
 
 
