@@ -1,0 +1,181 @@
+{
+ "validation_years": 1.83,
+ "nws_vs_p995": {
+  "gauges_with_nws_flood_stage": 14,
+  "sources": {
+   "NWS NWPS": 13,
+   "USGS metadata": 1
+  },
+  "results": [
+   {
+    "threshold": "99.5th percentile",
+    "split": "validation",
+    "hits": 49,
+    "misses": 27,
+    "false_alarms": 52,
+    "onsets": 76,
+    "csi": 0.3828,
+    "median_lead_h": 1.0,
+    "mean_lead_h_when_warned": 1.347
+   },
+   {
+    "threshold": "99.5th percentile",
+    "split": "test",
+    "hits": 9,
+    "misses": 2,
+    "false_alarms": 2,
+    "onsets": 11,
+    "csi": 0.6923,
+    "median_lead_h": 1.0,
+    "mean_lead_h_when_warned": 1.111
+   },
+   {
+    "threshold": "NWS flood stage",
+    "split": "validation",
+    "hits": 49,
+    "misses": 15,
+    "false_alarms": 13,
+    "onsets": 64,
+    "csi": 0.6364,
+    "median_lead_h": 1.0,
+    "mean_lead_h_when_warned": 1.612
+   },
+   {
+    "threshold": "NWS flood stage",
+    "split": "test",
+    "hits": 3,
+    "misses": 1,
+    "false_alarms": 1,
+    "onsets": 4,
+    "csi": 0.6,
+    "median_lead_h": 1.0,
+    "mean_lead_h_when_warned": 1.0
+   }
+  ]
+ },
+ "consecutive_hours": [
+  {
+   "n_consecutive": 1,
+   "split": "validation",
+   "hits": 171,
+   "misses": 136,
+   "false_alarms": 146,
+   "onsets": 307,
+   "csi": 0.3775,
+   "median_lead_h": 1.0,
+   "mean_lead_h_when_warned": 1.45,
+   "false_alarms_per_gauge_year": 2.0408151549942595
+  },
+  {
+   "n_consecutive": 1,
+   "split": "test",
+   "hits": 19,
+   "misses": 4,
+   "false_alarms": 9,
+   "onsets": 23,
+   "csi": 0.5938,
+   "median_lead_h": 1.0,
+   "mean_lead_h_when_warned": 1.211,
+   "false_alarms_per_gauge_year": null
+  },
+  {
+   "n_consecutive": 2,
+   "split": "validation",
+   "hits": 53,
+   "misses": 254,
+   "false_alarms": 28,
+   "onsets": 307,
+   "csi": 0.1582,
+   "median_lead_h": 1.0,
+   "mean_lead_h_when_warned": 1.434,
+   "false_alarms_per_gauge_year": 0.3913892078071183
+  },
+  {
+   "n_consecutive": 2,
+   "split": "test",
+   "hits": 3,
+   "misses": 20,
+   "false_alarms": 4,
+   "onsets": 23,
+   "csi": 0.1111,
+   "median_lead_h": 1.0,
+   "mean_lead_h_when_warned": 1.333,
+   "false_alarms_per_gauge_year": null
+  },
+  {
+   "n_consecutive": 3,
+   "split": "validation",
+   "hits": 13,
+   "misses": 294,
+   "false_alarms": 5,
+   "onsets": 307,
+   "csi": 0.0417,
+   "median_lead_h": 1.0,
+   "mean_lead_h_when_warned": 1.462,
+   "false_alarms_per_gauge_year": 0.06989092996555683
+  },
+  {
+   "n_consecutive": 3,
+   "split": "test",
+   "hits": 0,
+   "misses": 23,
+   "false_alarms": 1,
+   "onsets": 23,
+   "csi": 0.0,
+   "median_lead_h": null,
+   "mean_lead_h_when_warned": null,
+   "false_alarms_per_gauge_year": null
+  }
+ ],
+ "chosen_on_validation": {
+  "n_consecutive": 1,
+  "f": 0.0,
+  "validation": {
+   "n_consecutive": 1,
+   "f": 0.0,
+   "hits": 171,
+   "misses": 136,
+   "false_alarms": 146,
+   "onsets": 307,
+   "csi": 0.3775,
+   "median_lead_h": 1.0,
+   "mean_lead_h_when_warned": 1.45,
+   "false_alarms_per_gauge_year": 2.0408151549942595
+  },
+  "test": {
+   "hits": 19,
+   "misses": 4,
+   "false_alarms": 9,
+   "onsets": 23,
+   "csi": 0.5938,
+   "median_lead_h": 1.0,
+   "mean_lead_h_when_warned": 1.211,
+   "false_alarms_per_gauge_year": null
+  }
+ },
+ "round1_rule": {
+  "validation": {
+   "n_consecutive": 1,
+   "f": 0.0,
+   "hits": 171,
+   "misses": 136,
+   "false_alarms": 146,
+   "onsets": 307,
+   "csi": 0.3775,
+   "median_lead_h": 1.0,
+   "mean_lead_h_when_warned": 1.45,
+   "false_alarms_per_gauge_year": 2.0408151549942595
+  },
+  "test": {
+   "hits": 19,
+   "misses": 4,
+   "false_alarms": 9,
+   "onsets": 23,
+   "csi": 0.5938,
+   "median_lead_h": 1.0,
+   "mean_lead_h_when_warned": 1.211,
+   "false_alarms_per_gauge_year": null
+  }
+ },
+ "new_headline_rule": false
+}

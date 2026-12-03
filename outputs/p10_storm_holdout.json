@@ -1,0 +1,1187 @@
+{
+ "storms": [
+  {
+   "day": "2015-10-23",
+   "mean_airport_rain_in": 4.21
+  },
+  {
+   "day": "2015-11-27",
+   "mean_airport_rain_in": 3.88
+  },
+  {
+   "day": "2019-12-26",
+   "mean_airport_rain_in": 3.11
+  },
+  {
+   "day": "2019-12-01",
+   "mean_airport_rain_in": 2.84
+  },
+  {
+   "day": "2020-05-16",
+   "mean_airport_rain_in": 2.61
+  },
+  {
+   "day": "2024-04-20",
+   "mean_airport_rain_in": 2.55
+  }
+ ],
+ "exclude_days_each_side": 15,
+ "scored_days": [
+  -2,
+  4
+ ],
+ "per_storm": [
+  {
+   "storm": "2015-10-23",
+   "mean_airport_rain_in": 4.21,
+   "model": "Gradient boosting",
+   "flood_onsets": 22,
+   "warned_in_advance": 17,
+   "missed": 5,
+   "median_lead_h_when_warned": 2.0,
+   "mean_lead_h_all_onsets": 1.4090909090909092,
+   "false_alarms": 26,
+   "csi": 0.3541666666666667
+  },
+  {
+   "storm": "2015-10-23",
+   "mean_airport_rain_in": 4.21,
+   "model": "Linear",
+   "flood_onsets": 22,
+   "warned_in_advance": 17,
+   "missed": 5,
+   "median_lead_h_when_warned": 1.0,
+   "mean_lead_h_all_onsets": 1.0,
+   "false_alarms": 13,
+   "csi": 0.4857142857142857
+  },
+  {
+   "storm": "2015-10-23",
+   "mean_airport_rain_in": 4.21,
+   "model": "Persistence",
+   "flood_onsets": 22,
+   "warned_in_advance": 0,
+   "missed": 22,
+   "median_lead_h_when_warned": null,
+   "mean_lead_h_all_onsets": 0.0,
+   "false_alarms": 0,
+   "csi": 0.0
+  },
+  {
+   "storm": "2015-11-27",
+   "mean_airport_rain_in": 3.88,
+   "model": "Gradient boosting",
+   "flood_onsets": 52,
+   "warned_in_advance": 37,
+   "missed": 15,
+   "median_lead_h_when_warned": 1.0,
+   "mean_lead_h_all_onsets": 1.0769230769230769,
+   "false_alarms": 8,
+   "csi": 0.6166666666666667
+  },
+  {
+   "storm": "2015-11-27",
+   "mean_airport_rain_in": 3.88,
+   "model": "Linear",
+   "flood_onsets": 52,
+   "warned_in_advance": 30,
+   "missed": 22,
+   "median_lead_h_when_warned": 1.0,
+   "mean_lead_h_all_onsets": 0.75,
+   "false_alarms": 4,
+   "csi": 0.5357142857142857
+  },
+  {
+   "storm": "2015-11-27",
+   "mean_airport_rain_in": 3.88,
+   "model": "Persistence",
+   "flood_onsets": 52,
+   "warned_in_advance": 0,
+   "missed": 52,
+   "median_lead_h_when_warned": null,
+   "mean_lead_h_all_onsets": 0.0,
+   "false_alarms": 0,
+   "csi": 0.0
+  },
+  {
+   "storm": "2019-12-26",
+   "mean_airport_rain_in": 3.11,
+   "model": "Gradient boosting",
+   "flood_onsets": 1,
+   "warned_in_advance": 0,
+   "missed": 1,
+   "median_lead_h_when_warned": null,
+   "mean_lead_h_all_onsets": 0.0,
+   "false_alarms": 1,
+   "csi": 0.0
+  },
+  {
+   "storm": "2019-12-26",
+   "mean_airport_rain_in": 3.11,
+   "model": "Linear",
+   "flood_onsets": 1,
+   "warned_in_advance": 0,
+   "missed": 1,
+   "median_lead_h_when_warned": null,
+   "mean_lead_h_all_onsets": 0.0,
+   "false_alarms": 4,
+   "csi": 0.0
+  },
+  {
+   "storm": "2019-12-26",
+   "mean_airport_rain_in": 3.11,
+   "model": "Persistence",
+   "flood_onsets": 1,
+   "warned_in_advance": 0,
+   "missed": 1,
+   "median_lead_h_when_warned": null,
+   "mean_lead_h_all_onsets": 0.0,
+   "false_alarms": 0,
+   "csi": 0.0
+  },
+  {
+   "storm": "2019-12-01",
+   "mean_airport_rain_in": 2.84,
+   "model": "Gradient boosting",
+   "flood_onsets": 0,
+   "warned_in_advance": 0,
+   "missed": 0,
+   "median_lead_h_when_warned": null,
+   "mean_lead_h_all_onsets": null,
+   "false_alarms": 0,
+   "csi": null
+  },
+  {
+   "storm": "2019-12-01",
+   "mean_airport_rain_in": 2.84,
+   "model": "Linear",
+   "flood_onsets": 0,
+   "warned_in_advance": 0,
+   "missed": 0,
+   "median_lead_h_when_warned": null,
+   "mean_lead_h_all_onsets": null,
+   "false_alarms": 3,
+   "csi": 0.0
+  },
+  {
+   "storm": "2019-12-01",
+   "mean_airport_rain_in": 2.84,
+   "model": "Persistence",
+   "flood_onsets": 0,
+   "warned_in_advance": 0,
+   "missed": 0,
+   "median_lead_h_when_warned": null,
+   "mean_lead_h_all_onsets": null,
+   "false_alarms": 0,
+   "csi": null
+  },
+  {
+   "storm": "2020-05-16",
+   "mean_airport_rain_in": 2.61,
+   "model": "Gradient boosting",
+   "flood_onsets": 8,
+   "warned_in_advance": 6,
+   "missed": 2,
+   "median_lead_h_when_warned": 2.0,
+   "mean_lead_h_all_onsets": 1.375,
+   "false_alarms": 7,
+   "csi": 0.4
+  },
+  {
+   "storm": "2020-05-16",
+   "mean_airport_rain_in": 2.61,
+   "model": "Linear",
+   "flood_onsets": 8,
+   "warned_in_advance": 6,
+   "missed": 2,
+   "median_lead_h_when_warned": 1.5,
+   "mean_lead_h_all_onsets": 1.125,
+   "false_alarms": 5,
+   "csi": 0.46153846153846156
+  },
+  {
+   "storm": "2020-05-16",
+   "mean_airport_rain_in": 2.61,
+   "model": "Persistence",
+   "flood_onsets": 8,
+   "warned_in_advance": 0,
+   "missed": 8,
+   "median_lead_h_when_warned": null,
+   "mean_lead_h_all_onsets": 0.0,
+   "false_alarms": 0,
+   "csi": 0.0
+  },
+  {
+   "storm": "2024-04-20",
+   "mean_airport_rain_in": 2.55,
+   "model": "Gradient boosting",
+   "flood_onsets": 14,
+   "warned_in_advance": 10,
+   "missed": 4,
+   "median_lead_h_when_warned": 2.0,
+   "mean_lead_h_all_onsets": 1.5,
+   "false_alarms": 7,
+   "csi": 0.47619047619047616
+  },
+  {
+   "storm": "2024-04-20",
+   "mean_airport_rain_in": 2.55,
+   "model": "Linear",
+   "flood_onsets": 14,
+   "warned_in_advance": 12,
+   "missed": 2,
+   "median_lead_h_when_warned": 2.0,
+   "mean_lead_h_all_onsets": 1.5714285714285714,
+   "false_alarms": 6,
+   "csi": 0.6
+  },
+  {
+   "storm": "2024-04-20",
+   "mean_airport_rain_in": 2.55,
+   "model": "Persistence",
+   "flood_onsets": 14,
+   "warned_in_advance": 0,
+   "missed": 14,
+   "median_lead_h_when_warned": null,
+   "mean_lead_h_all_onsets": 0.0,
+   "false_alarms": 0,
+   "csi": 0.0
+  }
+ ],
+ "totals": [
+  {
+   "model": "Gradient boosting",
+   "flood_onsets": 97,
+   "warned_in_advance": 70,
+   "missed": 27,
+   "false_alarms": 49,
+   "csi": 0.4795
+  },
+  {
+   "model": "Linear",
+   "flood_onsets": 97,
+   "warned_in_advance": 65,
+   "missed": 32,
+   "false_alarms": 35,
+   "csi": 0.4924
+  },
+  {
+   "model": "Persistence",
+   "flood_onsets": 97,
+   "warned_in_advance": 0,
+   "missed": 97,
+   "false_alarms": 0,
+   "csi": 0.0
+  }
+ ],
+ "details": [
+  {
+   "storm": "2015-10-23",
+   "gbm_per_gauge": [
+    {
+     "site_id": "USGS-08044800",
+     "name": "Walnut Ck at Reno, TX",
+     "onsets": [],
+     "leads_h": [],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08047050",
+     "name": "Marys Ck at Benbrook, TX",
+     "onsets": [
+      "2015-10-24 02:00:00+00:00"
+     ],
+     "leads_h": [
+      1
+     ],
+     "false_alarms": 4
+    },
+    {
+     "site_id": "USGS-08047500",
+     "name": "Clear Fk Trinity Rv at Ft Worth, TX",
+     "onsets": [
+      "2015-10-23 07:00:00+00:00",
+      "2015-10-24 02:00:00+00:00"
+     ],
+     "leads_h": [
+      0,
+      0
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08048000",
+     "name": "W Fk Trinity Rv at Ft Worth, TX",
+     "onsets": [],
+     "leads_h": [],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08048543",
+     "name": "W Fk Trinity Rv at Beach St, Ft Worth, TX",
+     "onsets": [],
+     "leads_h": [],
+     "false_alarms": 2
+    },
+    {
+     "site_id": "USGS-08048800",
+     "name": "Big Fossil Ck at Haltom City, TX",
+     "onsets": [
+      "2015-10-23 09:00:00+00:00",
+      "2015-10-23 18:00:00+00:00"
+     ],
+     "leads_h": [
+      2,
+      2
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08048970",
+     "name": "Village Ck at Everman, TX",
+     "onsets": [
+      "2015-10-24 08:00:00+00:00"
+     ],
+     "leads_h": [
+      3
+     ],
+     "false_alarms": 4
+    },
+    {
+     "site_id": "USGS-08049300",
+     "name": "W Fk Trinity Rv at Greenbelt Rd, Fort Worth, TX",
+     "onsets": [],
+     "leads_h": [],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08049500",
+     "name": "W Fk Trinity Rv at Grand Prairie, TX",
+     "onsets": [
+      "2015-10-24 10:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-0804956950",
+     "name": "Bear Ck at Shady Grove Rd, Grand Prairie, TX",
+     "onsets": [
+      "2015-10-23 07:00:00+00:00"
+     ],
+     "leads_h": [
+      1
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08049700",
+     "name": "Walnut Ck nr Mansfield, TX",
+     "onsets": [
+      "2015-10-23 08:00:00+00:00",
+      "2015-10-23 18:00:00+00:00",
+      "2015-10-24 05:00:00+00:00"
+     ],
+     "leads_h": [
+      1,
+      1,
+      1
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08050100",
+     "name": "Mountain Ck at Grand Prairie, TX",
+     "onsets": [],
+     "leads_h": [],
+     "false_alarms": 2
+    },
+    {
+     "site_id": "USGS-08053009",
+     "name": "Indian Ck at FM 2281, Carrollton, TX",
+     "onsets": [
+      "2015-10-23 20:00:00+00:00",
+      "2015-10-24 07:00:00+00:00"
+     ],
+     "leads_h": [
+      3,
+      3
+     ],
+     "false_alarms": 2
+    },
+    {
+     "site_id": "USGS-08056500",
+     "name": "Turtle Ck at Dallas, TX",
+     "onsets": [
+      "2015-10-23 03:00:00+00:00",
+      "2015-10-24 03:00:00+00:00"
+     ],
+     "leads_h": [
+      0,
+      0
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08057000",
+     "name": "Trinity Rv at Dallas, TX",
+     "onsets": [
+      "2015-10-24 10:00:00+00:00"
+     ],
+     "leads_h": [
+      3
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08057200",
+     "name": "White Rk Ck at Greenville Ave, Dallas, TX",
+     "onsets": [
+      "2015-10-23 15:00:00+00:00",
+      "2015-10-24 04:00:00+00:00"
+     ],
+     "leads_h": [
+      0,
+      1
+     ],
+     "false_alarms": 2
+    },
+    {
+     "site_id": "USGS-08057300",
+     "name": "White Rk Ck at White Rk Lk, Dallas, TX",
+     "onsets": [
+      "2015-10-23 16:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08057410",
+     "name": "Trinity Rv bl Dallas, TX",
+     "onsets": [
+      "2015-10-24 16:00:00+00:00"
+     ],
+     "leads_h": [
+      3
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08061540",
+     "name": "Rowlett Ck nr Sachse, TX",
+     "onsets": [
+      "2015-10-23 16:00:00+00:00",
+      "2015-10-24 05:00:00+00:00"
+     ],
+     "leads_h": [
+      1,
+      1
+     ],
+     "false_alarms": 3
+    }
+   ]
+  },
+  {
+   "storm": "2015-11-27",
+   "gbm_per_gauge": [
+    {
+     "site_id": "USGS-08044500",
+     "name": "W Fk Trinity Rv nr Boyd, TX",
+     "onsets": [],
+     "leads_h": [],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08044800",
+     "name": "Walnut Ck at Reno, TX",
+     "onsets": [
+      "2015-11-27 04:00:00+00:00",
+      "2015-11-28 01:00:00+00:00",
+      "2015-11-29 13:00:00+00:00"
+     ],
+     "leads_h": [
+      2,
+      2,
+      1
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08045550",
+     "name": "WFk TrinityRv at White Settlement Rd,Fort Worth,TX",
+     "onsets": [
+      "2015-11-29 06:00:00+00:00"
+     ],
+     "leads_h": [
+      0
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08045995",
+     "name": "Clear Fork Trinity Rv at Kelly Rd nr Aledo, TX",
+     "onsets": [
+      "2015-11-27 08:00:00+00:00",
+      "2015-11-28 05:00:00+00:00"
+     ],
+     "leads_h": [
+      1,
+      1
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08047050",
+     "name": "Marys Ck at Benbrook, TX",
+     "onsets": [
+      "2015-11-27 02:00:00+00:00",
+      "2015-11-28 03:00:00+00:00"
+     ],
+     "leads_h": [
+      0,
+      0
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08047500",
+     "name": "Clear Fk Trinity Rv at Ft Worth, TX",
+     "onsets": [
+      "2015-11-27 03:00:00+00:00",
+      "2015-11-28 04:00:00+00:00",
+      "2015-11-29 19:00:00+00:00"
+     ],
+     "leads_h": [
+      0,
+      0,
+      1
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08048000",
+     "name": "W Fk Trinity Rv at Ft Worth, TX",
+     "onsets": [
+      "2015-11-27 06:00:00+00:00",
+      "2015-11-28 06:00:00+00:00"
+     ],
+     "leads_h": [
+      1,
+      0
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08048543",
+     "name": "W Fk Trinity Rv at Beach St, Ft Worth, TX",
+     "onsets": [
+      "2015-11-27 05:00:00+00:00",
+      "2015-11-28 05:00:00+00:00"
+     ],
+     "leads_h": [
+      1,
+      0
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08048800",
+     "name": "Big Fossil Ck at Haltom City, TX",
+     "onsets": [
+      "2015-11-27 04:00:00+00:00",
+      "2015-11-28 03:00:00+00:00",
+      "2015-11-29 19:00:00+00:00"
+     ],
+     "leads_h": [
+      1,
+      1,
+      2
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08048970",
+     "name": "Village Ck at Everman, TX",
+     "onsets": [
+      "2015-11-27 06:00:00+00:00",
+      "2015-11-28 06:00:00+00:00",
+      "2015-11-29 18:00:00+00:00"
+     ],
+     "leads_h": [
+      1,
+      3,
+      3
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08049300",
+     "name": "W Fk Trinity Rv at Greenbelt Rd, Fort Worth, TX",
+     "onsets": [
+      "2015-11-27 11:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08049500",
+     "name": "W Fk Trinity Rv at Grand Prairie, TX",
+     "onsets": [
+      "2015-11-27 13:00:00+00:00"
+     ],
+     "leads_h": [
+      1
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-0804956950",
+     "name": "Bear Ck at Shady Grove Rd, Grand Prairie, TX",
+     "onsets": [
+      "2015-11-27 06:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08049700",
+     "name": "Walnut Ck nr Mansfield, TX",
+     "onsets": [
+      "2015-11-27 06:00:00+00:00",
+      "2015-11-29 20:00:00+00:00"
+     ],
+     "leads_h": [
+      0,
+      0
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08050100",
+     "name": "Mountain Ck at Grand Prairie, TX",
+     "onsets": [
+      "2015-11-27 11:00:00+00:00",
+      "2015-11-28 09:00:00+00:00",
+      "2015-11-30 01:00:00+00:00"
+     ],
+     "leads_h": [
+      1,
+      1,
+      1
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08052780",
+     "name": "Hickory Ck at Denton, TX",
+     "onsets": [
+      "2015-11-27 08:00:00+00:00",
+      "2015-11-29 18:00:00+00:00"
+     ],
+     "leads_h": [
+      1,
+      2
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08053009",
+     "name": "Indian Ck at FM 2281, Carrollton, TX",
+     "onsets": [
+      "2015-11-27 06:00:00+00:00",
+      "2015-11-28 03:00:00+00:00"
+     ],
+     "leads_h": [
+      2,
+      2
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08053500",
+     "name": "Denton Ck nr Justin, TX",
+     "onsets": [
+      "2015-11-27 11:00:00+00:00",
+      "2015-11-28 02:00:00+00:00",
+      "2015-11-29 12:00:00+00:00"
+     ],
+     "leads_h": [
+      1,
+      1,
+      2
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08055000",
+     "name": "Denton Ck nr Grapevine, TX",
+     "onsets": [
+      "2015-11-27 07:00:00+00:00"
+     ],
+     "leads_h": [
+      0
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08055500",
+     "name": "Elm Fk Trinity Rv nr Carrollton, TX",
+     "onsets": [
+      "2015-11-27 11:00:00+00:00"
+     ],
+     "leads_h": [
+      0
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08055560",
+     "name": "Elm Fk Trinity Rv at Spur 348, Irving, TX",
+     "onsets": [
+      "2015-11-27 14:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08056500",
+     "name": "Turtle Ck at Dallas, TX",
+     "onsets": [
+      "2015-11-27 04:00:00+00:00",
+      "2015-11-28 04:00:00+00:00"
+     ],
+     "leads_h": [
+      1,
+      0
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08057000",
+     "name": "Trinity Rv at Dallas, TX",
+     "onsets": [
+      "2015-11-27 17:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08057200",
+     "name": "White Rk Ck at Greenville Ave, Dallas, TX",
+     "onsets": [
+      "2015-11-27 04:00:00+00:00",
+      "2015-11-28 04:00:00+00:00"
+     ],
+     "leads_h": [
+      0,
+      1
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08057300",
+     "name": "White Rk Ck at White Rk Lk, Dallas, TX",
+     "onsets": [
+      "2015-11-27 08:00:00+00:00"
+     ],
+     "leads_h": [
+      1
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08057410",
+     "name": "Trinity Rv bl Dallas, TX",
+     "onsets": [
+      "2015-11-27 21:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08059590",
+     "name": "Wilson Ck Dws of Hwy 75 at McKinney, TX",
+     "onsets": [
+      "2015-11-27 06:00:00+00:00",
+      "2015-11-29 19:00:00+00:00"
+     ],
+     "leads_h": [
+      0,
+      3
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08061540",
+     "name": "Rowlett Ck nr Sachse, TX",
+     "onsets": [
+      "2015-11-27 06:00:00+00:00"
+     ],
+     "leads_h": [
+      0
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08061551",
+     "name": "E Fk Trinity Rv blw Lk Ray Hubbard nr Forney, TX",
+     "onsets": [
+      "2015-11-27 15:00:00+00:00"
+     ],
+     "leads_h": [
+      1
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08061750",
+     "name": "E Fk Trinity Rv nr Forney, TX",
+     "onsets": [
+      "2015-11-27 15:00:00+00:00"
+     ],
+     "leads_h": [
+      1
+     ],
+     "false_alarms": 2
+    },
+    {
+     "site_id": "USGS-08062000",
+     "name": "E Fk Trinity Rv nr Crandall, TX",
+     "onsets": [
+      "2015-11-28 08:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 0
+    }
+   ]
+  },
+  {
+   "storm": "2019-12-26",
+   "gbm_per_gauge": [
+    {
+     "site_id": "USGS-08053090",
+     "name": "Hutton Br at N Denton Dr at Carrollton, TX",
+     "onsets": [],
+     "leads_h": [],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08056500",
+     "name": "Turtle Ck at Dallas, TX",
+     "onsets": [
+      "2019-12-28 22:00:00+00:00"
+     ],
+     "leads_h": [
+      0
+     ],
+     "false_alarms": 0
+    }
+   ]
+  },
+  {
+   "storm": "2019-12-01",
+   "gbm_per_gauge": []
+  },
+  {
+   "storm": "2020-05-16",
+   "gbm_per_gauge": [
+    {
+     "site_id": "USGS-08044800",
+     "name": "Walnut Ck at Reno, TX",
+     "onsets": [],
+     "leads_h": [],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08047050",
+     "name": "Marys Ck at Benbrook, TX",
+     "onsets": [],
+     "leads_h": [],
+     "false_alarms": 2
+    },
+    {
+     "site_id": "USGS-08048800",
+     "name": "Big Fossil Ck at Haltom City, TX",
+     "onsets": [
+      "2020-05-16 16:00:00+00:00"
+     ],
+     "leads_h": [
+      1
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08048970",
+     "name": "Village Ck at Everman, TX",
+     "onsets": [],
+     "leads_h": [],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-0804956950",
+     "name": "Bear Ck at Shady Grove Rd, Grand Prairie, TX",
+     "onsets": [
+      "2020-05-16 19:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08049700",
+     "name": "Walnut Ck nr Mansfield, TX",
+     "onsets": [],
+     "leads_h": [],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08050100",
+     "name": "Mountain Ck at Grand Prairie, TX",
+     "onsets": [
+      "2020-05-16 20:00:00+00:00"
+     ],
+     "leads_h": [
+      1
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08052780",
+     "name": "Hickory Ck at Denton, TX",
+     "onsets": [
+      "2020-05-17 00:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08053009",
+     "name": "Indian Ck at FM 2281, Carrollton, TX",
+     "onsets": [],
+     "leads_h": [],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08053090",
+     "name": "Hutton Br at N Denton Dr at Carrollton, TX",
+     "onsets": [
+      "2020-05-16 19:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08056500",
+     "name": "Turtle Ck at Dallas, TX",
+     "onsets": [
+      "2020-05-16 20:00:00+00:00"
+     ],
+     "leads_h": [
+      3
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08057200",
+     "name": "White Rk Ck at Greenville Ave, Dallas, TX",
+     "onsets": [
+      "2020-05-16 21:00:00+00:00"
+     ],
+     "leads_h": [
+      0
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08061480",
+     "name": "Squabble Ck at Shores Blvd nr Rockwall, TX",
+     "onsets": [
+      "2020-05-16 19:00:00+00:00"
+     ],
+     "leads_h": [
+      0
+     ],
+     "false_alarms": 0
+    }
+   ]
+  },
+  {
+   "storm": "2024-04-20",
+   "gbm_per_gauge": [
+    {
+     "site_id": "USGS-08047050",
+     "name": "Marys Ck at Benbrook, TX",
+     "onsets": [
+      "2024-04-20 15:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08047500",
+     "name": "Clear Fk Trinity Rv at Ft Worth, TX",
+     "onsets": [
+      "2024-04-20 15:00:00+00:00",
+      "2024-04-20 22:00:00+00:00"
+     ],
+     "leads_h": [
+      0,
+      0
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08048800",
+     "name": "Big Fossil Ck at Haltom City, TX",
+     "onsets": [
+      "2024-04-20 21:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08048922",
+     "name": "Deer Ck at IH-35W nr Crowley, TX",
+     "onsets": [
+      "2024-04-20 22:00:00+00:00"
+     ],
+     "leads_h": [
+      3
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08048970",
+     "name": "Village Ck at Everman, TX",
+     "onsets": [
+      "2024-04-20 23:00:00+00:00"
+     ],
+     "leads_h": [
+      3
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-0804956950",
+     "name": "Bear Ck at Shady Grove Rd, Grand Prairie, TX",
+     "onsets": [
+      "2024-04-20 23:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08050100",
+     "name": "Mountain Ck at Grand Prairie, TX",
+     "onsets": [
+      "2024-04-21 08:00:00+00:00"
+     ],
+     "leads_h": [
+      0
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08053025",
+     "name": "Timber Ck at S. Edmonds Ln, Lewisville, TX",
+     "onsets": [
+      "2024-04-20 23:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08056500",
+     "name": "Turtle Ck at Dallas, TX",
+     "onsets": [
+      "2024-04-20 13:00:00+00:00"
+     ],
+     "leads_h": [
+      0
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08057200",
+     "name": "White Rk Ck at Greenville Ave, Dallas, TX",
+     "onsets": [],
+     "leads_h": [],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08057300",
+     "name": "White Rk Ck at White Rk Lk, Dallas, TX",
+     "onsets": [
+      "2024-04-21 02:00:00+00:00"
+     ],
+     "leads_h": [
+      1
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08061480",
+     "name": "Squabble Ck at Shores Blvd nr Rockwall, TX",
+     "onsets": [
+      "2024-04-20 14:00:00+00:00"
+     ],
+     "leads_h": [
+      1
+     ],
+     "false_alarms": 0
+    },
+    {
+     "site_id": "USGS-08061551",
+     "name": "E Fk Trinity Rv blw Lk Ray Hubbard nr Forney, TX",
+     "onsets": [
+      "2024-04-21 02:00:00+00:00"
+     ],
+     "leads_h": [
+      2
+     ],
+     "false_alarms": 1
+    },
+    {
+     "site_id": "USGS-08061750",
+     "name": "E Fk Trinity Rv nr Forney, TX",
+     "onsets": [
+      "2024-04-21 03:00:00+00:00"
+     ],
+     "leads_h": [
+      3
+     ],
+     "false_alarms": 1
+    }
+   ]
+  }
+ ]
+}

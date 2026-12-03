@@ -1,0 +1,15 @@
+site_id,name,nws_flood_stage_ft,source,p995_threshold_ft,action_stage_ft,99.5th percentile|validation|onsets,99.5th percentile|validation|hits,99.5th percentile|test|onsets,99.5th percentile|test|hits,NWS flood stage|validation|onsets,NWS flood stage|validation|hits,NWS flood stage|test|onsets,NWS flood stage|test|hits
+USGS-08044500,"W Fk Trinity Rv nr Boyd, TX",16.0,NWS NWPS,18.94,14.0,1.0,1.0,0.0,0.0,7.0,7.0,0.0,0.0
+USGS-08047050,"Marys Ck at Benbrook, TX",14.0,NWS NWPS,2.58,13.0,7.0,4.0,1.0,1.0,0.0,0.0,0.0,0.0
+USGS-08047500,"Clear Fk Trinity Rv at Ft Worth, TX",20.0,NWS NWPS,10.98,18.0,13.0,8.0,2.0,0.0,0.0,0.0,0.0,0.0
+USGS-08048000,"W Fk Trinity Rv at Ft Worth, TX",8.0,NWS NWPS,5.48,7.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0
+USGS-08048970,"Village Ck at Everman, TX",19.0,NWS NWPS,8.34,18.0,9.0,9.0,1.0,1.0,3.0,2.0,0.0,0.0
+USGS-08049500,"W Fk Trinity Rv at Grand Prairie, TX",27.0,NWS NWPS,24.22,25.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0
+USGS-08049700,"Walnut Ck nr Mansfield, TX",19.0,NWS NWPS,16.77,16.0,4.0,2.0,1.0,1.0,3.0,0.0,1.0,0.0
+USGS-08053500,"Denton Ck nr Justin, TX",10.0,NWS NWPS,13.54,9.0,5.0,3.0,0.0,0.0,15.0,13.0,0.0,0.0
+USGS-08055500,"Elm Fk Trinity Rv nr Carrollton, TX",9.0,NWS NWPS,9.91,8.0,1.0,1.0,0.0,0.0,2.0,2.0,0.0,0.0
+USGS-08057000,"Trinity Rv at Dallas, TX",30.0,NWS NWPS,38.0,29.0,0.0,0.0,1.0,1.0,13.0,13.0,1.0,1.0
+USGS-08057200,"White Rk Ck at Greenville Ave, Dallas, TX",84.0,NWS NWPS,83.23,78.0,21.0,10.0,1.0,1.0,17.0,9.0,1.0,1.0
+USGS-08057410,"Trinity Rv bl Dallas, TX",30.0,USGS metadata,27.67,,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0
+USGS-08061540,"Rowlett Ck nr Sachse, TX",24.0,NWS NWPS,18.76,23.0,14.0,10.0,0.0,0.0,4.0,3.0,0.0,0.0
+USGS-08062000,"E Fk Trinity Rv nr Crandall, TX",18.0,NWS NWPS,16.74,16.0,1.0,1.0,1.0,1.0,0.0,0.0,1.0,1.0
