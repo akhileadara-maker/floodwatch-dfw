@@ -1,0 +1,31 @@
+site_id,name,drainage_area_sqmi,nws_flood_stage_ft,flood_stage_source,nws_lid,readings,expected,max_gap_h,last_reading,peak_ft,peak_time,status,above_flood_stage
+USGS-08150000,"Llano Rv nr Junction, TX",1854.0,16.0,NWS NWPS,JNCT2,1728,576,0.08,2025-07-07T23:55Z,3.25,2025-07-05T04:35Z,kept reporting,False
+USGS-08178980,"Medina Rv abv English Crsg nr Pipe Creek, TX",472.0,,none,MEPT2,576,576,0.25,2025-07-07T23:45Z,15.82,2025-07-05T03:00Z,kept reporting,False
+USGS-08197936,"Sabinal Rv bl Mill Ck nr Vanderpool, TX",55.8,,none,SRMT2,515,576,1.5,2025-07-07T22:45Z,8.72,2025-07-04T18:30Z,kept reporting,False
+USGS-08166250,"Guadalupe Rv nr Center Point, TX",553.0,,none,GCTT2,254,576,79.75,2025-07-07T23:45Z,39.61,2025-07-04T12:30Z,gap during event,False
+USGS-08178871,"W Prong Medina Rv at Carpenter Ck Rd nr Medina, TX",25.2,,none,WPMT2,1725,576,0.17,2025-07-07T23:55Z,3.31,2025-07-04T17:25Z,kept reporting,False
+USGS-08194840,"Frio Rv at Leakey, TX",234.0,,none,FILT2,1728,576,0.08,2025-07-07T23:55Z,10.67,2025-07-04T19:25Z,kept reporting,False
+USGS-08183978,"Cibolo Ck at Specht Rd nr Bulverde, TX",162.0,,none,BVST2,576,576,0.25,2025-07-07T23:45Z,6.71,2025-07-05T18:45Z,kept reporting,False
+USGS-08167000,"Guadalupe Rv at Comfort, TX",839.0,21.0,NWS NWPS,COMT2,574,576,0.5,2025-07-07T23:45Z,34.76,2025-07-04T15:45Z,kept reporting,True
+USGS-08178638,"W Elm Ck at Encino Rio at San Antonio, TX",1.7,,none,WEET2,576,576,0.25,2025-07-07T23:45Z,1.12,2025-07-05T18:30Z,kept reporting,False
+USGS-08152000,"Sandy Ck nr Kingsland, TX",346.0,12.0,NWS NWPS,KNLT2,1724,576,0.25,2025-07-07T23:55Z,11.2,2025-07-05T06:10Z,kept reporting,False
+USGS-08165500,"Guadalupe Rv at Hunt, TX",288.0,10.0,NWS NWPS,HNTT2,1309,576,34.42,2025-07-07T23:55Z,37.52,2025-07-04T10:10Z,gap during event,True
+USGS-08180586,"San Geronimo Ck nr Helotes, TX",31.1,,none,,576,576,0.25,2025-07-07T23:45Z,2.43,2025-07-04T15:45Z,kept reporting,False
+USGS-08165300,"N Fk Guadalupe Rv nr Hunt, TX",169.0,,none,HNFT2,576,576,0.25,2025-07-07T23:45Z,21.2,2025-07-04T10:30Z,kept reporting,False
+USGS-08170800,"Blanco Rv at Crabapple Rd nr Blanco, TX",53.3,7.0,NWS NWPS,BAPT2,1728,576,0.08,2025-07-07T23:55Z,1.27,2025-07-04T20:15Z,kept reporting,False
+USGS-08148500,"N Llano Rv nr Junction, TX",914.0,21.0,NWS NWPS,JCTT2,576,576,0.25,2025-07-07T23:45Z,10.25,2025-07-07T23:45Z,kept reporting,False
+USGS-08183900,"Cibolo Ck nr Boerne, TX",68.4,,none,CICT2,576,576,0.25,2025-07-07T23:45Z,4.31,2025-07-04T19:45Z,kept reporting,False
+USGS-08166000,"Johnson Ck nr Ingram, TX",114.0,,none,JCIT2,803,576,77.17,2025-07-07T23:55Z,12.54,2025-07-04T11:05Z,gap during event,False
+USGS-08184050,"Cibolo Ck at Smithson Valley Rd nr Bulverde, TX",203.0,,none,CSVT2,0,576,,,,,no data during event,False
+USGS-08152900,"Pedernales Rv nr Fredericksburg, TX",369.0,22.0,NWS NWPS,FRBT2,1728,576,0.08,2025-07-07T23:55Z,14.8,2025-07-04T23:00Z,kept reporting,False
+USGS-08166700,"Cypress Ck at Saur Farm nr Comfort, TX",,,none,,576,576,0.25,2025-07-07T23:45Z,8.81,2025-07-04T17:45Z,kept reporting,False
+USGS-08178861,"N Prong Medina Rv at Brewington Ck nr Medina, TX",91.1,,none,NPBT2,1728,576,0.08,2025-07-07T23:55Z,11.82,2025-07-04T10:25Z,kept reporting,False
+USGS-08167200,"Guadalupe Rv at FM 474 nr Bergheim, TX",1103.0,,none,GUBT2,1728,576,0.08,2025-07-07T23:55Z,50.33,2025-07-05T00:10Z,kept reporting,False
+USGS-08170860,"Blanco Rv at Blanco, TX",,,none,,576,576,0.25,2025-07-07T23:45Z,12.94,2025-07-04T23:00Z,kept reporting,False
+USGS-08149900,"S Llano Rv at Flat Rock Ln at Junction, TX",879.0,,none,,573,576,0.5,2025-07-07T23:45Z,3.36,2025-07-05T00:15Z,kept reporting,False
+USGS-08178880,"Medina Rv at Bandera, TX",328.0,13.0,NWS NWPS,BDAT2,565,576,1.25,2025-07-07T23:45Z,16.86,2025-07-05T00:15Z,kept reporting,True
+USGS-0817887350,"Medina Rv at Patterson Rd at Medina, TX",227.0,,none,MERT2,1728,576,0.08,2025-07-07T23:55Z,15.76,2025-07-04T18:25Z,kept reporting,False
+USGS-08178585,"Salado Ck at Wilderness Rd, San Antonio, TX",22.1,,none,BSWT2,576,576,0.25,2025-07-07T23:45Z,0.03,2025-07-02T00:00Z,kept reporting,False
+USGS-08166200,"Guadalupe Rv at Kerrville, TX",510.0,9.0,NWS NWPS,KRRT2,447,576,29.75,2025-07-07T23:45Z,34.29,2025-07-04T11:30Z,gap during event,True
+USGS-08197970,"Sabinal Rv at Utopia, TX",130.0,,none,SBUT2,1728,576,0.08,2025-07-07T23:55Z,6.96,2025-07-04T22:15Z,kept reporting,False
+USGS-08166140,"Guadalupe Rv abv Bear Ck at Kerrville, TX",494.0,,none,GRHT2,617,576,0.25,2025-07-07T23:55Z,34.4,2025-07-04T11:30Z,kept reporting,False

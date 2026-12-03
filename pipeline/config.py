@@ -14,8 +14,24 @@ APP_DATA = ROOT / "app" / "public" / "data"  # JSON the web app reads
 for p in (RAW, PROCESSED, OUTPUTS, APP_DATA):
     p.mkdir(parents=True, exist_ok=True)
 
-# DFW bounding box: (min lon, min lat, max lon, max lat)
-BBOX = (-97.6, 32.5, -96.4, 33.2)
+# Regions. A region is just a bounding box (min lon, min lat, max lon, max lat)
+# plus which state's airport-weather-station list to search for rain gauges.
+# The model is TRAINED only on "dfw". The others are used to test the DFW-trained
+# model, unchanged, on floods somewhere else (Round 2, item 1).
+REGIONS = {
+    "dfw": {"name": "Dallas-Fort Worth, TX", "bbox": (-97.6, 32.5, -96.4, 33.2),
+            "asos_network": "TX_ASOS", "tz": "America/Chicago"},
+    # July 4, 2025: Guadalupe River / Kerr County flash flood (Texas Hill Country)
+    "kerr": {"name": "Kerr County / Guadalupe River, TX", "bbox": (-99.9, 29.6, -98.4, 30.6),
+             "asos_network": "TX_ASOS", "tz": "America/Chicago",
+             "event": ("2025-07-02T00:00:00Z", "2025-07-08T00:00:00Z")},
+    # Aug 9-10, 2025: Milwaukee, Wisconsin flash flood
+    "milwaukee": {"name": "Milwaukee, WI", "bbox": (-88.4, 42.8, -87.8, 43.3),
+                  "asos_network": "WI_ASOS", "tz": "America/Chicago",
+                  "event": ("2025-08-08T00:00:00Z", "2025-08-13T00:00:00Z")},
+}
+REGION = "dfw"                      # the region the model is trained on
+BBOX = REGIONS[REGION]["bbox"]
 
 # USGS Water Data OGC API (the new API; waterservices.usgs.gov is retiring)
 USGS_API = "https://api.waterdata.usgs.gov/ogcapi/v1"

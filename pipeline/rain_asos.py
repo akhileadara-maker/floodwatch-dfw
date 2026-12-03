@@ -19,22 +19,23 @@ import requests
 
 from config import BBOX, RAW, USER_AGENT
 
-IEM_NETWORK = "https://mesonet.agron.iastate.edu/geojson/network/TX_ASOS.geojson"
+IEM_NETWORK = "https://mesonet.agron.iastate.edu/geojson/network/{network}.geojson"
 IEM_ASOS = "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py"
 CACHE = RAW / "asos"
 CACHE.mkdir(parents=True, exist_ok=True)
 
 
-def stations():
-    """ASOS stations inside the DFW box, as a table with site_id/name/lon/lat."""
-    path = CACHE / "stations.csv"
+def stations(network="TX_ASOS", bbox=BBOX, cache_name="stations.csv"):
+    """ASOS stations inside a box (default: DFW), as a table with site_id/name/lon/lat."""
+    path = CACHE / cache_name
     if path.exists():
         return pd.read_csv(path)
-    d = requests.get(IEM_NETWORK, timeout=60, headers={"User-Agent": USER_AGENT}).json()
+    d = requests.get(IEM_NETWORK.format(network=network), timeout=60,
+                     headers={"User-Agent": USER_AGENT}).json()
     rows = []
     for f in d["features"]:
         lon, lat = f["geometry"]["coordinates"]
-        if BBOX[0] <= lon <= BBOX[2] and BBOX[1] <= lat <= BBOX[3]:
+        if bbox[0] <= lon <= bbox[2] and bbox[1] <= lat <= bbox[3]:
             rows.append({"site_id": f["properties"]["sid"], "name": f["properties"]["sname"],
                          "lon": lon, "lat": lat})
     df = pd.DataFrame(rows)

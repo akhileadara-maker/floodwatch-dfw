@@ -1,0 +1,334 @@
+{
+ "region": "Milwaukee, WI",
+ "bbox": [
+  -88.4,
+  42.8,
+  -87.8,
+  43.3
+ ],
+ "event_utc": [
+  "2025-08-08 00:00:00+00:00",
+  "2025-08-13 00:00:00+00:00"
+ ],
+ "downloaded_from_utc": "2025-07-31 00:00:00+00:00",
+ "stream_gauges": 21,
+ "gauges_with_event_data": 20,
+ "gauges_with_nws_flood_stage": 9,
+ "flood_stage_sources": {
+  "none": 12,
+  "NWS NWPS": 9
+ },
+ "datum_check": [
+  {
+   "site_id": "USGS-04086600",
+   "crest_time": "2025-08-12 00:15:00+00:00",
+   "nws_crest_ft": 12.91,
+   "usgs_peak_within_3h_ft": 12.88,
+   "difference_within_3h_ft": -0.03,
+   "usgs_event_peak_ft": 12.88,
+   "difference_event_peak_ft": -0.03
+  },
+  {
+   "site_id": "USGS-04087220",
+   "crest_time": "2025-08-10 21:15:00+00:00",
+   "nws_crest_ft": 11.71,
+   "usgs_peak_within_3h_ft": 11.71,
+   "difference_within_3h_ft": 0.0,
+   "usgs_event_peak_ft": 11.71,
+   "difference_event_peak_ft": 0.0
+  },
+  {
+   "site_id": "USGS-04087159",
+   "crest_time": "2025-08-10 08:00:00+00:00",
+   "nws_crest_ft": 17.19,
+   "usgs_peak_within_3h_ft": 17.2,
+   "difference_within_3h_ft": 0.01,
+   "usgs_event_peak_ft": 17.2,
+   "difference_event_peak_ft": 0.01
+  },
+  {
+   "site_id": "USGS-04087000",
+   "crest_time": "2025-08-10 10:15:00+00:00",
+   "nws_crest_ft": 11.2,
+   "usgs_peak_within_3h_ft": 11.2,
+   "difference_within_3h_ft": 0.0,
+   "usgs_event_peak_ft": 11.2,
+   "difference_event_peak_ft": 0.0
+  },
+  {
+   "site_id": "USGS-04087030",
+   "crest_time": "2025-08-10 07:00:00+00:00",
+   "nws_crest_ft": 8.52,
+   "usgs_peak_within_3h_ft": 8.55,
+   "difference_within_3h_ft": 0.03,
+   "usgs_event_peak_ft": 8.55,
+   "difference_event_peak_ft": 0.03
+  },
+  {
+   "site_id": "USGS-04087204",
+   "crest_time": "2025-08-10 06:30:00+00:00",
+   "nws_crest_ft": 10.52,
+   "usgs_peak_within_3h_ft": 10.52,
+   "difference_within_3h_ft": 0.0,
+   "usgs_event_peak_ft": 10.52,
+   "difference_event_peak_ft": 0.0
+  },
+  {
+   "site_id": "USGS-05543830",
+   "crest_time": "2025-08-11 23:15:00+00:00",
+   "nws_crest_ft": 8.62,
+   "usgs_peak_within_3h_ft": 8.62,
+   "difference_within_3h_ft": 0.0,
+   "usgs_event_peak_ft": 8.62,
+   "difference_event_peak_ft": 0.0
+  },
+  {
+   "site_id": "USGS-04087120",
+   "crest_time": "2025-08-10 07:15:00+00:00",
+   "nws_crest_ft": 14.54,
+   "usgs_peak_within_3h_ft": 14.54,
+   "difference_within_3h_ft": 0.0,
+   "usgs_event_peak_ft": 14.54,
+   "difference_event_peak_ft": 0.0
+  }
+ ],
+ "gauge_status_counts": {
+  "kept reporting": 18,
+  "gap during event": 2,
+  "no data during event": 1
+ },
+ "gauges_scored_for_warnings": 9,
+ "rain_stations": [
+  "57C",
+  "BUU",
+  "ENW",
+  "ETB",
+  "FLD",
+  "MKE",
+  "MWC",
+  "RAC",
+  "RYV",
+  "SBM",
+  "UES",
+  "UNU"
+ ],
+ "rain_event_totals_in": {
+  "57C": 0.01,
+  "BUU": 0.91,
+  "ENW": 0.0,
+  "ETB": 4.74,
+  "FLD": 1.37,
+  "MKE": 7.99,
+  "MWC": 7.76,
+  "RAC": 1.95,
+  "RYV": null,
+  "SBM": 2.04,
+  "UES": 3.7,
+  "UNU": 0.82
+ },
+ "rain_values_over_4in_per_h_removed": 0,
+ "warnings": [
+  {
+   "model": "Gradient boosting",
+   "flood_onsets": 10,
+   "warned_in_advance": 9,
+   "missed": 1,
+   "median_lead_h_when_warned": 1.0,
+   "mean_lead_h_all_onsets": 1.6,
+   "false_alarms": 3
+  },
+  {
+   "model": "Gradient boosting (pre-2022 data only)",
+   "flood_onsets": 10,
+   "warned_in_advance": 9,
+   "missed": 1,
+   "median_lead_h_when_warned": 1.0,
+   "mean_lead_h_all_onsets": 1.5,
+   "false_alarms": 3
+  },
+  {
+   "model": "Linear",
+   "flood_onsets": 10,
+   "warned_in_advance": 8,
+   "missed": 2,
+   "median_lead_h_when_warned": 1.5,
+   "mean_lead_h_all_onsets": 1.4,
+   "false_alarms": 5
+  },
+  {
+   "model": "Persistence",
+   "flood_onsets": 10,
+   "warned_in_advance": 0,
+   "missed": 10,
+   "median_lead_h_when_warned": null,
+   "mean_lead_h_all_onsets": 0.0,
+   "false_alarms": 0
+  }
+ ],
+ "gbm_per_gauge": [
+  {
+   "site_id": "USGS-04086600",
+   "name": "MILWAUKEE RIVER NEAR CEDARBURG, WI",
+   "onsets_utc": [
+    "2025-08-10 21:00:00+00:00"
+   ],
+   "leads_h": [
+    1
+   ],
+   "false_alarms": 0,
+   "readings_in_3h_to_1h_before_each_onset": [
+    8
+   ]
+  },
+  {
+   "site_id": "USGS-04087000",
+   "name": "MILWAUKEE RIVER AT MILWAUKEE, WI",
+   "onsets_utc": [
+    "2025-08-10 05:00:00+00:00",
+    "2025-08-12 13:00:00+00:00"
+   ],
+   "leads_h": [
+    1,
+    1
+   ],
+   "false_alarms": 0,
+   "readings_in_3h_to_1h_before_each_onset": [
+    8,
+    8
+   ]
+  },
+  {
+   "site_id": "USGS-04087030",
+   "name": "MENOMONEE RIVER AT MENOMONEE FALLS, WI",
+   "onsets_utc": [
+    "2025-08-10 07:00:00+00:00",
+    "2025-08-11 06:00:00+00:00"
+   ],
+   "leads_h": [
+    3,
+    2
+   ],
+   "false_alarms": 0,
+   "readings_in_3h_to_1h_before_each_onset": [
+    8,
+    8
+   ]
+  },
+  {
+   "site_id": "USGS-04087120",
+   "name": "MENOMONEE RIVER AT WAUWATOSA, WI",
+   "onsets_utc": [
+    "2025-08-10 05:00:00+00:00"
+   ],
+   "leads_h": [
+    3
+   ],
+   "false_alarms": 1,
+   "readings_in_3h_to_1h_before_each_onset": [
+    24
+   ]
+  },
+  {
+   "site_id": "USGS-04087159",
+   "name": "KINNICKINNIC RIVER @ S. 11TH STREET @ MILWAUKEE,WI",
+   "onsets_utc": [
+    "2025-08-10 07:00:00+00:00"
+   ],
+   "leads_h": [
+    0
+   ],
+   "false_alarms": 0,
+   "readings_in_3h_to_1h_before_each_onset": [
+    8
+   ]
+  },
+  {
+   "site_id": "USGS-04087204",
+   "name": "OAK CREEK AT SOUTH MILWAUKEE, WI",
+   "onsets_utc": [
+    "2025-08-10 06:00:00+00:00"
+   ],
+   "leads_h": [
+    1
+   ],
+   "false_alarms": 1,
+   "readings_in_3h_to_1h_before_each_onset": [
+    8
+   ]
+  },
+  {
+   "site_id": "USGS-04087220",
+   "name": "ROOT RIVER NEAR FRANKLIN, WI",
+   "onsets_utc": [
+    "2025-08-10 10:00:00+00:00"
+   ],
+   "leads_h": [
+    3
+   ],
+   "false_alarms": 1,
+   "readings_in_3h_to_1h_before_each_onset": [
+    8
+   ]
+  },
+  {
+   "site_id": "USGS-05543830",
+   "name": "FOX RIVER AT WAUKESHA, WI",
+   "onsets_utc": [
+    "2025-08-10 05:00:00+00:00"
+   ],
+   "leads_h": [
+    1
+   ],
+   "false_alarms": 0,
+   "readings_in_3h_to_1h_before_each_onset": [
+    8
+   ]
+  }
+ ],
+ "forecast_rmse_ft": {
+  "Persistence": {
+   "1h_all": 0.49,
+   "1h_above_flood_stage": 0.47,
+   "1h_n_above_flood_stage": 264,
+   "2h_all": 0.772,
+   "2h_above_flood_stage": 0.797,
+   "2h_n_above_flood_stage": 264,
+   "3h_all": 0.987,
+   "3h_above_flood_stage": 1.085,
+   "3h_n_above_flood_stage": 264
+  },
+  "Linear": {
+   "1h_all": 0.515,
+   "1h_above_flood_stage": 0.479,
+   "1h_n_above_flood_stage": 264,
+   "2h_all": 0.829,
+   "2h_above_flood_stage": 0.797,
+   "2h_n_above_flood_stage": 264,
+   "3h_all": 1.009,
+   "3h_above_flood_stage": 1.031,
+   "3h_n_above_flood_stage": 264
+  },
+  "Gradient boosting": {
+   "1h_all": 0.502,
+   "1h_above_flood_stage": 0.466,
+   "1h_n_above_flood_stage": 264,
+   "2h_all": 0.806,
+   "2h_above_flood_stage": 0.883,
+   "2h_n_above_flood_stage": 264,
+   "3h_all": 1.056,
+   "3h_above_flood_stage": 1.218,
+   "3h_n_above_flood_stage": 264
+  },
+  "Gradient boosting (pre-2022 data only)": {
+   "1h_all": 0.513,
+   "1h_above_flood_stage": 0.459,
+   "1h_n_above_flood_stage": 264,
+   "2h_all": 0.809,
+   "2h_above_flood_stage": 0.871,
+   "2h_n_above_flood_stage": 264,
+   "3h_all": 1.045,
+   "3h_above_flood_stage": 1.189,
+   "3h_n_above_flood_stage": 264
+  }
+ }
+}
