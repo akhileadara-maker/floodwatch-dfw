@@ -131,8 +131,12 @@ def main():
     res = pd.DataFrame(rows)
 
     # ---- plausibility + replay with each crossing's own threshold -------------
-    df = pd.read_parquet(PROCESSED / "dataset.parquet")
-    models = joblib.load(PROCESSED / "models.joblib")
+    # Replay with the HEADLINE model (15-minute steps) and its warning rule
+    from p12_experiments import build_dataset15
+    from p15_headline import F, predict
+    df = build_dataset15()
+    df = df[df.site_id.isin(res.gauge_id.unique())]
+    models = joblib.load(PROCESSED / "models_15min.joblib")
     s15 = load_stage15(res.gauge_id.unique())
     windows = {"test": (pd.Timestamp(EVENT_START), pd.Timestamp(EVENT_END)),
                "validation": (pd.Timestamp("2024-01-01T00:00Z"), pd.Timestamp("2025-11-01T00:00Z"))}
@@ -144,12 +148,24 @@ def main():
             H = r.overtopping_gage_height_ft
             info["pct_time_above_H"] = round(float((s >= H).mean() * 100), 3)
             # Plausible only if the road is normally DRY: H above the creek's median level
-            info["plausible"] = bool(H > info["median_gage_height_ft"])
+            slope = r.creek_drop_gauge_to_crossing_ft / (r.gauge_dist_km * 3280.84)
+            info["creek_slope"] = round(float(slope), 4)
+            # PHYSICAL CHECKS (any failure = not trustworthy, reported but not used):
+            #  1. the road must normally be dry: H above the creek's median level
+            #  2. the creek bed can't rise going downstream (drop >= 0), and a slope over
+            #     2% is far steeper than these DFW creeks: the lidar points missed the channel
+            checks = {"road_normally_dry": bool(H > info["median_gage_height_ft"]),
+                      "creek_slope_0_to_2pct": bool(0 <= slope <= 0.02)}
+            info["failed_checks"] = [k for k, ok in checks.items() if not ok]
+            info["plausible"] = all(checks.values())
             for split, (a, b) in windows.items():
                 rows_ = df[(df.site_id == r.gauge_id) & (df.time >= a) & (df.time < b)].dropna(subset=["stage"])
-                pm = np.column_stack([rows_.stage + models[k]["gbm"].predict(rows_[FEATURES]) for k in (1, 2, 3)]).max(axis=1)
-                warn = (rows_.stage < H) & (pm >= H)
-                sc = score_gauge_precise(pd.DatetimeIndex(rows_.time), warn.values, s, H, a, b)
+                if rows_.empty:
+                    info[f"{split}_note"] = "no gauge data in this period"
+                    continue
+                rows_ = predict(rows_, models)
+                warn = (rows_.stage < H) & (rows_.pmax >= H - F * (H - rows_.base).clip(lower=0))
+                sc = score_gauge_precise(pd.DatetimeIndex(rows_.time), warn.values, s, H, a, b, step_min=15)
                 info[f"{split}_max_gage_height_ft"] = float(s[(s.index >= a) & (s.index < b)].max())
                 info[f"{split}_road_overtopped"] = bool(info[f"{split}_max_gage_height_ft"] >= H)
                 info[f"{split}_score"] = summarize_precise([sc])
@@ -163,12 +179,17 @@ def main():
     print(res.drop(columns=[c for c in res.columns if c.endswith("_score")]).T.to_string())
 
     # ---- chart: Aug 2022 at each gauge with the road line ----------------------
-    ok = res[res.overtopping_gage_height_ft.notna()]
+    ok = res[res.plausible]
     if len(ok):
         fig, axes = plt.subplots(len(ok), 1, figsize=(11, 2.8 * len(ok)), squeeze=False)
         for ax, r in zip(axes[:, 0], ok.itertuples()):
             s = s15[r.gauge_id]
-            s = s[(s.index >= "2022-08-21T12:00Z") & (s.index <= "2022-08-23T12:00Z")]
+            ev = s[(s.index >= "2022-08-21T12:00Z") & (s.index <= "2022-08-23T12:00Z")].dropna()
+            if ev.empty:   # gauge didn't exist in 2022: show its biggest 2024-25 event instead
+                v = s[s.index >= "2024-01-01T00:00Z"]
+                peak = v.idxmax()
+                ev = v[(v.index >= peak - pd.Timedelta(hours=30)) & (v.index <= peak + pd.Timedelta(hours=18))]
+            s = ev
             ax.plot(s.index.tz_convert("America/Chicago"), s.values, color="black", lw=1.6, label="Gauge reading (15-min)")
             ax.axhline(r.overtopping_gage_height_ft, color="#c92a2a", lw=1.5,
                        label=f"Water reaches {r.road} (est. {r.overtopping_gage_height_ft:.1f} ft)")

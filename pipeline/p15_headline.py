@@ -118,6 +118,17 @@ def main():
     cx.to_csv(OUTPUTS / "p15_crossing_results.csv", index=False)
     tr_ = cx[cx.match_quality.isin(["good", "fair"]) & cx.gauge_flooded]
 
+    # ---- same model, official NWS flood stage instead of the 99.5th percentile ----
+    import nws_stages
+    from config import BBOX
+    nws = nws_stages.flood_stages(BBOX).set_index("site_id").flood_stage_ft
+    fs = nws.reindex(thr.index).fillna(gauges.nws_flood_stage_ft.reindex(thr.index)).dropna()
+    nws_block = {"gauges": int(len(fs))}
+    for label, th in (("p995_threshold", thr.reindex(fs.index)), ("nws_flood_stage", fs)):
+        for name, rows in (("validation", val), ("test", ev)):
+            nws_block[f"{label}_{name}"] = summarize_precise(score(rows[rows.site_id.isin(fs.index)], th, s15, WINDOWS[name]))
+    print("NWS flood stage vs 99.5th percentile (14 gauges):", json.dumps(nws_block, indent=1))
+
     print("Strict check (15-minute model, pre-Aug-2022 data, cleaning and thresholds) ...", flush=True)
     strict = strict_check(s15)
     summary = {
@@ -127,7 +138,7 @@ def main():
         "round1_hourly_model_same_scoring": {"event": hourly["test"]["warnings"], "validation": hourly["validation"]["warnings"]},
         "crossings": {"good_or_fair_whose_gauge_flooded": int(len(tr_)), "warned": int((tr_.lead_min > 0).sum()),
                       "lead_min_counts": tr_.lead_min.value_counts().sort_index().to_dict()},
-        "strict_check": strict,
+        "strict_check": strict, "nws_flood_stage_comparison": nws_block,
         "per_gauge_event": [{"site_id": r["site_id"], "name": gauges.name.get(r["site_id"]), "onsets": r["onsets"],
                              "leads_min": r["leads_min"], "false_alarms": r["n_false_alarms"]}
                             for r in res_ev if r["n_onsets"] or r["n_false_alarms"]],
@@ -142,8 +153,9 @@ def main():
     trig = e.thr - F * (e.thr - e.base).clip(lower=0)
     e["state"] = np.where(e.stage >= e.thr, 3, np.where(e.pmax >= trig, 2,
                           np.where(np.maximum(e.pmax, e.stage) >= halfway, 1, 0)))
-    e[["time", "site_id", "stage", "p1", "p2", "p3", "pmax", "thr", "state"]].round(2) \
-        .to_parquet(PROCESSED / "event_states15.parquet")
+    cols = ["stage", "p1", "p2", "p3", "pmax", "thr"]
+    e[cols] = e[cols].round(2)
+    e[["time", "site_id"] + cols + ["state"]].to_parquet(PROCESSED / "event_states15.parquet")
 
     # ---- charts -----------------------------------------------------------------
     picks = [p for p in HYDRO if p in set(ev.site_id)]

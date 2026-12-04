@@ -286,6 +286,7 @@ def run_pergauge(n=6):
 
 # ---------------------------------------------------------------- MRMS radar rain
 MRMS_START = pd.Timestamp("2020-10-15T00:00:00Z")
+MRMS_LAG_H = 1   # Pass2 publication delay (~57 min, measured), rounded up to the next hourly step
 MRMS_FEATURES = ["basin_rain_1h", "basin_rain_3h", "basin_rain_6h", "basin_rain_24h",
                  "basin_rain_max_1h", "local_rain_1h", "local_rain_3h"]
 
@@ -303,6 +304,10 @@ def add_mrms(df):
     m["basin_rain_max_1h"] = m.basin_max_mm / mm
     m["local_rain_1h"] = m.local_mean_mm / mm
     m["local_rain_3h"] = g.local_mean_mm.transform(lambda s: s.rolling(3, min_periods=1).sum()) / mm
+    # REAL-TIME AVAILABILITY: NOAA publishes Pass2 about 57 minutes after the hour ends
+    # (measured from the AWS bucket's file timestamps), so the hour ending at T can only
+    # be used from T + 1 h. Shift the features so the backtest never uses radar early.
+    m["time"] = m["time"] + pd.Timedelta(hours=MRMS_LAG_H)
     return df.merge(m[["time", "site_id"] + MRMS_FEATURES], on=["time", "site_id"], how="left")
 
 
@@ -328,6 +333,51 @@ def run_mrms():
         out[name] = {label: evaluate(rows, {k: models[label][k].predict(rows[fs]) for k in (1, 2, 3)},
                                      thr, s15, WINDOWS[name]) for label, fs in feats.items()}
     save("mrms", out)
+
+
+def run_mrms15():
+    """Radar on the HEADLINE (15-minute) model: same-span comparison, f tuned on validation for each."""
+    from features15 import FEATURES15
+    df = build_dataset15()
+    df = df[df.time >= MRMS_START].sort_values("time")
+    hourly = add_mrms(pd.read_parquet(PROCESSED / "dataset.parquet", columns=["time", "site_id"]))
+    hourly = hourly[hourly.time >= MRMS_START].sort_values("time")
+    # each 15-min row gets the newest hourly radar features available at that moment
+    df = pd.merge_asof(df, hourly, on="time", by="site_id", direction="backward",
+                       tolerance=pd.Timedelta(minutes=59))
+    thr = thresholds()
+    s15 = load_stage15(thr.index)
+    tr = df[df.split == "train"]
+    feats = {"15-min, same span, airport rain": FEATURES15, "15-min, same span, airport + MRMS radar": FEATURES15 + MRMS_FEATURES}
+    out = {"note": "15-minute models trained on the MRMS span only; radar lagged 1 h (real publication delay); "
+                   "f tuned on validation for each model", "validation": {}, "test": {}}
+    for label, fs in feats.items():
+        ms = {k: make_gbm().fit(tr.dropna(subset=[f"target_{k}h", "stage"])[fs],
+                                tr.dropna(subset=[f"target_{k}h", "stage"])[f"target_{k}h"]) for k in (1, 2, 3)}
+        best = None
+        cache = {}
+        for name, rows in split_rows(df).items():
+            rows = rows.reset_index(drop=True)
+            pm = np.column_stack([rows.stage.values + ms[k].predict(rows[fs]) for k in (1, 2, 3)]).max(axis=1)
+            cache[name] = rows.assign(pmax=pm, base=rows.stage - rows.stage_above_7d_min)
+        for f in np.round(np.arange(-0.15, 0.11, 0.05), 2) + 0.0:
+            res = {}
+            for name, rows in cache.items():
+                rr = []
+                for sid, g in rows.groupby("site_id"):
+                    if sid not in thr or sid not in s15:
+                        continue
+                    g = g.sort_values("time")
+                    trig = thr[sid] - f * (thr[sid] - g.base).clip(lower=0)
+                    rr.append(score_gauge_precise(pd.DatetimeIndex(g.time), ((g.stage < thr[sid]) & (g.pmax >= trig)).values,
+                                                  s15[sid], thr[sid], *WINDOWS[name], step_min=15))
+                res[name] = summarize_precise(rr)
+            if best is None or res["validation"]["csi"] > best[1]["validation"]["csi"]:
+                best = (float(f), res)
+        out["validation"][label] = {"f": best[0], "warnings": best[1]["validation"]}
+        out["test"][label] = {"f": best[0], "warnings": best[1]["test"]}
+        print(label, out["validation"][label], out["test"][label], flush=True)
+    save("mrms15", out)
 
 
 # ---------------------------------------------------------------- USGS rain gauges
@@ -446,4 +496,4 @@ def run_report():
 
 if __name__ == "__main__":
     {"baseline": run_baseline, "step15": run_step15, "horizon6": run_horizon6, "pergauge": run_pergauge,
-     "mrms": run_mrms, "usgsrain": run_usgsrain, "tune15": run_tune15, "tune_hourly": run_tune_hourly, "report": run_report}[sys.argv[1]]()
+     "mrms": run_mrms, "usgsrain": run_usgsrain, "tune15": run_tune15, "tune_hourly": run_tune_hourly, "mrms15": run_mrms15, "report": run_report}[sys.argv[1]]()

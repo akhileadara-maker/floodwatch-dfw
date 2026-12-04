@@ -1,76 +1,84 @@
 # FloodWatch DFW
 
-Predicts which low-water road crossings in Dallas-Fort Worth will flood **1 to 3 hours
-before they do**, shows them on a live map, and lets people sign up for alerts.
+Forecasts which creeks next to low-water road crossings in Dallas-Fort Worth are about to
+reach high water, **minutes to a few hours ahead**, shows them on a map in English and
+Spanish, sends opt-in alerts, and offers a route guide that avoids flagged crossings.
 Built for the 2027 Presidential SI Challenge (Trailblazer track).
 
-Most flood deaths in Texas happen when people drive into flooded roads. FloodWatch DFW
-watches USGS stream gauges and airport rain gauges, uses a machine-learning model to forecast
-water levels 1, 2 and 3 hours ahead, and flags every low-water crossing whose creek is
-expected to rise past a high-water threshold.
+Most flood deaths in Texas happen when people drive into flooded roads. FloodWatch reads
+USGS stream gauges and airport rain gauges, uses a gradient boosting model (trained on 10
+years of DFW data, forecasting every 15 minutes) to predict water levels 1, 2 and 3 hours
+ahead, and flags the low-water crossings tied to each gauge.
 
-The proof is a **backtest**: we replay the August 21-22, 2022 Dallas flash flood hour by
-hour, giving the model only the data it would have had at each moment, and measure
-how much warning it gives and how many false alarms it raises. The model never saw
-that storm during training.
+**This is a student research project, not an official warning system.** Crossings are not
+measured directly. Never drive into water: Turn Around, Don't Drown.
+
+How we test it:
+- **Aug 21-22, 2022 Dallas flash flood**, replayed step by step with only the data that
+  existed at each moment. The model never saw it in training. It is the "final exam": every
+  setting is chosen on the 2024-25 validation years, never on this storm.
+- **Nationwide test**: the DFW-trained model, unchanged, on the July 4, 2025 Guadalupe River
+  (Kerr County, TX) flood and the Aug 2025 Milwaukee, WI flood.
+- Leave-one-storm-out, a strict leakage check, and a backtest with real measured data delays.
+
+All results, decisions, problems and weak spots: **REVIEW.md**. Demo outline: **DEMO.md**.
 
 ## Data sources
 
 | What | Source | Notes |
 |---|---|---|
-| Stream water levels (gage height, 00065) | [USGS Water Data OGC API](https://api.waterdata.usgs.gov/ogcapi/v1) `continuous` + `time-series-metadata` + `monitoring-locations` | 15-minute data. The old waterservices.usgs.gov API is not used. |
-| Rain gauges (model input) | [NOAA ASOS airport weather stations](https://mesonet.agron.iastate.edu/request/download.phtml) via the Iowa Environmental Mesonet archive | Hourly rain at 14 DFW airport stations; 10 pass quality checks. USGS rain gauges were tried first, but the new USGS API has no DFW rain data before 2023. |
-| Radar rainfall grid | [NOAA MRMS](https://registry.opendata.aws/noaa-mrms-pds/) MultiSensor QPE 01H Pass2, public AWS bucket | ~1 km hourly grid; used for the event map, animation and app replay |
-| River network / upstream gauges | [USGS NLDI](https://api.water.usgs.gov/nldi) | Which gauges are upstream/downstream of each crossing |
-| Low-water crossings | [Texas Geographic Information Office statewide low-water crossing inventory](https://feature.geographic.texas.gov/arcgis/rest/services/Basemap/Low_Water_Crossing/MapServer) | 937 crossings inside the DFW box |
-| Live warnings | [NWS API](https://api.weather.gov) `alerts/active` | Shown in the app's Live tab |
+| Stream water levels (gage height) | [USGS Water Data OGC API](https://api.waterdata.usgs.gov/ogcapi/v1) (`continuous`, `latest-continuous`, `time-series-metadata`, `monitoring-locations`) | 15-minute data. The old waterservices.usgs.gov API is not used. |
+| Rain (model input) | [NOAA ASOS airport stations](https://mesonet.agron.iastate.edu/request/download.phtml) via the Iowa Environmental Mesonet | Hourly; 10 of 14 DFW stations pass quality checks |
+| Radar rain | [NOAA MRMS](https://registry.opendata.aws/noaa-mrms-pds/) MultiSensor QPE 01H Pass2 (AWS) | Event maps/replay, plus a 2020-2025 basin-average archive for an experiment |
+| USGS rain gauges | Same USGS API (`00045`) | Only 2023 onward exists; used in an experiment |
+| Official flood stages | [NWS National Water Prediction Service API](https://api.water.noaa.gov/nwps/v1) | Flood stage per gauge, with a datum check against USGS peaks |
+| River network, basins | [USGS NLDI](https://api.water.usgs.gov/nldi) | Upstream/downstream gauges, drainage-basin outlines |
+| Low-water crossings | [TxGIO statewide low-water crossing inventory](https://feature.geographic.texas.gov/arcgis/rest/services/Basemap/Low_Water_Crossing/MapServer) | 937 crossings in the DFW box |
+| Road elevation | [USGS 3DEP Elevation Point Query Service](https://epqs.nationalmap.gov/v1/docs) (1 m lidar) | Only for the few crossings where it is physically valid |
+| Live warnings | [NWS API](https://api.weather.gov) `alerts/active` | Shown in the app |
+| Map and routing | OpenStreetMap tiles; [FOSSGIS Valhalla](https://valhalla1.openstreetmap.de) routing | Free, no key |
 
-Without an API key the USGS APIs allow **1,000 requests per hour** (shared by the OGC API
-and NLDI). Every response is cached in `data/raw/http_cache/`, so nothing downloads twice.
-A free key from https://api.data.gov/signup/ set as `USGS_API_KEY` raises the limit.
+USGS rate limit: the API advertises 1,000 requests/hour without a key, but in practice it
+allowed about 100/hour and once blocked this computer temporarily after heavy downloading.
+Every response is cached in `data/raw/http_cache/`. A free key from https://api.data.gov/signup/
+(`USGS_API_KEY`) raises the limit.
 
 ## Project layout
 
 ```
-pipeline/            Python: data, features, models, backtest
-  config.py          every setting (bounding box, dates, horizons)
-  usgs.py            cached USGS API client
-  p1_gauges.py       Phase 1: find gauges, pull Aug 2022, chart
-  p2_rain_crossings.py   Phase 2: rainfall, crossings, crossing->gauge matching
-  p3_download_history.py Phase 3a: years of hourly history (slow: rate limit)
-  features.py        feature engineering, shared by training/backtest/live
-  p3_build_dataset.py    Phase 3b: features + targets + train/val/test split
-  p4_model.py        Phase 4: persistence vs linear vs gradient boosting
-  p5_backtest.py     Phase 5: hour-by-hour replay of Aug 2022, charts, animation
-  p6_export_app.py   Phase 6: JSON files for the web app
-  p7_live.py         live predictions (run on a schedule)
-app/                 Next.js web app (map, replay, alerts sign-up)
-supabase/schema.sql  database tables + security rules
-outputs/             charts, metrics, animation
-data/processed/      cleaned tables (data/raw/ is the download cache, not in git)
-REVIEW.md            plain-language walkthrough of everything
-DEMO.md              video outline + key numbers
+pipeline/                    Python: data, features, models, backtests
+  config.py                  every setting, including REGIONS (any bounding box)
+  usgs.py, rain_asos.py      cached data clients;  nws_stages.py  NWS flood stages
+  p1 ... p7                  Round 1 phases (gauges, rain + crossings, history, models,
+                             hourly backtest, app export, live forecasts)
+  features.py / features15.py   feature code (hourly / 15-minute), shared by training and live
+  p8_nationwide.py           DFW model on other regions (kerr, milwaukee)
+  p9_warning_rules.py        NWS flood stage, consecutive hours, trade-off curves
+  p10_storm_holdout.py       leave-one-storm-out
+  p11_latency.py             data delay analysis (+ latency_probe.py to collect it)
+  p12_experiments.py         lead-time experiments (15-min steps, 6 h, radar, USGS rain, per-gauge)
+  p13_crossing_elevation.py  road elevation at valid crossings
+  p14_notify.py              sends alerts (email / SMS / stub)
+  p15_headline.py            backtest of the headline (15-minute) model + replay states
+  mrms_archive.py, usgs_rain_download.py, build_15min.py   data builders
+app/                         Next.js web app (map, replay, live, alerts, route guide, Spanish)
+supabase/schema.sql          database tables + Row Level Security
+.github/workflows/live.yml   live forecast + alerts every 30 minutes
+data/live/                   the model file the live job uses
+outputs/                     charts and result files (every number in REVIEW.md comes from here)
 ```
 
 ## How to run
 
-See **REVIEW.md, section 7** for the step-by-step version. Short form:
+Step by step (including keys and deployment): **REVIEW.md, "How to run"**. Short form:
 
 ```bash
 python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cd pipeline
-../.venv/bin/python p1_gauges.py            # Phase 1: find gauges, pull Aug 2022
-cd .. && ./run_downloads.sh && cd pipeline  # Phases 2-3a downloads (about 14 hours without an API key)
-../.venv/bin/python p3_build_dataset.py
-../.venv/bin/python p4_model.py
-../.venv/bin/python p5_backtest.py
-../.venv/bin/python p6_export_app.py
-../.venv/bin/python p7_live.py              # optional: live predictions
-cd ../app && npm install && npm run dev     # http://localhost:3000 (needs Node 20+)
+../.venv/bin/python p1_gauges.py && cd .. && ./run_downloads.sh && cd pipeline   # many hours without a USGS key
+../.venv/bin/python p3_build_dataset.py && ../.venv/bin/python p4_model.py && ../.venv/bin/python p5_backtest.py
+../.venv/bin/python build_15min.py
+../.venv/bin/python p12_experiments.py baseline && ../.venv/bin/python p12_experiments.py step15 && ../.venv/bin/python p12_experiments.py tune15
+../.venv/bin/python p15_headline.py && ../.venv/bin/python p6_export_app.py
+cd ../app && npm install && npm run dev      # http://localhost:3000   (Spanish: /?lang=es)
 ```
-
-## Limits
-
-This is a student research project, **not an official warning system**. A crossing's risk
-comes from the nearest connected USGS gauge, not from a sensor at the crossing itself.
-See REVIEW.md section 6 for the weak spots.

@@ -74,6 +74,45 @@
    "mean_lead_min_when_warned": 37.5
   }
  },
+ "nws_flood_stage_comparison": {
+  "gauges": 14,
+  "p995_threshold_validation": {
+   "onsets": 78,
+   "hits": 65,
+   "misses": 13,
+   "false_alarms": 98,
+   "csi": 0.3693,
+   "median_lead_min": 30.0,
+   "mean_lead_min_when_warned": 39.5
+  },
+  "p995_threshold_test": {
+   "onsets": 12,
+   "hits": 8,
+   "misses": 4,
+   "false_alarms": 2,
+   "csi": 0.5714,
+   "median_lead_min": 22.5,
+   "mean_lead_min_when_warned": 28.1
+  },
+  "nws_flood_stage_validation": {
+   "onsets": 64,
+   "hits": 51,
+   "misses": 13,
+   "false_alarms": 12,
+   "csi": 0.6711,
+   "median_lead_min": 45.0,
+   "mean_lead_min_when_warned": 58.8
+  },
+  "nws_flood_stage_test": {
+   "onsets": 4,
+   "hits": 3,
+   "misses": 1,
+   "false_alarms": 0,
+   "csi": 0.75,
+   "median_lead_min": 15.0,
+   "mean_lead_min_when_warned": 15.0
+  }
+ },
  "per_gauge_event": [
   {
    "site_id": "USGS-08044800",
