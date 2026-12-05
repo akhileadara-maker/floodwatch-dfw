@@ -1,0 +1,45 @@
+{
+ "polls": {
+  "first": "2026-12-05 16:30:57.509066+00:00",
+  "last": "2026-12-05 17:51:01.594672+00:00",
+  "n": 9
+ },
+ "gauges_probed": 25,
+ "by_flood_category": {
+  "action": 17,
+  "major": 8
+ },
+ "data_age_min_all": {
+  "median": 46.0,
+  "p90": 71.0,
+  "n": 225
+ },
+ "data_age_min_minor_or_worse": {
+  "median": 48.5,
+  "p90": 71.0,
+  "n": 72
+ },
+ "data_age_min_action": {
+  "median": 46.0,
+  "p90": 66.0,
+  "n": 153
+ },
+ "ingest_delay_min": {
+  "median": 16.3,
+  "p90": 18.4,
+  "n": 61
+ },
+ "newest_reading_step_min_counts": {
+  "60": 36
+ },
+ "gauges_with_any_15min_step": [],
+ "dfw_dry_night_data_age_min_for_comparison": {
+  "median": 41.1,
+  "p75": 56.2,
+  "p90": 66.2,
+  "max": 82.4,
+  "n": 7067
+ },
+ "nws_source": "https://api.water.noaa.gov/nwps/v1/gauges (observed floodCategory at 2026-12-05 16:30:56.994390+00:00)",
+ "caveat": "Gauges at 'action' are below NWS flood stage, where a flood-stage trigger would not fire yet; slow big rivers rarely trip rate-of-rise triggers. A gauge reporting hourly here may still switch to 15 minutes in a flash flood."
+}
