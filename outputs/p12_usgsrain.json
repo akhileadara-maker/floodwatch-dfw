@@ -1,0 +1,46 @@
+{
+ "note": "both trained on 2023 only (USGS rain data starts 2023), validated on 2024-25. No Aug 2022 test is possible: there is no USGS rain data for it.",
+ "train_rows_1h": 337540,
+ "validation": {
+  "2023 only, airport rain": {
+   "rmse_1h_all": 0.16308416328894923,
+   "rmse_1h_high": 1.47619756592953,
+   "n_1h_high": 2055,
+   "rmse_2h_all": 0.3019605367836189,
+   "rmse_2h_high": 2.8712833946650567,
+   "n_2h_high": 2055,
+   "rmse_3h_all": 0.43122038212008007,
+   "rmse_3h_high": 4.074789098707188,
+   "n_3h_high": 2055,
+   "warnings": {
+    "onsets": 321,
+    "hits": 110,
+    "misses": 211,
+    "false_alarms": 141,
+    "csi": 0.2381,
+    "median_lead_min": 45.0,
+    "mean_lead_min_when_warned": 64.9
+   }
+  },
+  "2023 only, airport + USGS rain gauges": {
+   "rmse_1h_all": 0.1615899713699006,
+   "rmse_1h_high": 1.3732856147606565,
+   "n_1h_high": 2055,
+   "rmse_2h_all": 0.3015471707683105,
+   "rmse_2h_high": 2.7810564207375714,
+   "n_2h_high": 2055,
+   "rmse_3h_all": 0.4263752647914088,
+   "rmse_3h_high": 3.937208269564253,
+   "n_3h_high": 2055,
+   "warnings": {
+    "onsets": 321,
+    "hits": 150,
+    "misses": 171,
+    "false_alarms": 254,
+    "csi": 0.2609,
+    "median_lead_min": 45.0,
+    "mean_lead_min_when_warned": 64.6
+   }
+  }
+ }
+}
