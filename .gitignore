@@ -16,3 +16,26 @@ data/processed/models_*.joblib
 data/processed/alert_log.json
 app/.vercel
 .vercel
+
+# ---- secrets: never commit keys (only the .env.example templates) ----
+.env
+.env.*
+**/.env
+**/.env.*
+!app/.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# ---- personal data: sign-ups and alert logs stay local ----
+app/data/
+data/processed/alert_log.json
+
+# ---- large or rebuildable data, caches, logs ----
+data/processed/*.joblib
+data/processed/*.npz
+data/processed/*.parquet
+*.log
+*.bundle
+node_modules/
+*.tsbuildinfo
