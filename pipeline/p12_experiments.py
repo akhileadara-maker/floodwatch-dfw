@@ -463,6 +463,18 @@ def run_report():
         d = load(n)
         if d:
             add(n, label, d["validation"], d["test"])
+    d = load("tune_hourly")
+    if d:
+        add("tune_hourly", f"hourly, warning sensitivity f tuned on validation (f={d['chosen_f']:g})", d["validation"], d["test"])
+    d = load("tune15")
+    if d:
+        add("tune15", f"15-minute steps, f tuned on validation (f={d['chosen_f']:g}) = NEW HEADLINE",
+            d["validation"], d["test"])
+    for n in ("mrms15", "mrms15_full"):
+        d = load(n)
+        if d:
+            for i, label in enumerate(d["validation"]):
+                add(n, label, d["validation"][label], d["test"][label], n == "mrms15" and i == 0)
     d = load("pergauge")
     if d:
         add("pergauge", "pooled model, 6 biggest rivers", d["validation"]["pooled_model"], d["test"]["pooled_model"], True)

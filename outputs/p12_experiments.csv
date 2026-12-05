@@ -1,0 +1,16 @@
+experiment,model,is_reference,val_rmse_1h_high,val_rmse_3h_high,val_hits,val_misses,val_false_alarms,val_csi,val_median_lead_min,test_hits,test_onsets,test_false_alarms,test_csi,test_median_lead_min
+current model,"hourly, 1-3 h, airport rain",True,1.2870753589460575,3.5471269949517343,179,142,135,0.3925,45.0,20.0,24.0,8.0,0.625,30.0
+step15,15-minute steps,False,1.2684570893868106,3.553529978998461,276,45,331,0.4233,30.0,23.0,24.0,15.0,0.5897,30.0
+horizon6,1-6 h horizons,False,1.2870753589460575,3.547126994951735,187,134,188,0.3674,45.0,20.0,24.0,9.0,0.6061,30.0
+tune_hourly,"hourly, warning sensitivity f tuned on validation (f=0)",False,,,179,142,135,0.3925,45.0,20.0,24.0,8.0,0.625,30.0
+tune15,"15-minute steps, f tuned on validation (f=-0.05) = NEW HEADLINE",False,,,253,68,221,0.4668,30.0,18.0,24.0,11.0,0.5143,30.0
+mrms15,"15-min, same span, airport rain",True,,,221,100,228,0.4026,30.0,15.0,24.0,14.0,0.3947,30.0
+mrms15,"15-min, same span, airport + MRMS radar",False,,,236,85,241,0.4199,30.0,15.0,24.0,14.0,0.3947,30.0
+mrms15_full,"15-min, all years, airport + MRMS radar (blank before Oct 2020)",False,,,243,78,204,0.4629,30.0,16.0,24.0,12.0,0.4444,30.0
+pergauge,"pooled model, 6 biggest rivers",True,0.6339576328124099,3.3769649818932597,4,0,2,0.6667,52.5,7.0,7.0,1.0,0.875,45.0
+pergauge,"one model per gauge, 6 biggest rivers",False,0.5044546023813328,3.0423741204819517,4,0,3,0.5714,52.5,6.0,7.0,0.0,0.8571,82.5
+mrms,"same span, airport rain only",True,1.3403714885955154,3.6575835327514445,158,163,136,0.3457,45.0,18.0,24.0,6.0,0.6,30.0
+mrms,"same span, airport + MRMS radar",False,1.2948019771100159,3.6229062973742434,173,148,134,0.3802,45.0,18.0,24.0,7.0,0.5806,30.0
+mrms,"same span, MRMS radar only",False,1.3614765366730077,3.8262149391321874,144,177,91,0.3495,45.0,11.0,24.0,2.0,0.4231,30.0
+usgsrain,"2023 only, airport rain",True,1.47619756592953,4.074789098707188,110,211,141,0.2381,45.0,,,,,
+usgsrain,"2023 only, airport + USGS rain gauges",False,1.3732856147606565,3.937208269564253,150,171,254,0.2609,45.0,,,,,
