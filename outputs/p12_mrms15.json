@@ -1,0 +1,55 @@
+{
+ "note": "15-minute models trained on the MRMS span only; radar lagged 1 h (real publication delay); f tuned on validation for each model",
+ "validation": {
+  "15-min, same span, airport rain": {
+   "f": -0.05,
+   "warnings": {
+    "onsets": 321,
+    "hits": 221,
+    "misses": 100,
+    "false_alarms": 228,
+    "csi": 0.4026,
+    "median_lead_min": 30.0,
+    "mean_lead_min_when_warned": 40.2
+   }
+  },
+  "15-min, same span, airport + MRMS radar": {
+   "f": -0.05,
+   "warnings": {
+    "onsets": 321,
+    "hits": 236,
+    "misses": 85,
+    "false_alarms": 241,
+    "csi": 0.4199,
+    "median_lead_min": 30.0,
+    "mean_lead_min_when_warned": 39.2
+   }
+  }
+ },
+ "test": {
+  "15-min, same span, airport rain": {
+   "f": -0.05,
+   "warnings": {
+    "onsets": 24,
+    "hits": 15,
+    "misses": 9,
+    "false_alarms": 14,
+    "csi": 0.3947,
+    "median_lead_min": 30.0,
+    "mean_lead_min_when_warned": 46.0
+   }
+  },
+  "15-min, same span, airport + MRMS radar": {
+   "f": -0.05,
+   "warnings": {
+    "onsets": 24,
+    "hits": 15,
+    "misses": 9,
+    "false_alarms": 14,
+    "csi": 0.3947,
+    "median_lead_min": 30.0,
+    "mean_lead_min_when_warned": 41.0
+   }
+  }
+ }
+}

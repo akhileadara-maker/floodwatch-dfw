@@ -335,11 +335,16 @@ def run_mrms():
     save("mrms", out)
 
 
-def run_mrms15():
-    """Radar on the HEADLINE (15-minute) model: same-span comparison, f tuned on validation for each."""
+def run_mrms15(full_span=False):
+    """Radar on the HEADLINE (15-minute) model, f tuned on validation for each model.
+    full_span=False: both models trained on the MRMS span only (same data, only the rain input differs).
+    full_span=True:  both trained on ALL years (2015-2023); radar is simply blank before Oct 2020
+                     (gradient boosting handles blanks), so the long history is kept."""
     from features15 import FEATURES15
     df = build_dataset15()
-    df = df[df.time >= MRMS_START].sort_values("time")
+    if not full_span:
+        df = df[df.time >= MRMS_START]
+    df = df.sort_values("time")
     hourly = add_mrms(pd.read_parquet(PROCESSED / "dataset.parquet", columns=["time", "site_id"]))
     hourly = hourly[hourly.time >= MRMS_START].sort_values("time")
     # each 15-min row gets the newest hourly radar features available at that moment
@@ -348,9 +353,14 @@ def run_mrms15():
     thr = thresholds()
     s15 = load_stage15(thr.index)
     tr = df[df.split == "train"]
-    feats = {"15-min, same span, airport rain": FEATURES15, "15-min, same span, airport + MRMS radar": FEATURES15 + MRMS_FEATURES}
-    out = {"note": "15-minute models trained on the MRMS span only; radar lagged 1 h (real publication delay); "
-                   "f tuned on validation for each model", "validation": {}, "test": {}}
+    span = "all years" if full_span else "same span"
+    feats = {f"15-min, {span}, airport rain": FEATURES15, f"15-min, {span}, airport + MRMS radar": FEATURES15 + MRMS_FEATURES}
+    if full_span:
+        feats = {f"15-min, {span}, airport + MRMS radar (blank before Oct 2020)": FEATURES15 + MRMS_FEATURES}
+    out = {"note": ("15-minute model trained on ALL years, radar blank before Oct 2020; compare with the headline "
+                    "(p12_tune15.json)" if full_span else "15-minute models trained on the MRMS span only") +
+                   "; radar lagged 1 h (real publication delay); f tuned on validation for each model",
+           "validation": {}, "test": {}}
     for label, fs in feats.items():
         ms = {k: make_gbm().fit(tr.dropna(subset=[f"target_{k}h", "stage"])[fs],
                                 tr.dropna(subset=[f"target_{k}h", "stage"])[f"target_{k}h"]) for k in (1, 2, 3)}
@@ -377,7 +387,7 @@ def run_mrms15():
         out["validation"][label] = {"f": best[0], "warnings": best[1]["validation"]}
         out["test"][label] = {"f": best[0], "warnings": best[1]["test"]}
         print(label, out["validation"][label], out["test"][label], flush=True)
-    save("mrms15", out)
+    save("mrms15_full" if full_span else "mrms15", out)
 
 
 # ---------------------------------------------------------------- USGS rain gauges
@@ -496,4 +506,4 @@ def run_report():
 
 if __name__ == "__main__":
     {"baseline": run_baseline, "step15": run_step15, "horizon6": run_horizon6, "pergauge": run_pergauge,
-     "mrms": run_mrms, "usgsrain": run_usgsrain, "tune15": run_tune15, "tune_hourly": run_tune_hourly, "mrms15": run_mrms15, "report": run_report}[sys.argv[1]]()
+     "mrms": run_mrms, "usgsrain": run_usgsrain, "tune15": run_tune15, "tune_hourly": run_tune_hourly, "mrms15": run_mrms15, "mrms15_full": lambda: run_mrms15(full_span=True), "report": run_report}[sys.argv[1]]()

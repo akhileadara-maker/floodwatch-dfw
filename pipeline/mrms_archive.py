@@ -175,7 +175,7 @@ def combine():
     """One long table: time, site_id, basin_mean_mm, basin_max_mm, local_mean_mm."""
     frames = []
     for p in sorted(OUT.glob("*.npz")):
-        z = np.load(p)
+        z = np.load(p, allow_pickle=True)   # our own files; hour labels are an object array
         t = pd.to_datetime(z["hours"], utc=True)
         for j, sid in enumerate(z["ids"]):
             frames.append(pd.DataFrame({"time": t, "site_id": sid, "basin_mean_mm": z["stats"][:, j, 0],

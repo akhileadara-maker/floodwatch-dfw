@@ -1,0 +1,31 @@
+{
+ "note": "15-minute model trained on ALL years, radar blank before Oct 2020; compare with the headline (p12_tune15.json); radar lagged 1 h (real publication delay); f tuned on validation for each model",
+ "validation": {
+  "15-min, all years, airport + MRMS radar (blank before Oct 2020)": {
+   "f": -0.05,
+   "warnings": {
+    "onsets": 321,
+    "hits": 243,
+    "misses": 78,
+    "false_alarms": 204,
+    "csi": 0.4629,
+    "median_lead_min": 30.0,
+    "mean_lead_min_when_warned": 37.2
+   }
+  }
+ },
+ "test": {
+  "15-min, all years, airport + MRMS radar (blank before Oct 2020)": {
+   "f": -0.05,
+   "warnings": {
+    "onsets": 24,
+    "hits": 16,
+    "misses": 8,
+    "false_alarms": 12,
+    "csi": 0.4444,
+    "median_lead_min": 30.0,
+    "mean_lead_min_when_warned": 37.5
+   }
+  }
+ }
+}

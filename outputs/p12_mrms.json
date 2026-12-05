@@ -1,0 +1,128 @@
+{
+ "note": "all three trained on the MRMS span only (2020-10-15 to 2023-12-31, minus the Aug 10-Sep 10 2022 holdout), so the only difference is the rain input",
+ "train_rows_1h": 1044489,
+ "validation": {
+  "same span, airport rain only": {
+   "rmse_1h_all": 0.15251690611417446,
+   "rmse_1h_high": 1.3403714885955154,
+   "n_1h_high": 2055,
+   "rmse_2h_all": 0.27863590226530993,
+   "rmse_2h_high": 2.589504796526968,
+   "n_2h_high": 2055,
+   "rmse_3h_all": 0.38590414739987666,
+   "rmse_3h_high": 3.6575835327514445,
+   "n_3h_high": 2055,
+   "warnings": {
+    "onsets": 321,
+    "hits": 158,
+    "misses": 163,
+    "false_alarms": 136,
+    "csi": 0.3457,
+    "median_lead_min": 45.0,
+    "mean_lead_min_when_warned": 62.1
+   }
+  },
+  "same span, airport + MRMS radar": {
+   "rmse_1h_all": 0.14920972055561896,
+   "rmse_1h_high": 1.2948019771100159,
+   "n_1h_high": 2055,
+   "rmse_2h_all": 0.27327549256368405,
+   "rmse_2h_high": 2.5560798924422903,
+   "n_2h_high": 2055,
+   "rmse_3h_all": 0.3783645849929574,
+   "rmse_3h_high": 3.6229062973742434,
+   "n_3h_high": 2055,
+   "warnings": {
+    "onsets": 321,
+    "hits": 173,
+    "misses": 148,
+    "false_alarms": 134,
+    "csi": 0.3802,
+    "median_lead_min": 45.0,
+    "mean_lead_min_when_warned": 61.0
+   }
+  },
+  "same span, MRMS radar only": {
+   "rmse_1h_all": 0.15549616830807714,
+   "rmse_1h_high": 1.3614765366730077,
+   "n_1h_high": 2055,
+   "rmse_2h_all": 0.28495782118392143,
+   "rmse_2h_high": 2.7168901169557,
+   "n_2h_high": 2055,
+   "rmse_3h_all": 0.3918785395089241,
+   "rmse_3h_high": 3.8262149391321874,
+   "n_3h_high": 2055,
+   "warnings": {
+    "onsets": 321,
+    "hits": 144,
+    "misses": 177,
+    "false_alarms": 91,
+    "csi": 0.3495,
+    "median_lead_min": 45.0,
+    "mean_lead_min_when_warned": 56.8
+   }
+  }
+ },
+ "test": {
+  "same span, airport rain only": {
+   "rmse_1h_all": 0.3697770805888264,
+   "rmse_1h_high": 1.054852509810417,
+   "n_1h_high": 221,
+   "rmse_2h_all": 0.7390275497428145,
+   "rmse_2h_high": 2.2902861589895758,
+   "n_2h_high": 221,
+   "rmse_3h_all": 1.0497768944535346,
+   "rmse_3h_high": 3.3458590513048403,
+   "n_3h_high": 221,
+   "warnings": {
+    "onsets": 24,
+    "hits": 18,
+    "misses": 6,
+    "false_alarms": 6,
+    "csi": 0.6,
+    "median_lead_min": 30.0,
+    "mean_lead_min_when_warned": 50.0
+   }
+  },
+  "same span, airport + MRMS radar": {
+   "rmse_1h_all": 0.3710492432449535,
+   "rmse_1h_high": 1.066257650454271,
+   "n_1h_high": 221,
+   "rmse_2h_all": 0.7388752809923337,
+   "rmse_2h_high": 2.2599579031364128,
+   "n_2h_high": 221,
+   "rmse_3h_all": 1.0356396653892759,
+   "rmse_3h_high": 3.2851970750866357,
+   "n_3h_high": 221,
+   "warnings": {
+    "onsets": 24,
+    "hits": 18,
+    "misses": 6,
+    "false_alarms": 7,
+    "csi": 0.5806,
+    "median_lead_min": 30.0,
+    "mean_lead_min_when_warned": 54.2
+   }
+  },
+  "same span, MRMS radar only": {
+   "rmse_1h_all": 0.41402190087134555,
+   "rmse_1h_high": 1.2882048131993276,
+   "n_1h_high": 221,
+   "rmse_2h_all": 0.7766674445016638,
+   "rmse_2h_high": 2.592450780542169,
+   "n_2h_high": 221,
+   "rmse_3h_all": 1.0925074566664776,
+   "rmse_3h_high": 3.7196248057402146,
+   "n_3h_high": 221,
+   "warnings": {
+    "onsets": 24,
+    "hits": 11,
+    "misses": 13,
+    "false_alarms": 2,
+    "csi": 0.4231,
+    "median_lead_min": 30.0,
+    "mean_lead_min_when_warned": 51.8
+   }
+  }
+ }
+}
