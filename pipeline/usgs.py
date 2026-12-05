@@ -16,7 +16,7 @@ import time
 import pandas as pd
 import requests
 
-from config import RAW, USGS_API, USER_AGENT
+from config import RAW, SERIES_PIN, USGS_API, USER_AGENT
 
 CACHE = RAW / "http_cache"
 CACHE.mkdir(parents=True, exist_ok=True)
@@ -142,7 +142,8 @@ def continuous(site_id, parameter_code, start, end, chunk_days=100):
              "parameter_code": parameter_code,
              "time": f"{s:%Y-%m-%dT%H:%M:%SZ}/{e:%Y-%m-%dT%H:%M:%SZ}",
              "limit": 10000, "skipGeometry": "true",
-             "properties": "time,value,qualifier"},
+             "properties": "time,value,qualifier",
+             **({"time_series_id": SERIES_PIN[site_id]} if site_id in SERIES_PIN else {})},
         )
         if feats:
             frames.append(pd.DataFrame([f["properties"] for f in feats]))

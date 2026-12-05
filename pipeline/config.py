@@ -39,6 +39,11 @@ USGS_API = "https://api.waterdata.usgs.gov/ogcapi/v1"
 NLDI_API = "https://api.water.usgs.gov/nldi"
 
 P_STAGE = "00065"   # gage height, feet
+# Gauges that publish TWO "Primary" gage-height series for the same hours, with
+# different values. Pin each to the series the model was trained on, so live data
+# can never silently switch. 08048922 (Deer Ck at IH-35W): the other series
+# (d58e5a06...) reads about 1.6-1.8 ft higher.
+SERIES_PIN = {"USGS-08048922": "45b67aa6230c487b8e1af7ca57f0f65d"}
 P_PRECIP = "00045"  # precipitation, inches (per 15-minute interval)
 
 # The test event. Times are UTC. Dallas local time (CDT) = UTC - 5 hours.
