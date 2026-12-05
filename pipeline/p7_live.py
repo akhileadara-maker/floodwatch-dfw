@@ -58,7 +58,9 @@ def main():
 
     feats = build_features15(stage, rain, gauges, rain_gauges, ups, with_targets=False)
     # Latest 15-minute step that has a real reading, per gauge (sensors report with a delay)
-    raw_obs = stage.stack().rename("obs").reset_index().rename(columns={"level_0": "time", "level_1": "site_id"})
+    # (dropna is required: pandas 3's stack() keeps empty cells, which would label a
+    # forward-filled old value with the current time and defeat the app's staleness check)
+    raw_obs = stage.stack().dropna().rename("obs").reset_index().rename(columns={"level_0": "time", "level_1": "site_id"})
     feats = feats.merge(raw_obs[["time", "site_id"]], on=["time", "site_id"])
     feats = feats.sort_values("time").groupby("site_id").tail(1).reset_index(drop=True)
     preds = np.column_stack([feats.stage.values + models[k].predict(feats[FEATURES15]) for k in (1, 2, 3)])
