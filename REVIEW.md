@@ -7,17 +7,290 @@ came from code that was actually run; the file it came from is named next to it.
 
 ## 1. Overview
 
-FloodWatch DFW predicts which low-water road crossings in Dallas-Fort Worth are about to
-flood, 1 to 3 hours before they do. It reads 15-minute water levels from 39 USGS stream
-gauges and hourly rain from 10 airport weather stations. A gradient boosting model, trained
-on 10 years of history (3.7 million gauge-hours), predicts how much each creek will rise in
-the next 1, 2 and 3 hours. If a creek is predicted to pass its high-water threshold, every
-crossing tied to that creek gets a warning. To test it honestly, we replayed the August
-21-22, 2022 Dallas flash flood hour by hour. The model had never seen that storm, and it
-only got the data that existed at each moment. It warned ahead of 19 of the 23 times a
-gauge crossed its threshold, usually about 1 hour ahead, with 9 false alarms. The web app
-shows a live risk map, a replay of the 2022 storm, current NWS warnings and an alert
-sign-up (the text messages themselves are a stub).
+FloodWatch DFW forecasts which creeks next to low-water road crossings in Dallas-Fort Worth
+are about to reach high water, minutes to a few hours ahead. It reads 15-minute water levels
+from 39 USGS stream gauges and hourly rain from 10 airport weather stations. A gradient
+boosting model, trained on 10 years of history and stepping every 15 minutes, predicts how
+much each creek will rise in the next 1, 2 and 3 hours. If a creek is forecast to pass its
+high-water threshold, the crossings tied to that creek are flagged. Crossings themselves are
+not measured.
+
+**Headline model (chosen in Round 2 on 2024-25 validation only):** 15-minute steps,
+warning sensitivity f = -0.05 (`outputs/p15_headline.json`).
+- **August 21-22, 2022 Dallas storm** (never seen in training, replayed with only the data
+  that existed at each moment): **13 of the 19 gauges that flooded were warned before at
+  least one of their floods; 18 of 24 flood onsets were warned in advance**, median lead
+  30 minutes, 11 false alarms. Misses are the slow big rivers (Trinity at Dallas and below
+  Dallas, West Fork at Grand Prairie, East Fork near Crandall, Mountain Creek) and Turtle
+  Creek.
+- **2024-25 validation:** 253 of 321 onsets warned, 3.09 false alarms per gauge per year.
+- **Nationwide, unchanged DFW model:** Kerr County TX flood of July 4, 2025: 2 of 4
+  flooded gauges warned (Guadalupe at Hunt 45 min before flood stage); Kerrville's gauge
+  sent no readings in the hours before its flood. Milwaukee, Aug 2025: 6 of 8 flooded
+  gauges warned.
+- **Real data delays** cut this hard: live USGS data is a median 41 minutes old, and with
+  that delay only 8 of 24 Aug 2022 onsets are still warned in time (Round 2 item 5).
+
+The web app (English and Spanish) shows a live map, a 15-minute replay of the 2022 storm,
+official NWS warnings, per-crossing forecast charts, opt-in email/SMS alerts and a route
+guide that avoids flagged crossings. It never calls a crossing or route "safe".
+
+**Two scoring methods appear in this file.** Round 1 scored on hourly values (23 onsets in
+the 2022 storm). Round 2 scores minute-precisely on the 15-minute readings
+(`pipeline/scoring15.py`), which finds 24 onsets (one brief crossing happened between
+hours) and measures lead in minutes. Comparisons always use the same method on both sides.
+
+---
+
+## Round 2 changes
+
+The rule for every experiment: the August 2022 storm is the final exam. Every setting
+(threshold, features, model type, time step, warning sensitivity) was chosen on the
+2024-25 validation years only. A change became the headline only if it won on validation,
+by CSI = hits / (hits + misses + false alarms), which rewards catches and punishes both
+misses and false alarms. Test-storm numbers are reported for every experiment but never
+used to choose.
+
+### Item 1: Nationwide test (`pipeline/p8_nationwide.py`, `pipeline/nws_stages.py`)
+- The region is now a setting (`config.REGIONS`: bounding box, airport network, time zone,
+  event window). Only the event plus the 8 days before it is downloaded (the model needs a
+  7-day low).
+- The DFW-trained model runs unchanged. Thresholds are the **official NWS flood stages**
+  (NWS National Water Prediction Service API), because a new region has no 10-year history
+  for a 99.5th-percentile threshold.
+- **Datum check:** NWS crests vs USGS peaks agree within 0.03 ft wherever both have data
+  (`outputs/p8_*_datum_check.csv`). The exceptions are explained by missing USGS data:
+  Kerrville -3.22 ft (USGS gap at the peak), Comfort -0.88 ft.
+- **Kerr County / Guadalupe River, TX, July 2-8, 2025** (`outputs/p8_kerr_summary.json`,
+  `outputs/p8_kerr_hydrographs.png`):
+  - 30 stream gauges; 9 have an NWS flood stage. 25 kept reporting, 4 had gaps during the
+    flood, 1 sent nothing.
+  - Headline model: **5 onsets at 4 gauges; 3 warned, 2 missed, 2 false alarms**, median
+    lead 60 min. Guadalupe at Hunt was warned 45 min before flood stage (08:00 UTC Jul 4).
+    Medina at Bandera: 60 min. Guadalupe at Kerrville: missed. **Its gauge sent 0
+    readings in the 3 h to 1 h before its flood**, so no model could have warned from it.
+    Comfort: missed.
+  - Round 1 hourly model, same scoring: 2 of 5.
+- **Milwaukee, WI, Aug 8-13, 2025** (outside Texas; `outputs/p8_milwaukee_summary.json`):
+  - 21 stream gauges, 9 with an NWS flood stage.
+  - Headline: **10 onsets at 8 gauges; 8 warned (6 of 8 gauges), 2 missed, 6 false
+    alarms**, median lead 32.5 min. Round 1 hourly model: 9 of 10, 3 false alarms.
+- What it shows: a model trained only on DFW creeks transfers to the Texas Hill Country and
+  to Wisconsin without retraining. The biggest failure in Kerr County was gauges going
+  dark, not the model.
+
+### Item 2: Safety (see the next section for the full list)
+Green removed ("No forecast warning" in neutral gray), an always-visible "Never drive into
+water. Turn Around, Don't Drown." banner, "not measured directly" in every popup and
+alert, unknown instead of calm when data is missing or stale.
+
+### Item 3: Strict-check leak closed (`pipeline/p3_build_dataset.py`)
+- The strict model now has its own dataset. Stuck-sensor statistics, gauge-drop
+  decisions, rain-station checks and **high-water thresholds all come only from data
+  before Aug 10, 2022** (`outputs/p3_thresholds_main_vs_strict.csv`,
+  `outputs/p3_stuck_sensor_qc_strict.csv`). A gauge needs at least 6 months of training
+  hours to get a threshold.
+- Quality checks removed 0 hours inside the test storm in both datasets.
+- Hourly strict model (`outputs/p5_backtest_summary.json`): Aug 2022: **19 of 22 onsets
+  warned, 3 missed, 8 false alarms** (22 onsets because its thresholds differ). 2024-25
+  validation: 149 of 268, 2.14 false alarms per gauge-year.
+- 15-minute strict model (`outputs/p15_headline.json`): validation CSI 0.464 (headline
+  0.467); Aug 2022: 14 of 23, 7 false alarms.
+
+### Item 4: Flood stages, consecutive hours, trade-off curves, other storms
+(`pipeline/p9_warning_rules.py`, `pipeline/p10_storm_holdout.py`)
+- **NWS flood stage vs 99.5th percentile**, on the 14 DFW gauges that have one (13 from
+  NWS, 1 from USGS): with the NWS stage, the hourly model's validation CSI is 0.636 vs
+  0.383 (13 vs 52 false alarms). Headline model: 0.671 vs 0.369
+  (`outputs/p9_nws_vs_p995.csv`, `outputs/p15_headline.json`). **Not adopted**, because
+  crossings flood well below the official river flood stage, and only 14 of 39 gauges
+  have one.
+- **Consecutive warning hours:** requiring 2 in a row catches only 53 of 307 validation
+  onsets (vs 171). Flash floods rise too fast. Not adopted.
+- **Misses vs false-alarm curve:** `outputs/p9_tradeoff.png` / `.csv` sweep the warning
+  sensitivity f (warn if forecast max >= threshold - f x (threshold - 7-day low)). For the
+  hourly model, validation CSI peaks at f = 0 (Round 1 rule kept). For the 15-minute model
+  it peaks at f = -0.05 (`outputs/p12_tune15.json`).
+- **Leave-one-storm-out** on the 6 biggest other storms, each retrained without a 31-day
+  window around it (`outputs/p10_storm_holdout.csv` / `.png`): gradient boosting 70 of 97
+  onsets, 49 false alarms (CSI 0.48); linear 65 of 97, 35 false alarms (CSI 0.49). The
+  two are about even on CSI; boosting catches more, linear raises fewer alarms.
+
+### Item 5: Real data delay (`pipeline/latency_probe.py`, `pipeline/p11_latency.py`)
+- **Measured** (`outputs/p11_latency.json`, `outputs/p11_latency.png`): the DFW gauges
+  on USGS's `latest-continuous` service were polled every 5 minutes. 191 successful polls
+  covered **15.5 hours** (Dec 3-5, 2026). There were two gaps: 1.4 h, and 22.2 h when the
+  computer restarted. Both are listed in the output file.
+  - **Data age** (how old the newest available reading is at a random moment, 36 working
+    gauges): **median 41 min, 90th percentile 66 min**, max 82 min.
+  - **Ingest delay** (reading time to when it entered the USGS database): median 12.5
+    min, 90th percentile 20 min. The rest of the age is consistent with gauges sending readings in
+    batches about once an hour (the probe sees only the newest reading, so this is inferred).
+  - 3 gauges were offline for over a day (08053025, 08053090, 08061750); they show as
+    Unknown in the app.
+  - The live job agrees: in the Dec 5 test the newest readings were 22-67 min old.
+- **Delayed backtest:** every warning's issue time is shifted by the measured delay
+  (minute-precise scoring):
+
+| Delay | Model | Aug 2022 warned | False alarms | 2024-25 validation warned | Validation CSI |
+|---|---|---|---|---|---|
+| none | headline 15-min | 18 of 24 | 11 | 253 of 321 | 0.467 |
+| none | Round 1 hourly | 20 of 24 | 8 | 179 of 321 | 0.393 |
+| 41 min (median) | headline 15-min | **8 of 24** | 11 | 135 of 321 | 0.249 |
+| 41 min (median) | Round 1 hourly | 8 of 24 | 9 | 110 of 321 | 0.241 |
+| 66 min (90th pct.) | headline 15-min | 4 of 24 | 12 | 80 of 321 | 0.144 |
+| 66 min (90th pct.) | Round 1 hourly | 5 of 24 | 10 | 67 of 321 | 0.144 |
+
+- **What it means:** this is the project's biggest real-world limit. The forecasts
+  typically lead floods by 30-45 minutes, and live data is already about 41 minutes old
+  when it arrives, so **at the median delay, more than half the Aug 2022 warnings would
+  have come too late** (8 of 24 still in time). The headline stays ahead of the hourly model on
+  validation with delay (0.249 vs 0.241). The fix isn't a better model of the same data:
+  it is fresher data (gauges that report every few minutes, city crossing sensors) or
+  inputs that see further ahead (radar nowcasts). An untested idea: re-tune the warning
+  sensitivity on validation *with* the delay applied, trading more false alarms for
+  earlier warnings.
+
+### Item 6: Lead-time experiments (`pipeline/p12_experiments.py`)
+Full table: `outputs/p12_experiments.md`, chart `outputs/p12_experiments.png`. Validation
+CSI decides:
+
+| Experiment | Validation CSI | Decision |
+|---|---|---|
+| Round 1 hourly model (precise scoring) | 0.393 | reference |
+| **15-minute steps, f tuned to -0.05** | **0.467** | **new headline** |
+| 15-minute steps, f = 0 | 0.423 | beaten by the tuned version |
+| 1-6 hour horizons | 0.367 | not adopted |
+| One model per gauge, 6 biggest rivers (4 validation onsets) | 0.571 vs pooled 0.667 | not adopted (lower error, but fewer catches) |
+| MRMS radar, hourly, radar years only | 0.380 vs 0.346 without | helps on equal data |
+| MRMS radar, 15-min, radar years only | 0.420 vs 0.403 without | helps on equal data |
+| MRMS radar, 15-min, all years (radar blank before Oct 2020) | 0.463 vs 0.467 headline | not adopted |
+| USGS rain gauges, 2023 only | 0.261 vs 0.238 without | helps on equal data; too little history |
+
+- **15-minute steps** win because warnings can start between hours and short urban
+  creeks are tracked more closely. Aug 2022 for the new headline: 18 of 24 warned, 11
+  false alarms, median lead 30 min. **On the test storm the Round 1 hourly model did
+  better (20 of 24, 8 false alarms, CSI 0.625 vs 0.514).** We keep the validation winner
+  anyway, because choosing by the test storm would break the rule. The headline misses the
+  slow big rivers, which had no floods in 2024-25 for validation to reward.
+- **Radar (MRMS):** the practical span is **Oct 14, 2020 to Oct 2025**. The NOAA AWS
+  archive of the MultiSensor QPE Pass2 product starts in Oct 2020. A 10-year radar
+  history would be terabytes, so each hourly grid is averaged over each gauge's drainage
+  basin (from USGS NLDI) and only those averages are kept (`mrms_archive.py`, 44,235 hours,
+  83 missing). Radar is fed to the model **1 hour late**, because NOAA publishes Pass2
+  about 57 minutes after each hour (measured from the archive's file times). Radar helps
+  whenever training years are equal, but 5 years of radar can't beat 9 years of training
+  without it.
+- **USGS rain gauges** exist only from 2023 in the new API (`usgs_rain_download.py`, 38
+  gauges, downloaded at 1 request per minute). They help (+0.023 CSI) when both models
+  train on 2023 only, but one training year is far too little. No Aug 2022 test is
+  possible. Worth revisiting in a few years.
+
+### Item 7: Road elevation at crossings (`pipeline/p13_crossing_elevation.py`)
+- A crossing gets a road-height threshold only where that is physically valid:
+  1. it is a ford, so bare-earth lidar includes the road (for bridges the deck is
+     removed);
+  2. its gauge is on the same creek;
+  3. it is within 3 km of the gauge;
+  4. the gauge's datum is published.
+- Funnel: 937 crossings → 350 fords with a modeled gauge → 10 on the same creek → **3
+  within 3 km**.
+- Road height from USGS 3DEP 1 m lidar, gauge zero from USGS (NAVD88). The creek drop
+  between the gauge and the crossing is also from lidar.
+- Two automatic physical checks: the road must normally be dry, and the creek slope must
+  be 0-2%. They reject Hall St (slope 6%) and Turtle Creek Dr (the creek would have to
+  rise going downstream). In both cases the lidar points missed the channel.
+- **Only Oak Grove Rd over Deer Creek passes:** water reaches the road at about 14.3 ft on
+  the Deer Creek at IH-35W gauge (gauge zero 647.49 ft NAVD88, ±0.27 ft). In 2024-25
+  that happened 5 times. The headline model warned before 4 of them (leads 15-75 min) with
+  no false alarms (`outputs/p13_crossing_elevation.png`). That gauge didn't exist in 2022.
+- Limits: one crossing is an example, not a validation. The lidar date may not match the
+  current road. Water-surface slope during a flood differs from the bed slope. Culverts
+  can clog.
+
+### Item 8: App infrastructure
+- **Supabase:** `supabase/schema.sql` holds live predictions, sign-ups (with language and
+  unsubscribe token) and an alert log. Row Level Security: the public key can only read
+  predictions, add a sign-up and call `unsubscribe(token)`. The secret key is used only by
+  the GitHub Action, never by the web app.
+- **GitHub Action** `.github/workflows/live.yml`: every 30 minutes runs `p7_live.py`
+  (forecasts → Supabase) then `p14_notify.py` (alerts).
+- **Alerts** (`p14_notify.py`): Brevo email (free tier) and Twilio SMS when keys exist, a
+  logged stub otherwise. No repeat within 6 h unless the state gets worse. Never an "all
+  clear". Contacts are masked in logs. Tested end to end with fake example.com / 555
+  contacts.
+- **Popup forecast chart** (level now and +1/+2/+3 h with the threshold line), **Spanish
+  version** (`?lang=es`, remembered per browser; slogan "Voltéese, no se ahogue" as used
+  by the NWS), **Vercel-ready** (file tracing for the API routes; env example).
+- **Live-forecast test** (Dec 5, 2026, 03:36 UTC): 36 gauges forecast from real USGS and
+  airport data, all "no forecast warning" on a dry night. That test found and fixed a bug.
+  pandas 3 keeps empty cells in `stack()`, so live.json labeled the newest reading with the
+  current time even when it was an hour old, which would have hidden stale data. After the
+  fix the newest readings were 22-67 min old (median 37).
+- Not done (needs your keys): connecting Supabase, Brevo, Twilio and Vercel. See "Keys"
+  in How to run.
+
+### Item 9: Route guide (`app/src/app/api/route/route.ts`)
+- Uses the free FOSSGIS Valhalla server (OpenStreetMap data). It asks for a route that
+  avoids small squares (±30 m) around every crossing currently orange or red, re-checks
+  the result, and repeats up to 5 rounds.
+- The app says how many flagged crossings were avoided, any it **could not** avoid ("Do
+  not use this route"), and how many unflagged low-water crossings the route still
+  passes. It is labeled a guide, never a "safe route", with Turn Around, Don't Drown.
+- Tested: with Hall St over Turtle Creek flagged, the route detours (closest approach
+  28 m → 42 m). At the replay's peak (474 flagged crossings), an Arlington → Grand Prairie
+  route avoids the 1 flagged crossing on its path.
+- Limits: a free public server (no uptime promise, 45 s timeout), and it only knows the
+  crossings this model flags, not other flooded roads or closures.
+
+### Item 10: DEMO.md
+Reworked for a video of at most 4 minutes (aim 3:40), leading with gauge-level numbers
+and including the nationwide test. It is an outline, not a script, and not a project
+summary.
+
+---
+
+## Safety design choices
+
+Every choice below is in the code; file names given for checking.
+
+1. **No green, ever.** The calm state is "No forecast warning" in neutral slate gray,
+   because green reads as "safe to drive" (`app/src/lib/types.ts` STATE_COLORS,
+   `lib/i18n.ts` states).
+2. **Always-visible banner:** "Never drive into water. Turn Around, Don't Drown." It is
+   also in Spanish, with the NWS wording, and cannot be dismissed (`FloodApp.tsx`).
+3. **"Not an official warning"** line under the banner: student research forecast;
+   follow official warnings and road closures.
+4. **Every popup says the crossing is not measured directly**, names the gauge it relies
+   on, how it is matched (same creek / same network / different creek) and the distance.
+5. **Unknown, never calm, when we don't know** (`lib/risk.ts`):
+   - no gauge data, or live data older than 3 hours → Unknown (dashed outline);
+   - weak matches (no gauge on the crossing's own creek) never show "no warning" or
+     "rising", only orange/red when the nearby gauge is flagged.
+6. **Whole-map stale check:** if the live forecast itself is over 3 hours old, every
+   crossing shows Unknown with a banner.
+7. **Official NWS warnings come first:** any active NWS flood warning for the 9 counties
+   shows as a red banner above our own forecast.
+8. **Replay is labeled** "historical replay, not current conditions" so a screenshot
+   can't be mistaken for live data.
+9. **Alerts never say "all clear"** or "the water has gone down", because a missing alert
+   must never read as permission (`p14_notify.py`). Sign-up consent text says alerts
+   can be late or wrong.
+10. **Alert texts include** the crossing, the gauge, "not measured directly", "Turn
+    Around, Don't Drown", and for weak matches a note that the gauge is on a different
+    creek.
+11. **No alert spam:** at most one alert per crossing per 6 hours unless the state gets
+    worse, so people don't learn to ignore them.
+12. **Route guide is never "safe":** it is labeled a guide, lists flagged crossings it
+    could not avoid ("Do not use this route") and counts unflagged crossings still on the
+    route.
+13. **Privacy:** phone numbers and emails can't be read with the public key (Row Level
+    Security), are masked in logs, and every message has a one-click unsubscribe (email)
+    or STOP (SMS).
+14. **The secret database key never goes in the web app**, only in GitHub Actions
+    secrets.
+15. **Honest limits are on screen:** "Crossings are not measured directly"; the live
+    data delay is shown via each gauge's reading time in the popup.
 
 ---
 
@@ -228,9 +501,10 @@ predictions are compared with what really happened.
 - **Miss:** no warning in the 3 hours before an onset.
 - **False alarm:** a stretch of warning hours where the water never reached the threshold
   within 3 hours of any of them.
-- **Risk colors** (map): green = normal; yellow = elevated (the level now, or the
-  predicted level, is past halfway from the 7-day low to the threshold); orange = warning;
-  red = at or above the threshold now.
+- **Risk colors** (map; renamed in Round 2 for safety): gray = no forecast warning (never
+  green); yellow = water rising (the level now, or the predicted level, is past halfway
+  from the 7-day low to the threshold); orange = flood forecast within 3 h; red = gauge at
+  flood level now.
 
 **Results:** see section 3.
 
@@ -254,29 +528,39 @@ had already happened, the same as if it had been running live in 2022."
     features, and runs the model.
   - It writes `live.json`, and also writes to Supabase if keys are set. Run it on a
     schedule.
-  - Last test run (Nov 30, 2026, 1 AM): 36 gauges predicted, all normal.
+  - Since Round 2 it uses the 15-minute headline model (`data/live/model15.joblib`,
+    settings in `data/live/settings.json`). Last test: Dec 5, 2026 (Round 2 item 8).
 - **Alerts:** click a crossing → "Watch this crossing" → enter a phone number or email.
   - Sign-ups go to Supabase if it's configured, otherwise to `app/data/signups.json`.
-  - `POST /api/notify` checks the latest predictions against sign-ups and "sends" a text
-    message for any watched crossing at warning level or higher.
-  - Texting is a stub: it prints the message to the server log.
+  - Round 2: alerts are sent by `pipeline/p14_notify.py` from the GitHub Action (the
+    old `/api/notify` route was removed), by real email/SMS when keys exist.
 - **Security:** in Supabase, the public can read predictions and add a sign-up, but can
   never read anyone's phone number or email (row-level security).
 - **Tested:** lint, production build, and every API route against a running server.
 
-**Safe routing (stretch goal): not built.** The core pieces work, but routing would need a
-road network with travel times. It would also show routes based on a model whose
-crossing-level accuracy can't be verified (see section 6). We decided a half-finished
-routing feature would weaken the project more than it helps.
+**Safe routing:** skipped in Round 1. Built in Round 2 as a route *guide* only (Round 2
+item 9).
 
 ### Phase 7: Demo prep
 
-`DEMO.md` has a 3-minute video outline and a table of key numbers, each with its source
-file. It is not a project summary; that's yours to write.
+`DEMO.md` has the video outline (Round 2: at most 4 minutes) and a table of key numbers,
+each with its source file. It is not a project summary; that's yours to write.
 
 ---
 
 ## 3. Results
+
+**This section is the Round 1 hourly model with hourly scoring**, kept for the record and
+because the Round 2 experiments compare against it. The current headline (15-minute
+model) results are in the Overview and Round 2 item 6. Its full output is
+`outputs/p15_headline.json`, with charts `outputs/p15_hydrographs.png` and
+`outputs/p15_lead_times.png`.
+
+**Headline crossing results:** of the 166 trusted crossings whose gauge flooded, 80 were
+warned first (Round 1 model: 157). Of the 86 not warned, 79 are tied to the five missed
+big-river and Mountain Creek gauges (Trinity below Dallas 27, Mountain Creek 22, Trinity at
+Dallas 12, West Fork at Grand Prairie 11, East Fork near Crandall 7) and 7 to Turtle Creek
+(`outputs/p15_crossing_results.csv`).
 
 ### Gauges
 - 48 stream gauges with gage height in the DFW box; 40 recorded the Aug 2022 storm.
@@ -398,8 +682,22 @@ From `outputs/p5_backtest_summary.json`:
 30. **Four risk levels** (normal / elevated / warning / flooding), so people see "getting worse" before "warning."
 31. **Next.js + Leaflet + OpenStreetMap tiles.** Free, no API key. The first choice, CARTO tiles, now requires a key.
 32. **App works without Supabase** (reads local files), so the demo never depends on an online database.
-33. **SMS stub** instead of a real texting service (allowed by your spec; avoids cost and keys).
-34. **Skip safe routing** (stretch goal; reasons in Phase 6).
+33. **SMS stub** instead of a real texting service (Round 1; Round 2 adds Twilio and Brevo, with the stub as fallback).
+34. **Skip safe routing** (Round 1; Round 2 builds a route *guide*).
+
+**Round 2 decisions**
+
+35. **Choose everything on 2024-25 validation by CSI**; the 2022 storm is only reported.
+36. **Minute-precise scoring** (`scoring15.py`) for all Round 2 comparisons, so 15-minute and hourly models are judged the same way.
+37. **New headline: 15-minute steps with f = -0.05**, because it won on validation (0.467 vs 0.393), even though the hourly model did better on the test storm.
+38. **Keep the 99.5th-percentile threshold**, not NWS flood stage, for DFW: crossings flood below river flood stage, and only 14 of 39 gauges have one. NWS flood stage is used for the nationwide test, where no history exists.
+39. **No consecutive-hours rule**: it throws away most catches.
+40. **Radar fed 1 hour late** to match NOAA's real publication delay; radar and USGS rain kept as reported experiments only.
+41. **Road elevation only where physically valid**, with automatic checks that reject implausible lidar results (1 of 3 candidates kept).
+42. **Alerts sent from a GitHub Action in Python**, not from the web app, so the secret database key never touches the website.
+43. **Brevo for email** (free tier, simple HTTP API) and **Twilio for SMS**, each falling back to a logged stub when its key is missing.
+44. **Valhalla (FOSSGIS) for routing**: free, OpenStreetMap-based, no key, and it supports avoid-areas.
+45. **Back off, never work around rate limits**: the USGS rain download ran at 1 request per minute after the API temporarily blocked this computer.
 
 ---
 
@@ -437,133 +735,182 @@ From `outputs/p5_backtest_summary.json`:
 11. **No South Mesquite Creek gauge** exists in the USGS list, so that creek has no
     direct gauge.
 12. **West Fork Trinity at Grand Prairie has a sensor gap at the storm's peak.**
-13. **Supabase and real text messages aren't connected** (no accounts or keys were
-    created for you). The app falls back to local files; `supabase/schema.sql` and
-    `app/.env.example` are ready for when you set it up.
-14. **Safe routing was not built** (Phase 6).
+13. **Supabase, email and SMS aren't connected yet** (they need your keys; see How to
+    run). Everything falls back to local files and a logged stub until then.
+14. **Safe routing** was skipped in Round 1; built as a guide in Round 2.
+
+**Round 2 problems**
+
+15. **The USGS API blocked this computer temporarily** (firewall "Request blocked")
+    after heavy downloading. Fallback: stopped all USGS jobs, waited, then resumed at 1
+    request per minute with long back-offs.
+16. **Kerr County gauges went dark in the flood.** 4 had gaps, and Kerrville sent nothing
+    in the hours before its flood. Reported per gauge (`readings_in_3h_to_1h_before_each_onset`).
+17. **Milwaukee gauges had no flood stage in USGS metadata.** Fallback: the NWS NWPS API,
+    with a datum check against USGS peaks.
+18. **The radar download kept stalling** (a worker process died and the pool waited
+    forever). Fixed with timeouts and retries per hour. NLDI had no basin for one gauge
+    (08061551), so a fallback by river-segment ID was added.
+19. **15-minute data files were committed to git by mistake** (about 106 MB). Untracked
+    before anything was pushed. They are still in local history; if you want a smaller
+    repo before pushing, ask me to rewrite that commit.
+20. **Lidar gave impossible road heights** at 2 of 3 candidate crossings. Fixed by adding
+    physical checks instead of trusting the numbers.
+21. **The routing service ignored "avoid this point"** requests. Fixed by avoiding small
+    squares around each flagged crossing instead.
+22. **The Mac restarted mid-run** and killed the downloads and the delay probe. All jobs
+    resumed from the cache. The probe has a 22-hour gap, which is reported.
+23. **Live reading times were wrong** (pandas 3 `stack()` change; Round 2 item 8). Fixed.
 
 ---
 
-## 6. Weak spots a judge might poke at (and how to fix them)
+## 6. Weak spots a judge might poke at (and how to answer)
 
-1. **"One hour of warning isn't much."** True. The median lead is 1 hour, and only 1
-   crossing got 3. Part of this is the hourly time step: the warning can't start
-   between hours. *Fix:* use 15-minute steps; add a radar "nowcast" (where rain will be in
-   the next hour) as a feature.
-2. **"Crossings aren't measured, so how do you know a crossing flooded?"** We don't. We know
-   its gauge passed a high-water level. 656 of 937 crossings only have weak matches. *Fix:*
-   get each crossing's road height and compare it to the creek level; partner with a city
-   that has sensors at crossings to check.
-3. **"Your threshold isn't the official flood stage."** Correct, it's a statistical stand-in
-   (the level exceeded 0.5% of the time). *Fix:* use NWS flood stages where they exist (13
-   gauges) and compare.
-4. **"It's one storm."** The test storm has 23 onsets, a small sample. *Answer:* the
-   2024-25 validation adds 307 onsets and shows the same pattern. *Fix:* leave out more past
-   storms one at a time and test on each.
-5. **"Did it peek at the future?"** *Answer:* splits by time, the whole month held out, and a
-   strict model trained only on pre-storm data that scores almost the same (17 vs 19 caught;
-   RMSE 1.048 vs 0.966 at 1 h high water).
-6. **"Rain data is thin."** 10 airports for the whole metro, and one failed during the storm.
-   *Fix:* use MRMS radar as a model input (needs a lot of downloading), or the USGS rain
-   gauges from 2023 on.
-7. **"In real life, data arrives late."** Readings reach the USGS API some time after they're
-   measured. The backtest assumed they arrive instantly, which makes lead times look a little
-   better than they'd be live. *Fix:* measure the typical delay with `p7_live.py` and re-run
-   the backtest with each reading delayed by that much.
-8. **"9 false alarms in one storm, 2 per gauge per year."** People stop trusting alarms
-   that cry wolf. *Fix:* require two consecutive warning hours, or tune the threshold to
-   trade misses for false alarms and show that trade-off as a curve.
-9. **"Persistence can't warn at all, so beating it is easy."** True for warnings. That's why
-   the main comparison is against linear regression: same catches, 25% fewer false alarms
-   in the storm and 41% fewer in validation.
-10. **"Does it work for managed rivers?"** Several gauges are below dams (Lake Ray Hubbard,
-    Benbrook, Lewisville). Dam releases aren't in the model. *Fix:* add reservoir release
-    data.
-11. **"Gradient boosting barely beats linear on catches."** True. Its advantage is fewer
-    false alarms and lower error at high water, not more catches.
+1. **"Real data arrives late, so your lead times are too good."** Correct, and measured.
+   Live USGS data is a median 41 min old (90th percentile 66 min). With that delay, the
+   Aug 2022 storm drops from 18 to 8 of 24 warned in time (item 5). *Fix:* the delay is
+   mostly USGS's own pipeline (gauges send readings in batches), so it's outside our control; partner data (city sensors that
+   report every few minutes) or radar nowcasts are the way around it.
+2. **"The new headline did worse on the 2022 storm than the old model."** True (18 vs 20
+   of 24 warned, 11 vs 8 false alarms). It won on 2024-25 validation, and choosing by the
+   test storm would be cheating. Both results are reported.
+3. **"It misses the big rivers."** The headline missed Trinity at Dallas, Trinity below
+   Dallas, West Fork at Grand Prairie, East Fork near Crandall and Mountain Creek. 2024-25
+   had no big-river floods, so validation couldn't reward catching them. *Fix:* per-gauge
+   models for big rivers (helped error in item 6, not catches yet), or the NWS river
+   forecasts for those few gauges, which already exist.
+4. **"Crossings aren't measured, so how do you know a crossing flooded?"** We don't. We
+   know its gauge passed a high-water level. Road height could be checked for only 1 of
+   937 crossings (item 7). *Fix:* partner with a city that has sensors at crossings.
+5. **"Your threshold isn't the official flood stage."** On purpose: crossings flood below
+   river flood stage. With the NWS stage the model scores higher (CSI 0.67 vs 0.37 on the
+   14 gauges that have one), and that's what the nationwide test uses.
+6. **"Did it peek at the future?"** Splits by time, the month around the storm held out,
+   and a strict model whose data, cleaning and thresholds are all from before Aug 10, 2022:
+   validation CSI 0.464 vs 0.467 for the headline.
+7. **"It's one storm."** Also: 321 validation onsets, 6 other big storms left out one at a
+   time (70 of 97 warned), and two floods in other states/regions (Kerr County, Milwaukee).
+8. **"Too many false alarms."** 3.09 per gauge per year at the chosen setting. The
+   trade-off curve (`outputs/p9_tradeoff.png`) shows the cost of fewer: every step down
+   in alarms loses catches. Alerts are limited to one per crossing per 6 hours.
+9. **"Gauges fail in big floods."** Kerrville went dark before its flood. The app shows
+   Unknown, never calm, when data is over 3 hours old.
+10. **"Rain data is thin."** 10 airports for the metro. Radar and USGS rain gauges each
+    helped on equal data, but have too little history (5 years and 1 year) to beat the
+    10-year model yet.
+11. **"Does it work for managed rivers?"** Several gauges are below dams. Dam releases
+    aren't in the model. *Fix:* add reservoir release data.
+12. **"A free routing server isn't reliable."** True. The route guide is a guide, says
+    so, and fails visibly ("did not answer").
 
 ---
 
 ## 7. How to run it, step by step
 
 **You need:** a Mac or PC, Python 3.13, Node.js 20+ (you have it through `nvm`), Git, and
-about 3.5 GB of disk space (2.5 GB of downloaded data, plus Python and app packages).
+about 4 GB of disk space.
 
-1. **Open a terminal in the project folder**
+### Reproduce the results
+1. **Set up Python** (one time)
    ```bash
    cd ~/floodwatch
-   ```
-2. **Set up Python** (one time)
-   ```bash
    python3.13 -m venv .venv
    .venv/bin/pip install -r requirements.txt
    ```
-3. **Optional but faster:** get a free API key at https://api.data.gov/signup/ and run
-   `export USGS_API_KEY=your-key` before the download steps.
-4. **Phase 1:** find gauges and plot the storm
+2. **Optional but faster:** a free key from https://api.data.gov/signup/, then
+   `export USGS_API_KEY=your-key` in the terminal before downloading.
+3. **Round 1 pipeline** (downloads are cached; without a key they take many hours)
    ```bash
    cd pipeline
    ../.venv/bin/python p1_gauges.py
-   ```
-5. **Phases 2 and 3a:** downloads (slow without a key: about 14 hours. Safe to stop and
-   restart, because everything is cached)
-   ```bash
-   cd ..
-   ./run_downloads.sh
-   cd pipeline
-   ```
-6. **Phase 3b:** build the dataset (a few minutes)
-   ```bash
+   cd .. && ./run_downloads.sh && cd pipeline
    ../.venv/bin/python p3_build_dataset.py
-   ```
-7. **Phase 4:** train and compare models (a few minutes)
-   ```bash
    ../.venv/bin/python p4_model.py
-   ```
-8. **Phase 5:** backtest, charts, animation
-   ```bash
    ../.venv/bin/python p5_backtest.py
    ```
-9. **Phase 6:** export data for the app, and optionally fetch live predictions
+4. **Round 2 pipeline**
    ```bash
-   ../.venv/bin/python p6_export_app.py
-   ../.venv/bin/python p7_live.py
+   ../.venv/bin/python build_15min.py                 # 15-minute series from the cache
+   ../.venv/bin/python p9_warning_rules.py            # item 4
+   ../.venv/bin/python p10_storm_holdout.py           # item 4
+   for e in baseline step15 tune15 tune_hourly horizon6 pergauge; do ../.venv/bin/python p12_experiments.py $e; done
+   ../.venv/bin/python mrms_archive.py                # radar archive (large download)
+   ../.venv/bin/python p12_experiments.py mrms && ../.venv/bin/python p12_experiments.py mrms15 && ../.venv/bin/python p12_experiments.py mrms15_full
+   ../.venv/bin/python usgs_rain_download.py          # slow on purpose: 1 request/minute
+   ../.venv/bin/python p12_experiments.py usgsrain
+   ../.venv/bin/python p12_experiments.py report
+   ../.venv/bin/python p15_headline.py                # headline backtest + replay states
+   ../.venv/bin/python p13_crossing_elevation.py      # item 7
+   ../.venv/bin/python p8_nationwide.py kerr && ../.venv/bin/python p8_nationwide.py milwaukee
+   ../.venv/bin/python latency_probe.py 12 5          # 12 hours, every 5 minutes
+   ../.venv/bin/python p11_latency.py                 # item 5
+   ../.venv/bin/python p6_export_app.py               # app data
+   ../.venv/bin/python p7_live.py                     # one live forecast now
    ```
-10. **Run the app**
-    ```bash
-    cd ../app
-    npm install
-    npm run dev
-    ```
-    Open http://localhost:3000. If `npm` isn't found, run `nvm use 24` first.
-11. **Optional, Supabase:**
-    - Create a free project at supabase.com.
-    - Paste `supabase/schema.sql` into its SQL editor and run it.
-    - Copy `app/.env.example` to `app/.env.local` and fill in the URL and anon key.
-    - To have `p7_live.py` upload live predictions, set `SUPABASE_URL` and
-      `SUPABASE_SERVICE_ROLE_KEY` in your terminal. Never put the service role key in the
-      app.
-12. **Optional, keep live data fresh:** run `p7_live.py` every 15-30 minutes (cron or a
-    GitHub Action), then `POST /api/notify` to check alerts.
+5. **Run the app locally**
+   ```bash
+   cd ../app
+   npm install
+   npm run dev
+   ```
+   Open http://localhost:3000 (Spanish: http://localhost:3000/?lang=es). If `npm` isn't
+   found, run `nvm use 24` first.
+
+### Keys: what goes where
+Never paste a key into a chat, a commit or the app's code.
+
+| Key | Where to get it | Where it goes |
+|---|---|---|
+| `SUPABASE_URL` | Supabase → Project Settings → API (Data API) | `app/.env.local`, Vercel env vars, GitHub secret |
+| `SUPABASE_PUBLISHABLE_KEY` (public) | Supabase → Project Settings → API Keys → Publishable key | `app/.env.local`, Vercel env vars |
+| `SUPABASE_SECRET_KEY` (secret) | Supabase → Project Settings → API Keys → Secret key | **GitHub secret only.** Never in the app, `.env.local` or Vercel |
+| `BREVO_API_KEY` | Brevo → SMTP & API → API keys | GitHub secret |
+| `ALERT_FROM_EMAIL` | an email address you verified as a sender in Brevo | GitHub secret |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | Twilio Console home page | GitHub secrets |
+| `TWILIO_FROM_NUMBER` | the Twilio phone number you buy/get on trial (format +1...) | GitHub secret |
+| `USGS_API_KEY` (optional) | https://api.data.gov/signup/ | GitHub secret |
+| `APP_URL` | your Vercel site URL, e.g. https://floodwatch-xyz.vercel.app | GitHub **variable** (not secret), for unsubscribe links |
+
+Steps:
+1. **Supabase:** SQL Editor → paste `supabase/schema.sql` → Run. Then copy
+   `app/.env.example` to `app/.env.local` and fill in the two public values.
+2. **GitHub:** create a repository, push this project. Repository → Settings → Secrets and
+   variables → Actions: add the secrets above under "Secrets" and `APP_URL` under
+   "Variables". Then Actions → "Live forecast and alerts" → Run workflow, to test.
+   A public repository gets unlimited Action minutes; a private one gets 2,000 free
+   minutes a month, and this job uses roughly 1,400-2,900 (every 30 min, 1-2 min each),
+   so a private repo may need the schedule changed to hourly.
+3. **Vercel:** sign in with GitHub → Add New → Project → import the repo → set **Root
+   Directory = `app`** → add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` under
+   Environment Variables → Deploy. Put the resulting URL in the `APP_URL` variable.
+4. **Twilio trial accounts** can only text numbers you've verified in the console, and
+   messages start with "Sent from your Twilio trial account". Texting the public needs a
+   paid account and US A2P 10DLC registration.
 
 ---
 
-## 8. Possible changes (tell me "do 3, 5 and 8")
+## 8. Status of the "possible changes" list
 
-1. Use 15-minute time steps instead of hourly (more lead-time precision; 4× more data).
-2. Add a 6-hour horizon to look further ahead.
-3. Use the official NWS flood stage as the threshold where one exists, and compare results.
-4. Add MRMS radar rain as a model input for the test storm and recent years.
-5. Add USGS rain gauges (2023 onward) as extra rain inputs.
-6. Measure how late live readings arrive, and re-run the backtest with that delay.
-7. Require 2 warning hours in a row before alerting, and report how misses and false alarms change.
-8. Draw a "misses vs false alarms" trade-off curve by sweeping the warning threshold.
-9. Test on other big storms too (for example Oct 2015, Sep 2018, Oct 2023) using leave-one-storm-out.
-10. Train one model per gauge for the biggest rivers and compare to the pooled model.
-11. Add road elevation at each crossing so "the creek is high" becomes "the road is under water."
-12. Connect Supabase for real and schedule `p7_live.py` with a GitHub Action.
-13. Connect a real text-message service (for example Twilio) in place of the stub.
-14. Build the safe-routing stretch goal (route around crossings at warning or flooding).
-15. Show each crossing's forecast chart (level now + 1/2/3 h) in its map popup.
-16. Add a Spanish version of the app.
-17. Deploy the app online (for example Vercel) so judges can open a link.
+| # | Change | Status |
+|---|---|---|
+| 1 | 15-minute steps | Done; new headline (item 6) |
+| 2 | 6-hour horizon | Tested; worse on validation (item 6) |
+| 3 | NWS flood stage | Compared (item 4); used for the nationwide test |
+| 4 | MRMS radar input | Tested 2020-25; helps on equal data, not adopted (item 6) |
+| 5 | USGS rain gauges | Tested 2023 on; helps a little, too little history (item 6) |
+| 6 | Measured data delay | Done (item 5) |
+| 7 | Consecutive warning hours | Tested; hurts badly (item 4) |
+| 8 | Trade-off curve | Done (`outputs/p9_tradeoff.png`) |
+| 9 | Leave-one-storm-out | Done, 6 storms (item 4) |
+| 10 | Per-gauge models | Tested; not adopted (item 6) |
+| 11 | Road elevation | Done where valid: 1 crossing (item 7) |
+| 12 | Supabase + GitHub Action | Built; needs your keys |
+| 13 | Real texting | Built (Twilio + Brevo email); needs your keys |
+| 14 | Route guide | Built as a guide (item 9) |
+| 15 | Popup forecast chart | Done |
+| 16 | Spanish | Done |
+| 17 | Vercel deploy | Ready; needs your login |
+
+Ideas not done: reservoir release data for gauges below dams; a radar nowcast (where rain
+will be in the next hour); partnering with a city that has crossing sensors to check
+crossing-level accuracy.

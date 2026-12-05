@@ -1,76 +1,99 @@
-# Demo video: 3-minute outline + key numbers
+# Demo video: outline + key numbers (at most 4:00, aim for 3:40)
 
 This is an outline, not a script to read word for word. Put it in your own words.
-Every number below comes from files in `outputs/` (file named next to each one).
+Every number below comes from a file in `outputs/` (named in the table at the end).
+Lead with **gauges**, not crossings: gauges are what was actually measured.
 
-## Outline (about 3:00)
+## Outline (3:40)
 
-**0:00–0:20 — The problem (hook)**
-- Show: a photo or news clip of a flooded low-water crossing (find one you're allowed to use).
-- Say: most Texas flood deaths happen in vehicles, often at road crossings over creeks.
-  Signs say "Turn around, don't drown," but they don't tell you *which* crossing is about
-  to flood, or *when*.
+**0:00–0:20 — The problem**
+- Show: a photo or clip of a flooded low-water crossing (one you're allowed to use).
+- Say: most Texas flood deaths happen in vehicles, often at creek crossings. The sign
+  says "Turn Around, Don't Drown," but nothing tells drivers *which* crossing is about to
+  go under, or *when*.
 
 **0:20–0:45 — The idea**
-- Show: the app's map with all 937 crossings.
-- Say: USGS stream gauges measure creek levels every 15 minutes. If a model can predict
-  the level 1–3 hours ahead, every crossing near that creek can be warned *before* the water
-  gets there.
+- Show: the Live map with the red "Never drive into water" banner visible.
+- Say: USGS gauges measure creek levels every 15 minutes. If a model can see a creek is
+  about to hit high water, every low-water crossing on that creek can be flagged before
+  the water gets there.
 
-**0:45–1:15 — How it works (keep it simple)**
-- Show: `outputs/p1_event_all_gauges.png`, then `outputs/p4_feature_importance.png`.
-- Say: 10 years of hourly data, 39 gauges, 3.7 million gauge-hours. The model looks at how
-  fast the creek is rising, recent rain at nearby airports, upstream gauges, and time of
-  day and season. It predicts how much the level will change in 1, 2 and 3 hours.
-- Point out the top feature: how fast the creek rose in the last hour.
+**0:45–1:10 — How it works (keep it short)**
+- Show: `outputs/p4_feature_importance.png` for a few seconds.
+- Say: 10 years of DFW data, 39 gauges, a gradient boosting model that steps every 15
+  minutes and forecasts 1, 2 and 3 hours ahead. (The chart is from the first, hourly
+  version: its strongest signal was how fast the creek rose in the last hour.)
+- Say the rule: *every setting was chosen on 2024–25 data; the 2022 storm was the final
+  exam, never used to choose.*
 
-**1:15–2:10 — The proof: replaying August 2022 (the core of the video)**
-- Show: the app in **Replay** mode. Press Play. Let viewers see the rain (blue) arrive
-  and crossings turn yellow, then orange, then red.
-- Say: the model never saw this storm in training. We replay it hour by hour, giving the
-  model only what it would have known at each moment.
-- Show: `outputs/p5_backtest_hydrographs.png` (White Rock Creek or Mountain Creek panel).
-  Point out the orange shading: the warning came on *before* the black line crossed the
-  red threshold line.
-- Say the headline numbers (below).
+**1:10–2:05 — The proof: August 2022, replayed (the core)**
+- Show: the app on **Replay**, press Play. The rain (blue) arrives and crossings turn
+  yellow, orange, red.
+- Say: the model never saw this storm, and at each step it only knew what had happened
+  so far.
+- Say the headline: **13 of the 19 gauges that flooded were warned before they flooded.
+  Counting every flood, 18 of 24, usually about 30 minutes ahead**, with 11 false
+  alarms.
+- Show: `outputs/p15_hydrographs.png`, one small-creek panel; point to the warning
+  shading starting before the line crosses the threshold.
 
-**2:10–2:40 — Honest limits**
-- Show: `outputs/p5_lead_times.png`.
-- Say: the usual warning is about 1 hour, not 3. It missed 4 of 23 floods, including
-  Turtle Creek in Dallas, a small urban creek that jumped over its threshold within a
-  single hour (it later rose 5.5 feet in two hours). It raised 9 false alarms during the
-  storm. Crossings don't have their own sensors, so a crossing's risk comes from the
-  nearest gauge on the same river network.
+**2:05–2:40 — Does it work outside DFW? (nationwide test)**
+- Show: `outputs/p8_kerr_hydrographs.png`.
+- Say: the same model, not retrained, on the July 4, 2025 Guadalupe River flood in Kerr
+  County: **it warned the gauge at Hunt 45 minutes before flood stage.** 2 of the 4
+  flooded gauges were warned. The Kerrville gauge stopped sending data before its flood,
+  so no model could have warned from it.
+- Say: in Milwaukee, Wisconsin (Aug 2025): **6 of 8 flooded gauges warned.**
 
-**2:40–3:00 — The app and what's next**
-- Show: the **Live** tab (current conditions + NWS warnings), click a crossing, press
-  "Watch this crossing", and enter a phone number in the sign-up box.
-- Say what you'd do next (pick 1–2 from REVIEW.md section 8).
+**2:40–3:15 — Honest limits**
+- Show: `outputs/p11_latency.png`.
+- Say: live USGS data is usually about 40 minutes old by the time anyone can use it.
+  Replaying 2022 with that delay, only 8 of the 24 floods are still warned in time.
+  This is the biggest limit, and the fix is faster data, not a fancier model.
+- Say: it misses slow big rivers (the Trinity), and crossings aren't measured, only the
+  gauge on their creek.
+- Optional, one sentence: the model chosen on 2024–25 actually did a bit worse on the
+  2022 storm than the first version (18 vs 20 of 24), and we kept it anyway because the
+  test storm isn't allowed to choose.
+
+**3:15–3:40 — Built for safety, in English and Spanish**
+- Show: click a crossing → popup with the forecast chart and "not measured directly";
+  switch to Español; show the route guide avoiding a flagged crossing.
+- Say: no green "safe" color anywhere; unknown means unknown; the route is a guide, never
+  a safe route. End on the banner: **Never drive into water. Turn Around, Don't Drown.**
 
 ## Key numbers
 
 | What | Number | Source file |
 |---|---|---|
-| Stream gauges with gage height in the DFW box | 48 (40 recorded the Aug 2022 storm; 39 used after quality checks) | `data/processed/gauges.csv`, `outputs/p3_stuck_sensor_qc.csv` |
+| **Aug 2022: flooded gauges warned before flooding** | **13 of 19** | `outputs/p15_headline.json` (`per_gauge_event`) |
+| Aug 2022: flood onsets warned in advance | 18 of 24 (6 missed) | `outputs/p15_headline.json` (`event`) |
+| Aug 2022: median warning time | 30 min (mean 44 min when warned) | same |
+| Aug 2022: false alarms | 11 | same |
+| Aug 2022: missed gauges | Trinity at Dallas, Trinity below Dallas, W Fk Grand Prairie, E Fk Crandall, Mountain Ck, Turtle Ck | same |
+| First model (Round 1, hourly), same scoring | 20 of 24, 8 false alarms | same (`round1_hourly_model_same_scoring`) |
+| 2024–25 validation | 253 of 321 onsets warned; 3.09 false alarms per gauge per year | same (`validation`) |
+| Validation score (CSI) that chose the model | 0.467 vs 0.393 for the first model | `outputs/p12_experiments.md` |
+| **Kerr County, Jul 4 2025: flooded gauges warned** | **2 of 4** (5 onsets, 3 warned) | `outputs/p8_kerr_summary.json` |
+| Guadalupe at Hunt | warned 45 min before flood stage | same |
+| Kerr gauges that kept reporting during the flood | 25 of 30 (4 gaps, 1 no data) | same |
+| **Milwaukee, Aug 2025: flooded gauges warned** | **6 of 8** (10 onsets, 8 warned, 6 false alarms) | `outputs/p8_milwaukee_summary.json` |
+| Live USGS data age (median / 90th percentile) | 41 min / 66 min (15.5 h of polling, 36 gauges) | `outputs/p11_latency.json` |
+| Aug 2022 with that delay | 8 of 24 warned at a 41-min delay; 4 of 24 at 66 min | same |
 | Low-water crossings in the DFW box | 937 | `data/processed/crossings.csv` |
-| Crossings with a good or fair gauge match | 281 | `outputs/p5_backtest_summary.json` |
+| Trusted crossings whose gauge flooded / warned first | 166 / 80 | `outputs/p15_headline.json` (`crossings`) |
+| Strict check (all data, cleaning and thresholds from before Aug 10, 2022) | validation CSI 0.464 vs 0.467 | `outputs/p15_headline.json` (`strict_check`) |
+| Six other big storms, each left out of training | 70 of 97 onsets warned | `outputs/p10_storm_holdout.json` |
 | Training data | 2015–2025, 3,703,791 gauge-hours | `outputs/p3_dataset_summary.txt` |
-| Biggest rain day in the 10 years (average across airport gauges) | Aug 22, 2022: 5.46 in | `outputs/p3_dataset_summary.txt` |
-| Most radar rain anywhere in the box, Aug 20–25, 2022 | 15.30 in | Phase 2 output (`p2_rain_crossings.py`) |
-| Biggest creek rise during the storm | W Fk Trinity at Greenbelt Rd: 29.9 ft | Phase 1 output (`p1_gauges.py`) |
-| 1-hour forecast error at high water, Aug 2022 (lower = better) | Gradient boosting 0.97 ft, linear 1.11 ft, "no change" 1.50 ft | `outputs/p4_model_comparison.md` |
-| 3-hour forecast error at high water, Aug 2022 | Gradient boosting 3.02 ft, linear 3.32 ft, "no change" 3.99 ft | `outputs/p4_model_comparison.md` |
-| Floods (threshold crossings) during the storm | 23 at 19 gauges | `outputs/p5_backtest_summary.json` |
-| Warned in advance / missed | 19 / 4 | same |
-| Median warning time | 1 hour (most common), max 3 hours | same |
-| False alarms during the storm | 9 (linear model: 12) | same |
-| Trusted crossings whose creek flooded, and how many got a warning first | 157 of 166 | same |
-| 2024–25 test years: floods caught | 171 of 307 (linear: 175) | same |
-| 2024–25 false alarms per gauge per year | 2.04 (linear: 3.47) | same |
-| Model trained only on data before the storm | warned 17 of 23, 7 false alarms | same |
+| Biggest creek rise in the 2022 storm | W Fk Trinity at Greenbelt Rd: 29.9 ft | Phase 1 output (`p1_gauges.py`) |
 
 ## Things to have open before recording
 
-1. The app running (`npm run start` in `app/`), on the Replay tab, at the start of the timeline.
-2. `outputs/p5_backtest_hydrographs.png`, `outputs/p5_lead_times.png`, `outputs/p1_event_all_gauges.png`.
-3. `outputs/p5_event_animation.gif` as a backup in case the app misbehaves while recording.
+1. The app running (`npm run build && npm run start` in `app/`, or the Vercel link), on
+   the Replay tab at the start of the timeline. A second tab with `/?lang=es`.
+2. A route already tried once in the route guide (the free routing server can be slow on
+   the first request).
+3. `outputs/p15_hydrographs.png`, `outputs/p8_kerr_hydrographs.png`,
+   `outputs/p11_latency.png`, `outputs/p4_feature_importance.png`.
+4. `outputs/p5_event_animation.gif` as a backup if the app misbehaves while recording
+   (it shows the first, hourly model).
