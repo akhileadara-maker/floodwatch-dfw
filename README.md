@@ -61,6 +61,9 @@ pipeline/                    Python: data, features, models, backtests
   p14_notify.py              sends alerts (email / SMS / stub)
   p15_headline.py            backtest of the headline (15-minute) model + replay states
   mrms_archive.py, usgs_rain_download.py, build_15min.py   data builders
+  p16_dallas_frws.py         City of Dallas flood roadway warning sensors (live feed)
+  p17_delay_tuning.py        warning sensitivity re-tuned with the measured data delay
+  p18_flood_transmission.py  do gauges report faster during floods? (live probe)
 app/                         Next.js web app (map, replay, live, alerts, route guide, Spanish)
 supabase/schema.sql          database tables + Row Level Security
 .github/workflows/live.yml   live forecast + alerts every 30 minutes

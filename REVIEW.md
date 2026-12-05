@@ -30,6 +30,8 @@ warning sensitivity f = -0.05 (`outputs/p15_headline.json`).
   gauges warned.
 - **Real data delays** cut this hard: live USGS data is a median 41 minutes old, and with
   that delay only 8 of 24 Aug 2022 onsets are still warned in time (Round 2 item 5).
+  Re-tuning the warnings for the delay on 2024-25 data doesn't change that (Round 3
+  item 4).
 
 The web app (English and Spanish) shows a live map, a 15-minute replay of the 2022 storm,
 official NWS warnings, per-crossing forecast charts, opt-in email/SMS alerts and a route
@@ -206,7 +208,10 @@ CSI decides:
   no false alarms (`outputs/p13_crossing_elevation.png`). That gauge didn't exist in 2022.
 - Limits: one crossing is an example, not a validation. The lidar date may not match the
   current road. Water-surface slope during a flood differs from the bed slope. Culverts
-  can clog.
+  can clog. **Found in Round 3:** this gauge publishes two "Primary" gage-height series
+  about 1.6-1.8 ft apart. The estimate uses the series USGS approved for 2025 (the same one
+  the model was trained on), but which series the published gauge datum belongs to isn't
+  stated, so treat 14.3 ft as uncertain by up to about 1.8 ft.
 
 ### Item 8: App infrastructure
 - **Supabase:** `supabase/schema.sql` holds live predictions, sign-ups (with language and
@@ -247,6 +252,169 @@ CSI decides:
 Reworked for a video of at most 4 minutes (aim 3:40), leading with gauge-level numbers
 and including the nationwide test. It is an outline, not a script, and not a project
 summary.
+
+---
+
+## Round 3 changes
+
+Same rule as Round 2: settings chosen on 2024-25 validation only; the Aug 2022 storm is
+reported, never used to choose.
+
+### Item 1: Repository ready to publish
+- **History rewritten** with `git-filter-repo` to remove `data/processed/stage15/` (111 MB
+  of 15-minute data committed by mistake in Round 2). The whole repository is now 9.3 MB
+  packed. All 21 commits kept; local data files untouched.
+- **.gitignore** now covers every `.env` variant (except the template), keys (`*.pem`,
+  `*.key`), `app/data/` (sign-ups), the alert log, logs, models, parquet and npz files.
+- **Found and fixed:** `app/.env.example` had never been committed, because the app's own
+  `.gitignore` ignores `.env*`. The docs told you to copy a file that wasn't in the repo.
+  It's now included (placeholders only).
+- **Scan of every commit in history:** no API keys or tokens (Supabase, Brevo, Twilio,
+  AWS, GitHub, JWTs, private keys), no email addresses, phone numbers, personal names or
+  local file paths in any committed file. The only personal detail is the **commit author
+  email** in git metadata (see "Before you push" in How to run).
+
+### Item 2: Do gauges report faster during floods? (`pipeline/p18_flood_transmission.py`)
+**What USGS documents say** (quotes checked in the original documents):
+- USGS Fact Sheet 2007-3043, *From the River to You: USGS Real-Time Streamflow
+  Information* (June 2007), p. 1: "On a preset schedule, typically every 1 to 4 hours, the
+  streamgage transmits all the stage information recorded since the last transmission to
+  a Geostationary Operational Environmental Satellite (GOES). Many streamgages have
+  predetermined stage thresholds. When these thresholds are exceeded, the time between
+  transmissions to the satellite will decrease from 1 to 4 hours to every 15 minutes to
+  provide more timely data during flooding or other emergency situations."
+  https://pubs.usgs.gov/fs/2007/3043/FS2007-3043.pdf
+- USGS Techniques and Methods 3-A7, *Stage Measurement at Gaging Stations* (2010), p. 45:
+  "Emergency transmissions are random and usually triggered either by the stage reaching
+  a predefined trigger, such as a NOAA National Weather Service flood stage, or a rate of
+  change of stage, usually at flashy streams." https://pubs.usgs.gov/tm/tm3-a7/tm3a7.pdf
+- USGS *Streamgaging Basics* (2019): "Data are transmitted by satellite to USGS servers
+  every 1 to 4 hours." and "During periods of high water or emergency situations,
+  transmission frequency increases to every 15 minutes".
+  https://www.usgs.gov/mission-areas/water-resources/science/streamgaging-basics
+- USGS FAQ *How often are real-time streamflow data updated?*: data are "transmitted to
+  USGS offices once every hour, depending on the data relay technique used" and
+  "Recording and transmission times might be more frequent during critical events
+  (floods, for example)." https://www.usgs.gov/faqs/how-often-are-real-time-streamflow-data-updated
+
+**What they don't say:** that every gauge does this ("many streamgages"), or which DFW
+gauges have triggers, or at what level. The typical trigger named is the NWS flood stage,
+which for most DFW gauges is *above* our high-water threshold. Our warnings are meant to
+fire before that, so a flood-stage trigger would often switch on after the warning
+already had to go out. Past arrival times can't be recovered either. The API's
+`last_modified` field is overwritten when data are reprocessed (Deer Creek's Apr 30, 2025
+flood readings all show Aug-Sep 2025 dates).
+
+**What we measured:** On Dec 5, 2026, the NWS gauge list
+(https://api.water.noaa.gov/nwps/v1/gauges, 12 regional boxes; the Northeast box returned
+HTTP 429 and was not retried) had 40 gauges at "action" stage or above, 26 of them with a
+USGS site number. We polled USGS `latest-continuous` for all of them in one request every
+10 minutes for 1.3 hours (9 polls, 16:31-17:51 UTC). 25 returned gage height: 17 at
+action stage, 8 in major flood.
+- **Every time a gauge's newest reading moved forward, it moved by 60 minutes** (36 of 36
+  steps). None of the 25 gauges sent a 15-minute update, including all 8 in major flood.
+- **Data age:** median 46 min, 90th percentile 71 min (225 readings). Major-flood gauges:
+  median 48.5 min. For comparison, our DFW measurement (dry night) was 41.1 / 66.2 min.
+- **Reading to USGS database** (`last_modified` minus reading time, 61 new readings):
+  median 16.3 min, 90th percentile 18.4. So most of the age is waiting for the next
+  hourly transmission, not USGS processing.
+- **Limits:** all 8 major-flood gauges are lakes or slow rivers (5 on Florida's St. Johns
+  River, Devils Lake and Stump Lake in North Dakota, Black Cypress Bayou in Texas). These
+  rise slowly and rarely trip a rate-of-rise trigger, and whether they have a flood-stage
+  trigger isn't public. No flashy creek was in flood during the window. So this doesn't
+  rule out 15-minute reporting from a DFW creek in a flash flood. It only means we found
+  no evidence of it. Output: `outputs/p18_flood_transmission.json`.
+
+**Decision:** 41 minutes stays the measured delay used everywhere. The documents show
+faster reporting is possible for some gauges in floods, but we couldn't confirm it for
+DFW gauges, and the gauges we watched in flood today didn't show it.
+
+### Item 3: City crossing sensors (`pipeline/p16_dallas_frws.py`)
+**What exists in DFW:**
+- **City of Fort Worth High Water Warning System:** water-level sensors at about 55
+  low-water crossings. Its public site is OneRain Contrail (https://cs-029.onerain.com/),
+  whose terms forbid automated access, and its robots.txt disallows everything. **Not
+  used.**
+- **Flood Data North Texas** (NCTCOG, https://www.flooddatantx.com/): blocks automated
+  requests. **Not used.**
+- **City of Dallas Flood Roadway Warning System (FRWS):** public, with no key and no
+  stated restrictions. **Used.** Its status page
+  (http://fc.dallascityhall.com/html/frws/frwsmap.html, linked from the city's
+  Floodplain and Drainage Management page) reads a public XML file,
+  http://fc.dallascityhall.com/scada/points.xml. For each site the file gives a water
+  reading (`NNN-PT-0`) and a warning state (`NNN-STATE-0`: GREEN / YELLOW / RED, or
+  OFF). We poll it at most once every 5 minutes.
+
+**What we measured** (24 polls, 5 minutes apart, Dec 5, 2026, 16:15-18:10 UTC):
+- The weather was dry: the median reading was 0.01, and only 1 site changed by more than
+  0.1.
+- **The city's snapshot refreshed exactly every 15 minutes** (9 snapshots, all 15.0 min
+  apart).
+- **Snapshot age when fetched:** median 9.4 min, 90th percentile 16.8, max 17.0. **USGS:
+  median 41.1, 90th percentile 66.2.** At the median, the city feed was about 4 times
+  fresher.
+- The feed has one timestamp per snapshot, not one per sensor. So this is the age of the
+  snapshot; a sensor that had stopped updating wouldn't show up in it.
+- The status page lists 41 sites, but the feed carries readings for 51.
+- The Census geocoder placed 22 of the 41 listed sites by street address. The other 19
+  are intersections or landmarks, or got no match.
+- **5 geocoded sites are within 250 m of a crossing in our inventory** (all "Bridge
+  Class"). The link from each of those crossings to its USGS gauge is weak (4) or fair
+  (1):
+
+| FRWS site | Crossing | Distance | Stream | Our gauge (distance) |
+|---|---|---|---|---|
+| 109, 11951 Ravenview | LWC-4910 Ravenview Rd | 29 m | Hickory Creek | 08057410 (11.3 km, weak) |
+| 201, 1200 South Beckley | LWC-4811 Beckley Ave | 97 m | Cedar Creek | 08057410 (8.6 km, fair) |
+| 118, 5000 Lawnview | LWC-696 Lawnview Ave | 147 m | White Rock Creek trib. | 08057300 (1.9 km, weak) |
+| 409, 9200 White Rock Trail | LWC-4968 White Rock Trl | 161 m | McCree Branch | 08057200 (3.3 km, weak) |
+| 110, SSX 5400 2nd Ave | LWC-623 S Second Ave | 241 m | White Rock Creek trib. | 08057410 (4.6 km, weak) |
+
+- **The warning states can't be read as "flooded / not flooded."** In the last snapshot,
+  23 sites were RED with water readings near zero (median 0.02), in dry weather, and no
+  site changed state in 2 hours. The page doesn't say what RED means; it might be an
+  equipment or gate status. The units of the water readings aren't documented either.
+
+**Verdict:**
+- **Fresher than USGS, so it's added as a pipeline data source:** `p16_dallas_frws.py
+  probe` collects it.
+- **It can't check our crossing-level results yet.** It keeps no history, so it can't be
+  compared against Aug 2022 or 2024-25, and only 5 of its sites line up with our
+  crossings.
+- **It isn't shown in the app:** with 23 RED sites in dry weather, showing those states
+  could mislead drivers.
+
+Output: `outputs/p16_dallas_frws.json`, `.csv`. Next steps are at the end of this file.
+
+### Item 4: Delay-aware warning sensitivity (`pipeline/p17_delay_tuning.py`)
+- With every warning shifted by the measured 41.1-minute delay, the sensitivity f was
+  swept from -0.3 to +0.8 on 2024-25 validation (`outputs/p17_delay_tuning.png`, `.csv`,
+  `.json`).
+- **Headline 15-minute model: the best f stays -0.05** (validation CSI 0.249: 135 of 321
+  floods warned in time, 186 missed, 222 false alarms = 3.11 per gauge per year, median
+  lead 19 min after the delay).
+- **Aug 2022 at that setting: 8 of 24 floods warned in time, 11 false alarms** (CSI
+  0.229). Same as without re-tuning.
+- **Trade-off with the delay** (headline, validation):
+
+| f | Warned | Missed | False alarms | Per gauge-year | CSI |
+|---|---|---|---|---|---|
+| -0.10 | 93 | 228 | 161 | 2.26 | 0.193 |
+| **-0.05 (chosen)** | **135** | **186** | **222** | **3.11** | **0.249** |
+| 0.00 | 159 | 162 | 331 | 4.64 | 0.244 |
+| 0.10 | 184 | 137 | 725 | 10.16 | 0.176 |
+| 0.30 | 223 | 98 | 1,442 | 20.20 | 0.127 |
+| 0.60 | 260 | 61 | 3,055 | 42.81 | 0.077 |
+
+  Warning earlier can buy back catches, but only at a steep price: cutting misses below
+  100 costs about 20 false alarms per gauge per year, which no one would keep trusting.
+- **The hourly Round 1 model**, re-tuned the same way, moves to f = +0.05 and scores
+  validation CSI 0.250 vs the headline's 0.249. A bootstrap over the 39 gauges
+  (2,000 resamples, validation only) puts the difference at +0.001 with a 95% interval of
+  -0.046 to +0.042; the hourly model is ahead in 50.3% of resamples. **That is a tie, so
+  the headline was not changed.** For completeness (reported, not used to choose): on Aug
+  2022 that hourly setting warns 13 of 24 with 16 false alarms. Switching now, after
+  seeing that, would be choosing by the test storm.
 
 ---
 
@@ -699,6 +867,13 @@ From `outputs/p5_backtest_summary.json`:
 44. **Valhalla (FOSSGIS) for routing**: free, OpenStreetMap-based, no key, and it supports avoid-areas.
 45. **Back off, never work around rate limits**: the USGS rain download ran at 1 request per minute after the API temporarily blocked this computer.
 
+**Round 3 decisions**
+
+46. **Keep 41 minutes as the delay**: faster flood-time reporting is documented for "many" gauges but couldn't be confirmed for DFW, and in-flood gauges we probed didn't show it.
+47. **Keep the headline after delay-aware tuning**: the only challenger tied on validation (bootstrap), and switching after seeing the test storm would break the rule.
+48. **Respect each data provider's terms**: Fort Worth's OneRain Contrail terms forbid automated access and its robots.txt disallows everything, so it was not used; Flood Data North Texas blocks automated requests, so it was not used either. The City of Dallas feed is public, linked from the city's own page, and has no stated restrictions; it is polled once every 5 minutes at most.
+49. **Pin gauges with duplicate series** to the series the model was trained on (Deer Creek).
+
 ---
 
 ## 5. Problems and fallbacks
@@ -762,15 +937,32 @@ From `outputs/p5_backtest_summary.json`:
     resumed from the cache. The probe has a 22-hour gap, which is reported.
 23. **Live reading times were wrong** (pandas 3 `stack()` change; Round 2 item 8). Fixed.
 
+**Round 3 problems**
+
+24. **`app/.env.example` was never committed** (the app's `.gitignore` ignores `.env*`).
+    Fixed with an explicit exception.
+25. **Deer Creek gauge has two "Primary" series** 1.6-1.8 ft apart; the client had kept the
+    right one only by luck of ordering. Pinned (`config.SERIES_PIN`).
+26. **USGS PDFs refused the web reader (HTTP 403)** but downloaded normally; quotes were
+    checked in the PDFs themselves.
+27. **The NWS gauge list timed out for the whole country** (HTTP 504); split into 12
+    regions. One region (the Northeast) was rate-limited (HTTP 429) and was skipped, not
+    retried.
+28. **Two city data sites can't be used automatically** (terms / bot protection); see
+    Round 3 item 3.
+
 ---
 
 ## 6. Weak spots a judge might poke at (and how to answer)
 
 1. **"Real data arrives late, so your lead times are too good."** Correct, and measured.
    Live USGS data is a median 41 min old (90th percentile 66 min). With that delay, the
-   Aug 2022 storm drops from 18 to 8 of 24 warned in time (item 5). *Fix:* the delay is
-   mostly USGS's own pipeline (gauges send readings in batches), so it's outside our control; partner data (city sensors that
-   report every few minutes) or radar nowcasts are the way around it.
+   Aug 2022 storm drops from 18 to 8 of 24 warned in time (Round 2 item 5). Re-tuning the
+   warnings for the delay on validation doesn't win any back (Round 3 item 4), and
+   gauges we watched while in flood still reported about hourly (Round 3 item 2). *Fix:*
+   the delay is mostly USGS's own pipeline (gauges send readings in batches), so it's
+   outside our control. City crossing sensors (Dallas's feed refreshes every 15 min and
+   was a median 9 min old, Round 3 item 3) or radar nowcasts are the way around it.
 2. **"The new headline did worse on the 2022 storm than the old model."** True (18 vs 20
    of 24 warned, 11 vs 8 false alarms). It won on 2024-25 validation, and choosing by the
    test storm would be cheating. Both results are reported.
@@ -856,6 +1048,15 @@ about 4 GB of disk space.
    Open http://localhost:3000 (Spanish: http://localhost:3000/?lang=es). If `npm` isn't
    found, run `nvm use 24` first.
 
+### Before you push (public repository)
+1. Nothing secret is committed (Round 3 item 1). Re-check any time with
+   `git status --ignored` and by searching for `sb_secret`, `xkeysib`, `AC` + 32 hex
+   characters, and your own email in `git grep`.
+2. **Commit author email: done.** Every commit's author and committer email was rewritten
+   to your GitHub noreply address (name kept), and this repository's `user.email` is set
+   to it, so future commits use it too. Check with `git log --format='%an <%ae>' | sort -u`.
+3. The repository is about 9.5 MB; the largest file is the live model (1.9 MB).
+
 ### Keys: what goes where
 Never paste a key into a chat, a commit or the app's code.
 
@@ -912,5 +1113,20 @@ Steps:
 | 17 | Vercel deploy | Ready; needs your login |
 
 Ideas not done: reservoir release data for gauges below dams; a radar nowcast (where rain
-will be in the next hour); partnering with a city that has crossing sensors to check
-crossing-level accuracy.
+will be in the next hour).
+
+**Next steps for crossing sensors (Round 3 item 3):**
+1. **City of Fort Worth High Water Warning System** (water-level sensors at about 55
+   low-water crossings, flashers, rain at 39 crossings): ask the city's Transportation
+   and Public Works stormwater group for data access or an export of past storms. Its
+   public site (https://cs-029.onerain.com/, OneRain Contrail) forbids automated access,
+   and the Contrail API needs an account.
+   Source: https://www.fortworthtexas.gov/departments/tpw/stormwater/floodwarning
+2. **Flood Data North Texas** (NCTCOG's regional gauge-sharing network, OneRain Contrail):
+   https://www.flooddatantx.com/ blocks automated requests; ask NCTCOG about research
+   access. It could cover Arlington, Grand Prairie and other member cities.
+3. **City of Dallas FRWS**: run `p16_dallas_frws.py probe` during real storms (or add it
+   to the GitHub Action, saving snapshots to Supabase). That builds the history needed
+   to check crossing-level warnings, and shows whether the city's sensors trip before
+   or after our forecasts. Ask the city for site coordinates and past readings, and what
+   the PT values mean.
