@@ -1,0 +1,6 @@
+frws_site,frws_name,distance_m,crossing_id,road,stream,type,gauge_id,match_quality,gauge_dist_km
+109,11951 Ravenview,29,LWC-4910,Ravenview Rd,Hickory Creek,Bridge Class,USGS-08057410,weak,11.3
+110,SSX 5400 2nd Ave,241,LWC-623,S Second Ave Sb,"White Rock Creek, Trib",Bridge Class,USGS-08057410,weak,4.58
+118,5000 Lawnview,147,LWC-696,Lawnview Ave,"White Rock Creek, Trib",Bridge Class,USGS-08057300,weak,1.93
+201,1200 South Beckley,97,LWC-4811,Beckley Ave,Cedar Creek,Bridge Class,USGS-08057410,fair,8.57
+409,9200 White Rock Trail,161,LWC-4968,White Rock Trl,Mccree Branch,Bridge Class,USGS-08057200,weak,3.25

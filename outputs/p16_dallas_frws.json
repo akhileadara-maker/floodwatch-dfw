@@ -1,0 +1,204 @@
+{
+ "source": {
+  "status_page": "http://fc.dallascityhall.com/html/frws/frwsmap.html",
+  "feed": "http://fc.dallascityhall.com/scada/points.xml",
+  "linked_from": "https://dallascityhall.com/departments/waterutilities/stormwater-operations/Pages/FloodplainandDrainageManagement.aspx"
+ },
+ "frws_sites": 41,
+ "sites_geocoded": 22,
+ "sites_not_geocodable": [
+  {
+   "site": 102,
+   "name": "Hillburn @ Umphress",
+   "geocode": "intersection or landmark: not geocodable by address"
+  },
+  {
+   "site": 116,
+   "name": "2900 Farragut",
+   "geocode": "Census: no match"
+  },
+  {
+   "site": 117,
+   "name": "4700 Hatcher",
+   "geocode": "Census: no match"
+  },
+  {
+   "site": 119,
+   "name": "4500 Simpson Stuart",
+   "geocode": "Census: no match"
+  },
+  {
+   "site": 203,
+   "name": "Polk @ Pentagon Parkway",
+   "geocode": "intersection or landmark: not geocodable by address"
+  },
+  {
+   "site": 301,
+   "name": "1600 California Crossing",
+   "geocode": "Census: no match"
+  },
+  {
+   "site": 303,
+   "name": "Luna @ Y",
+   "geocode": "intersection or landmark: not geocodable by address"
+  },
+  {
+   "site": 304,
+   "name": "Tantor @ X",
+   "geocode": "intersection or landmark: not geocodable by address"
+  },
+  {
+   "site": 305,
+   "name": "GoodNight @ Walnut Hill",
+   "geocode": "intersection or landmark: not geocodable by address"
+  },
+  {
+   "site": 306,
+   "name": "Inwood @ Park",
+   "geocode": "intersection or landmark: not geocodable by address"
+  },
+  {
+   "site": 308,
+   "name": "Sylvan Bridge",
+   "geocode": "intersection or landmark: not geocodable by address"
+  },
+  {
+   "site": 401,
+   "name": "4400 Skillman",
+   "geocode": "Census: no match"
+  },
+  {
+   "site": 402,
+   "name": "4600 Abrams",
+   "geocode": "Census: no match"
+  },
+  {
+   "site": 403,
+   "name": "800 Easton",
+   "geocode": "Census: no match"
+  },
+  {
+   "site": 405,
+   "name": "Peavy @ Dixon Br",
+   "geocode": "intersection or landmark: not geocodable by address"
+  },
+  {
+   "site": 408,
+   "name": "West Lawther @ N W Hwy",
+   "geocode": "intersection or landmark: not geocodable by address"
+  },
+  {
+   "site": 411,
+   "name": "Goforth @ Lanshire",
+   "geocode": "intersection or landmark: not geocodable by address"
+  },
+  {
+   "site": 413,
+   "name": "Park Central",
+   "geocode": "intersection or landmark: not geocodable by address"
+  },
+  {
+   "site": 503,
+   "name": "SFCX Farmers Market @ Central",
+   "geocode": "intersection or landmark: not geocodable by address"
+  }
+ ],
+ "match_radius_m": 250,
+ "frws_sites_matching_an_inventory_crossing": 5,
+ "matched_crossings": [
+  {
+   "frws_site": 109,
+   "frws_name": "11951 Ravenview",
+   "distance_m": 29,
+   "crossing_id": "LWC-4910",
+   "road": "Ravenview Rd",
+   "stream": "Hickory Creek",
+   "type": "Bridge Class",
+   "gauge_id": "USGS-08057410",
+   "match_quality": "weak",
+   "gauge_dist_km": 11.3
+  },
+  {
+   "frws_site": 110,
+   "frws_name": "SSX 5400 2nd Ave",
+   "distance_m": 241,
+   "crossing_id": "LWC-623",
+   "road": "S Second Ave Sb",
+   "stream": "White Rock Creek, Trib",
+   "type": "Bridge Class",
+   "gauge_id": "USGS-08057410",
+   "match_quality": "weak",
+   "gauge_dist_km": 4.58
+  },
+  {
+   "frws_site": 118,
+   "frws_name": "5000 Lawnview",
+   "distance_m": 147,
+   "crossing_id": "LWC-696",
+   "road": "Lawnview Ave",
+   "stream": "White Rock Creek, Trib",
+   "type": "Bridge Class",
+   "gauge_id": "USGS-08057300",
+   "match_quality": "weak",
+   "gauge_dist_km": 1.93
+  },
+  {
+   "frws_site": 201,
+   "frws_name": "1200 South Beckley",
+   "distance_m": 97,
+   "crossing_id": "LWC-4811",
+   "road": "Beckley Ave",
+   "stream": "Cedar Creek",
+   "type": "Bridge Class",
+   "gauge_id": "USGS-08057410",
+   "match_quality": "fair",
+   "gauge_dist_km": 8.57
+  },
+  {
+   "frws_site": 409,
+   "frws_name": "9200 White Rock Trail",
+   "distance_m": 161,
+   "crossing_id": "LWC-4968",
+   "road": "White Rock Trl",
+   "stream": "Mccree Branch",
+   "type": "Bridge Class",
+   "gauge_id": "USGS-08057200",
+   "match_quality": "weak",
+   "gauge_dist_km": 3.25
+  }
+ ],
+ "feed_freshness_min": {
+  "median": 9.4,
+  "p90": 16.8,
+  "max": 17.0,
+  "n": 24
+ },
+ "polls": {
+  "first": "2026-12-05 16:14:38.643145+00:00",
+  "last": "2026-12-05 18:09:51.200579+00:00",
+  "successful": 24
+ },
+ "usgs_data_age_min_for_comparison": {
+  "median": 41.1,
+  "p75": 56.2,
+  "p90": 66.2,
+  "max": 82.4,
+  "n": 7067
+ },
+ "latest_states": {
+  "GREEN": 26,
+  "RED": 23,
+  "OFF": 1,
+  "YELLOW": 1
+ },
+ "latest_water_level_readings": {
+  "sites": 51,
+  "max": 6.81,
+  "median": 0.01
+ },
+ "caveats": [
+  "The feed has one timestamp per snapshot (the SCADA poll), not per-sensor reading times, so freshness here is the snapshot age, a lower bound on reading age.",
+  "No history: past storms (Aug 2022, 2024-25) can't be checked against it. Checking crossing-level results needs readings collected during future storms.",
+  "Units and the depth meaning of PT values are not documented on the page."
+ ]
+}
