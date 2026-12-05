@@ -54,9 +54,16 @@ def measure():
     q = lambda s: {"median": round(float(s.median()), 1), "p75": round(float(s.quantile(0.75)), 1),
                    "p90": round(float(s.quantile(0.9)), 1), "max": round(float(s.max()), 1), "n": int(s.size)}
     per_gauge = p.groupby("site_id").age_min.median().round(1)
+    # Time actually covered by polling: intervals between consecutive polls of at most
+    # 30 minutes count; longer ones are gaps (computer off / asleep) and are listed.
+    step = polls.diff().dt.total_seconds() / 60
+    gaps = [{"from": str(a), "to": str(b), "hours": round((b - a).total_seconds() / 3600, 1)}
+            for a, b, s in zip(polls.shift(), polls, step) if s > 30]
     return p, first, {
         "successful_polls": int(polls.size), "first_poll": str(polls.min()), "last_poll": str(polls.max()),
         "hours_spanned": round((polls.max() - polls.min()).total_seconds() / 3600, 1),
+        "hours_covered_by_polls": round(float(step[step <= 30].sum()) / 60, 1),
+        "gaps_over_30_min": gaps,
         "gauges": int(p.site_id.nunique()),
         "gauges_offline_over_1_day": sorted(offline[offline].index.tolist()),
         "data_age_min": q(p.age_min),
@@ -115,7 +122,7 @@ def main():
         axes[0].axvline(v, color="#c92a2a", ls="--" if lab == "median" else ":", label=f"{lab}: {v:.0f} min")
     axes[0].set_xlabel("Age of the newest available reading at each poll (minutes, capped at 180)")
     axes[0].set_ylabel("Gauge-polls")
-    axes[0].set_title(f"How old is live USGS data? {m['successful_polls']} polls over {m['hours_spanned']} h, "
+    axes[0].set_title(f"How old is live USGS data? {m['successful_polls']} polls over {m['hours_covered_by_polls']} h, "
                       f"{m['gauges']} gauges", fontsize=10)
     axes[0].legend()
     r = pd.DataFrame(res)
