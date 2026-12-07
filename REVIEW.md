@@ -950,6 +950,64 @@ From `outputs/p5_backtest_summary.json`:
     retried.
 28. **Two city data sites can't be used automatically** (terms / bot protection); see
     Round 3 item 3.
+29. **GitHub's 30-minute schedule ran hours apart.** The scheduled runs of "Live forecast
+    and alerts" started at 23:25, 04:14, 13:51, 21:43 and 03:13 UTC (Dec 5-7): gaps of 4.8,
+    9.6, 7.9 and 5.5 hours instead of 30 minutes. GitHub delays or drops scheduled runs on
+    free repositories when it's busy, so this can't be fixed in the workflow file.
+    Fallback: a free external cron service (cron-job.org) starts the workflow through
+    GitHub's API (`workflow_dispatch`) every 30 minutes, using a fine-grained token that
+    can only touch this repository's Actions (setup in "How to run"). GitHub's own
+    schedule stays as a backup; a scheduled run exits early if a run finished less than
+    25 minutes ago, so the two don't double the requests to USGS.
+30. **Run #7 (Dec 6, 3:43 PM CST) failed after 14 min 35 s.** The log shows the cause:
+    `RuntimeError: IEM download failed for AFW` (the airport rain for Fort Worth Alliance
+    from the Iowa Environmental Mesonet). The rain client tried 5 times with a 300-second
+    timeout each, then raised, and that one error ended the whole run. No gauge failed.
+    The live run could also have hung on USGS (up to 40 retries with waits up to 15 min).
+    Fixes (`pipeline/p7_live.py`, `usgs.py`, `rain_asos.py`, new `sb.py`, workflow):
+    - Live requests use short timeouts and few retries: USGS 3 tries of 45 s, IEM 2 tries
+      of 45 s, Supabase 3 tries of 30 s. Bulk downloads keep the patient settings.
+    - **One gauge or one rain station failing never fails the run.** It is skipped, shown
+      as a warning on the run page and listed in the run summary. A missing rain station
+      is treated as missing, as in training: each gauge averages its 3 nearest stations
+      that have data.
+    - USGS gauges are fetched about 11 per request (5 requests per run instead of 39). If
+      a batch fails, its gauges are retried one by one, within a 10-minute budget.
+    - The run fails (red in GitHub) only if no gauge has data or Supabase can't be
+      written, so a real outage is still visible.
+    - Step time limits (install 5 min, forecast 15 min, alerts 5 min), pip retries, and
+      the Node 24 versions of the checkout and Python actions (the log warned Node 20 is
+      deprecated).
+    Tests: the new code gave **identical** stage, forecasts and states to the old code on
+    the 34 gauges whose latest reading was the same in both runs. With injected failures
+    (one USGS batch, one gauge, rain at AFW and DAL) it published 35 gauges in 70 s. With
+    everything down it stopped in 1 s with a clear error (exit 1).
+31. **The Live tab showed the Dec 4 model run after successful Action runs.** The app's
+    `/api/live` reads Supabase first, but when that read failed it **silently** served the
+    bundled `app/public/data/live.json`. That file's run time is 2026-12-05 03:36 UTC,
+    which is Dec 4, 9:36 PM in Dallas, exactly the run the Live tab showed. The read
+    failure was most likely the `SUPABASE_URL` value (a URL ending in `/rest/v1` makes
+    supabase-js request `/rest/v1/rest/v1/...`). After you set the bare URL, the
+    deployed `/api/live` returned `source: "supabase"` with the Action's latest run.
+    Fixes so it can't happen silently again:
+    - `SUPABASE_URL` is normalized everywhere: a trailing `/` or `/rest/v1` is stripped
+      in the app (`app/src/lib/supabase.ts`) and in the pipeline (`pipeline/sb.py`).
+    - If Supabase is configured but the read fails or is empty, `/api/live` says
+      `source: "file-fallback"`, writes the error to the Vercel function log, and the Live
+      tab shows "Couldn't reach the live database, so this is an older saved forecast"
+      (also in Spanish). The old-data warning and grey "unknown" crossings still apply.
+    - `/api/live` calls `connection()`, so Next.js always runs it at request time and
+      never freezes a build-time copy.
+    **Checked after pushing (Dec 7, 2026):**
+    - Vercel redeployed on its own after the push. The new "file-fallback" text was in
+      the site's JavaScript.
+    - Action run #9 ran on the new code (`workflow_dispatch`, commit 6d35cc1), with every
+      step green. The forecast step took 1 min 52 s and logged "Live predictions for 36
+      gauges at 2026-12-07T06:17:44Z ... Upserted to Supabase", with no warnings.
+    - Then https://floodwatch-dfw.vercel.app/api/live (the data the Live tab reads)
+      returned `source: "supabase"` and `generated_at: 2026-12-07T06:17:44+00:00`. That
+      matches run #9 to the second, and all 36 gauge rows had been updated in that run.
+      The Live tab shows this as "Model run" Dec 7, 12:17 AM (Dallas time).
 
 ---
 
@@ -1062,7 +1120,8 @@ Never paste a key into a chat, a commit or the app's code.
 
 | Key | Where to get it | Where it goes |
 |---|---|---|
-| `SUPABASE_URL` | Supabase → Project Settings → API (Data API) | `app/.env.local`, Vercel env vars, GitHub secret |
+| `SUPABASE_URL` | Supabase → Project Settings → API (Data API). The bare `https://<ref>.supabase.co` (a trailing `/` or `/rest/v1` is stripped automatically) | `app/.env.local`, Vercel env vars, GitHub secret |
+| GitHub token for the 30-minute trigger | GitHub → Settings → Developer settings → Fine-grained tokens (steps below) | **cron-job.org only.** Not in GitHub secrets, the app, Vercel or any file |
 | `SUPABASE_PUBLISHABLE_KEY` (public) | Supabase → Project Settings → API Keys → Publishable key | `app/.env.local`, Vercel env vars |
 | `SUPABASE_SECRET_KEY` (secret) | Supabase → Project Settings → API Keys → Secret key | **GitHub secret only.** Never in the app, `.env.local` or Vercel |
 | `BREVO_API_KEY` | Brevo → SMTP & API → API keys | GitHub secret |
@@ -1087,6 +1146,70 @@ Steps:
 4. **Twilio trial accounts** can only text numbers you've verified in the console, and
    messages start with "Sent from your Twilio trial account". Texting the public needs a
    paid account and US A2P 10DLC registration.
+
+### Reliable 30-minute runs (free external trigger)
+GitHub's own schedule ran 5-10 hours apart (Problems, 29). cron-job.org (free) calls
+GitHub's API every 30 minutes to start the workflow. The token it uses can only start,
+re-run or cancel Actions runs in this one repository; it can't read secrets, change code
+or touch other repositories. Never paste it into a chat, an issue, a commit or a file.
+
+**A. Make the token (GitHub)**
+1. On github.com, click your profile picture (top right) → **Settings**.
+2. Left sidebar, at the bottom → **Developer settings**.
+3. **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+4. **Token name:** `floodwatch-cron`. **Expiration:** the latest date offered that is
+   after the competition (GitHub may cap it at a year). Put a calendar reminder a week
+   before it expires.
+5. **Resource owner:** `akhileadara-maker`.
+6. **Repository access:** **Only select repositories** → pick `floodwatch-dfw`.
+7. **Permissions** → **Repository permissions** → **Actions** → **Read and write**. Leave
+   everything else at "No access" ("Metadata: Read-only" is added automatically and is
+   required).
+8. **Generate token**. GitHub shows it once (it starts with `github_pat_`). Keep the tab
+   open for step B.4 and don't save it anywhere else.
+
+**B. Make the cron job (cron-job.org)**
+1. Go to https://cron-job.org → **Sign up** (free) → confirm your email → log in.
+2. **Cronjobs** → **Create cronjob**.
+3. **Common** tab:
+   - **Title:** `FloodWatch live forecast`
+   - **URL:** `https://api.github.com/repos/akhileadara-maker/floodwatch-dfw/actions/workflows/live.yml/dispatches`
+   - **Enable job:** on
+   - **Execution schedule:** every 30 minutes
+4. **Advanced** tab:
+   - **Request method:** `POST`
+   - **Headers** (add one row for each):
+     - `Accept` = `application/vnd.github+json`
+     - `Authorization` = `Bearer ` followed by the token from A.8 (one space after
+       "Bearer")
+     - `X-GitHub-Api-Version` = `2022-11-28`
+     - `Content-Type` = `application/json`
+   - **Request body:** `{"ref":"main"}`
+5. **Notifications** tab: turn on the email for failed executions.
+6. Click **Test run**. You should see **HTTP 204** (success, no content). Then **Create**
+   (or **Save**).
+7. Close the GitHub tab with the token.
+
+**C. Check it**
+- GitHub → repository → **Actions** → "Live forecast and alerts": a new run with event
+  `workflow_dispatch` appears within a minute of the test, and then every 30 minutes.
+- Each run's **Summary** lists gauges predicted, rain stations that answered, and anything
+  skipped. A yellow warning means something was skipped but the forecast was published;
+  red means nothing was published.
+- The site: https://floodwatch-dfw.vercel.app → **Live** → "Model run" time should be
+  less than about 45 minutes old. Or open https://floodwatch-dfw.vercel.app/api/live:
+  `"source": "supabase"` and a recent `generated_at` (UTC).
+
+**If the test run doesn't return 204:** 401 = the token is mistyped or expired (check
+the space after "Bearer"); 403 = the token lacks Actions "Read and write"; 404 = a typo
+in the URL, or the token wasn't given this repository; 422 = the body isn't exactly
+`{"ref":"main"}`. If GitHub says a User-Agent is required, add a header `User-Agent` =
+`floodwatch-cron`.
+
+**If the token leaks or expires:** GitHub → Settings → Developer settings → Fine-grained
+tokens → `floodwatch-cron` → **Delete** (or **Regenerate**), then put the new one in the
+cron-job.org Authorization header. Also note: GitHub turns off a public repository's
+*scheduled* workflows after 60 days with no commits; the cron-job.org trigger keeps working.
 
 ---
 
