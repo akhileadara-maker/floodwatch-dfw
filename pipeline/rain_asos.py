@@ -43,7 +43,7 @@ def stations(network="TX_ASOS", bbox=BBOX, cache_name="stations.csv"):
     return df
 
 
-def _fetch(station, start, end, use_cache=True):
+def _fetch(station, start, end, use_cache=True, attempts=5, timeout=300):
     path = CACHE / f"{station}_{start:%Y%m%d}_{end:%Y%m%d}.csv"
     if use_cache and path.exists():
         return path.read_text()
@@ -51,9 +51,9 @@ def _fetch(station, start, end, use_cache=True):
               "latlon": "no", "missing": "M", "trace": "0.0001", "report_type": "3",  # 3 = routine hourly
               "year1": start.year, "month1": start.month, "day1": start.day,
               "year2": end.year, "month2": end.month, "day2": end.day}
-    for attempt in range(5):
+    for attempt in range(attempts):
         try:
-            r = requests.get(IEM_ASOS, params=params, timeout=300, headers={"User-Agent": USER_AGENT})
+            r = requests.get(IEM_ASOS, params=params, timeout=timeout, headers={"User-Agent": USER_AGENT})
             if r.status_code == 200:
                 if use_cache:
                     path.write_text(r.text)
@@ -61,12 +61,15 @@ def _fetch(station, start, end, use_cache=True):
                 return r.text
         except requests.RequestException:
             pass
-        time.sleep(10 * (attempt + 1))
+        if attempt < attempts - 1:
+            time.sleep(10 * (attempt + 1))
     raise RuntimeError(f"IEM download failed for {station} {start}-{end}")
 
 
-def hourly(station, start, end, use_cache=True):
-    """Hourly rain (inches) for one station, labeled by the end of the hour."""
+def hourly(station, start, end, use_cache=True, attempts=5, timeout=300):
+    """Hourly rain (inches) for one station, labeled by the end of the hour.
+    The live run passes fewer attempts and a shorter timeout (bulk downloads keep the
+    patient defaults)."""
     start, end = pd.Timestamp(start), pd.Timestamp(end)
     texts = []
     # One request per calendar year keeps each response small
@@ -74,7 +77,8 @@ def hourly(station, start, end, use_cache=True):
         s = max(start, pd.Timestamp(f"{y}-01-01", tz="UTC"))
         e = min(end, pd.Timestamp(f"{y + 1}-01-01", tz="UTC"))
         if s < e:
-            texts.append(_fetch(station, s, e, use_cache=use_cache and e < pd.Timestamp.now(tz="UTC")))
+            texts.append(_fetch(station, s, e, use_cache=use_cache and e < pd.Timestamp.now(tz="UTC"),
+                                attempts=attempts, timeout=timeout))
     frames = [pd.read_csv(io.StringIO(t)) for t in texts]
     df = pd.concat(frames)
     df["valid"] = pd.to_datetime(df["valid"], utc=True)

@@ -24,13 +24,12 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
+import sb
 from config import APP_DATA, PROCESSED, ROOT
 
 REPEAT_HOURS = 6
 STALE_HOURS = 3
 APP_URL = os.environ.get("APP_URL", "http://localhost:3000").rstrip("/")
-SB_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
-SB_KEY = os.environ.get("SUPABASE_SECRET_KEY") or os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or ""
 
 TEXT = {
     "en": {"subject": "FloodWatch DFW forecast alert",
@@ -63,30 +62,19 @@ def mask(contact):
     return f"***{contact[-4:]}"
 
 
-def sb_headers():
-    h = {"apikey": SB_KEY, "Content-Type": "application/json"}
-    if not SB_KEY.startswith("sb_"):       # legacy JWT keys also go in Authorization
-        h["Authorization"] = f"Bearer {SB_KEY}"
-    return h
-
-
 # ---------------------------------------------------------------- data in/out
 def load_signups():
-    if SB_URL and SB_KEY:
-        r = requests.get(f"{SB_URL}/rest/v1/alert_signups", headers=sb_headers(), timeout=30,
-                         params={"select": "id,contact,channel,crossing_ids,lang,unsub_token"})
-        r.raise_for_status()
-        return r.json()
+    if sb.configured():
+        return sb.call("GET", "alert_signups",
+                       params={"select": "id,contact,channel,crossing_ids,lang,unsub_token"}).json()
     p = ROOT / "app" / "data" / "signups.json"
     return json.loads(p.read_text()) if p.exists() else []
 
 
 def recent_log(since):
-    if SB_URL and SB_KEY:
-        r = requests.get(f"{SB_URL}/rest/v1/alert_log", headers=sb_headers(), timeout=30,
-                         params={"select": "signup_id,crossing_id,state,sent_at", "sent_at": f"gte.{since.isoformat()}"})
-        r.raise_for_status()
-        return r.json()
+    if sb.configured():
+        return sb.call("GET", "alert_log", params={"select": "signup_id,crossing_id,state,sent_at",
+                                                   "sent_at": f"gte.{since.isoformat()}"}).json()
     p = PROCESSED / "alert_log.json"
     rows = json.loads(p.read_text()) if p.exists() else []
     return [x for x in rows if datetime.fromisoformat(x["sent_at"]) >= since]
@@ -95,9 +83,8 @@ def recent_log(since):
 def write_log(rows):
     if not rows:
         return
-    if SB_URL and SB_KEY:
-        r = requests.post(f"{SB_URL}/rest/v1/alert_log", headers=sb_headers(), json=rows, timeout=30)
-        r.raise_for_status()
+    if sb.configured():
+        sb.call("POST", "alert_log", json=rows)
         return
     p = PROCESSED / "alert_log.json"
     old = json.loads(p.read_text()) if p.exists() else []

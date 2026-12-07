@@ -32,6 +32,11 @@ if os.environ.get("USGS_API_KEY"):
 USE_CACHE = True
 # Seconds to wait after every real (non-cached) request. Raised for slow, gentle downloads.
 POLITE_DELAY = 0.25
+# Retry limits. Bulk downloads can wait out long outages; the live run (p7_live.py)
+# lowers these so one slow request can't use up the GitHub Action's time limit.
+MAX_ATTEMPTS = 40
+MAX_WAIT = 900       # seconds, longest single wait between attempts
+TIMEOUT = 120        # seconds per HTTP request
 
 
 def get_json(url, params=None, polite_delay=None):
@@ -42,25 +47,25 @@ def get_json(url, params=None, polite_delay=None):
     if USE_CACHE and path.exists():
         return json.loads(path.read_text())
 
-    for attempt in range(40):
+    for attempt in range(MAX_ATTEMPTS):
         try:
-            r = SESSION.get(req.url, timeout=120)
+            r = SESSION.get(req.url, timeout=TIMEOUT)
         except requests.RequestException as e:
             # Back off longer each time, so a blocked or overloaded server isn't hammered
-            wait = min(60 * (attempt + 1), 900)
+            wait = min(60 * (attempt + 1), MAX_WAIT)
             print(f"  network error {type(e).__name__}, retrying in {wait}s", flush=True)
             time.sleep(wait)
             continue
         if r.status_code == 429:
             # Without an API key, USGS allows 1,000 requests per hour (shared by
             # the OGC API and NLDI). The server tells us how long to wait.
-            wait = int(r.headers.get("Retry-After", 300)) + 5
+            wait = min(int(r.headers.get("Retry-After", 300)) + 5, MAX_WAIT)
             print(f"  rate limited; waiting {wait}s (cached so far: "
                   f"{len(list(CACHE.glob('*.json')))} pages)", flush=True)
             time.sleep(wait)
             continue
         if r.status_code >= 500:
-            wait = min(2 ** attempt * 5, 300)
+            wait = min(2 ** attempt * 5, 300, MAX_WAIT)
             print(f"  HTTP {r.status_code}, waiting {wait}s ...", flush=True)
             time.sleep(wait)
             continue
@@ -157,3 +162,30 @@ def continuous(site_id, parameter_code, start, end, chunk_days=100):
     s = s[(s.index >= pd.Timestamp(start)) & (s.index < pd.Timestamp(end))]
     s.name = site_id
     return s
+
+
+def continuous_many(site_ids, parameter_code, start, end):
+    """15-minute readings for SEVERAL sites in one request (the live run uses this:
+    ~4 requests for all gauges instead of one per gauge). The window must be short
+    enough that a batch fits in a few pages; `next` links are still followed.
+    Pinned sites (config.SERIES_PIN) must be fetched with continuous() instead.
+    Returns {site_id: Series}; sites with no readings are absent."""
+    assert not set(site_ids) & set(SERIES_PIN), "pinned sites need continuous()"
+    feats = get_all_features(
+        f"{USGS_API}/collections/continuous/items",
+        {"f": "json", "monitoring_location_id": ",".join(site_ids),
+         "parameter_code": parameter_code, "time": f"{start}/{end}",
+         "limit": 10000, "skipGeometry": "true",
+         "properties": "monitoring_location_id,time,value"})
+    if not feats:
+        return {}
+    df = pd.DataFrame([f["properties"] for f in feats])
+    df["time"] = pd.to_datetime(df["time"], utc=True, format="ISO8601")
+    df["value"] = pd.to_numeric(df["value"], errors="coerce")
+    df = df[(df.time >= pd.Timestamp(start)) & (df.time < pd.Timestamp(end))]
+    out = {}
+    for sid, g in df.groupby("monitoring_location_id"):
+        s = g.drop_duplicates("time").set_index("time")["value"].sort_index()
+        s.name = sid
+        out[sid] = s
+    return out

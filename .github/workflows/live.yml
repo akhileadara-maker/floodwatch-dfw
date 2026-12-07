@@ -1,5 +1,13 @@
-# Runs the live forecast and sends alerts every 30 minutes (Round 2, item 8).
-# GitHub may start scheduled runs a few minutes late; that's normal.
+# Runs the live forecast and sends alerts (Round 2, item 8; made more robust after run #7).
+#
+# TRIGGERS
+#   * workflow_dispatch: the MAIN trigger. A free external cron service (cron-job.org)
+#     calls GitHub's API every 30 minutes with a fine-grained token limited to this
+#     repo's Actions (setup: REVIEW.md, "How to run"). Also the "Run workflow" button.
+#   * schedule: a BACKUP only. GitHub delays scheduled runs on free repos by minutes to
+#     hours (we saw gaps of 4-10 hours), so it can't be the main trigger. A scheduled
+#     run exits early if a run already finished in the last 25 minutes.
+#
 # Secrets (repo Settings -> Secrets and variables -> Actions). Only SUPABASE_* are
 # needed for the map; the others turn on real email/SMS (otherwise a stub runs).
 name: Live forecast and alerts
@@ -7,7 +15,7 @@ name: Live forecast and alerts
 on:
   schedule:
     - cron: "*/30 * * * *"
-  workflow_dispatch: {}        # "Run workflow" button for testing
+  workflow_dispatch: {}
 
 concurrency:
   group: live-forecast
@@ -19,24 +27,32 @@ permissions:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: requirements-live.txt
-      - run: pip install -r requirements-live.txt
+      - run: pip install --retries 5 --timeout 30 -r requirements-live.txt
+        timeout-minutes: 5
 
+      # One gauge or rain station failing never fails this step (it's skipped and
+      # listed in the run summary). It fails only if no gauge could be predicted or
+      # Supabase couldn't be written, so a real outage shows up as a red run.
       - name: Live predictions (USGS + airport rain -> model -> Supabase)
+        id: live
+        timeout-minutes: 15
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           USGS_API_KEY: ${{ secrets.USGS_API_KEY }}
-        run: python pipeline/p7_live.py
+        run: python pipeline/p7_live.py ${{ github.event_name == 'schedule' && '--min-gap-min 25' || '' }}
 
       - name: Send alerts (email via Brevo, SMS via Twilio, else stub)
+        if: steps.live.outputs.skipped != 'true'
+        timeout-minutes: 5
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
