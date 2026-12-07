@@ -305,6 +305,7 @@ export default function FloodApp() {
               <p className="note warn-text">{t.noLive}</p>
             )}
             {live && live.gauges.length > 0 && liveStale && <p className="note warn-text">{t.staleLive}</p>}
+            {live?.source === "file-fallback" && <p className="note warn-text">{t.liveFallback}</p>}
           </section>
         )}
 

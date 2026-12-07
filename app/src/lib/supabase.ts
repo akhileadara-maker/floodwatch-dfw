@@ -7,9 +7,17 @@ import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
 let client: SupabaseClient | null | undefined;
 
+// SUPABASE_URL must be the bare project URL (https://<ref>.supabase.co). People
+// often paste the REST endpoint (".../rest/v1") or add a trailing slash, which
+// makes every request fail; strip both so that can't break the app again.
+// (pipeline/sb.py does the same for the GitHub Action.)
+export function normalizeSupabaseUrl(raw: string | undefined): string {
+  return (raw ?? "").trim().replace(/\/+$/, "").replace(/\/rest\/v1$/i, "").replace(/\/+$/, "");
+}
+
 export function getSupabase(): SupabaseClient | null {
   if (client !== undefined) return client;
-  const url = process.env.SUPABASE_URL;
+  const url = normalizeSupabaseUrl(process.env.SUPABASE_URL);
   const key = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY;
   client = url && key ? createClient(url, key, { auth: { persistSession: false } }) : null;
   return client;
